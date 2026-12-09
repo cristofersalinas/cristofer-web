@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   try {
     const H = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
     const r = await fetch('https://api.resend.com/contacts', { method: 'POST', headers: H, body: JSON.stringify({ email, unsubscribed: false }) });
-    if (!r.ok && r.status !== 409) return res.status(502).json({ error: 'provider' });
+    if (!r.ok && r.status !== 409) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} return res.status(502).json({ error: 'provider', status: r.status, message: m }); }
     if (seg) await fetch('https://api.resend.com/contacts/' + encodeURIComponent(email) + '/segments/' + seg, { method: 'POST', headers: H }).catch(() => {});
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ error: 'provider' }); }
