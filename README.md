@@ -43,3 +43,9 @@ Hacer push a `main` despliega la web (https://www.southamericanrocker.com). Tard
 
 - `cv.pdf` aún devuelve 404.
 - Confirmar que no hay acuerdo de confidencialidad que afecte a las slides de FinFast ni al material de Factorial/Welpay.
+
+## Rutas (URLs)
+
+- `/` portafolio · `/blog/` listado · `/blog/<slug>/` cada entrada · cualquier otra ruta muestra `404.html`.
+- `vercel.json` con `trailingSlash: true`: `/blog` redirige a `/blog/`. Es necesario porque las páginas usan rutas relativas (`blog.css`, `lib.js`); sin la barra final se rompían los estilos.
+- Páginas nuevas: crea la carpeta `nombre/index.html` y se sirve en `/nombre/`. Usa rutas absolutas (`/styles.css`) en las páginas nuevas.
