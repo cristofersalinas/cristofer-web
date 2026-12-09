@@ -35,7 +35,20 @@
       body.appendChild(h);
     }
     if (p.subtitle) body.appendChild(el('p', 'post-sub', p.subtitle));
-    if (p.text) body.appendChild(el('p', p.title ? 'post-text' : 'post-text post-text-lead', p.text));
+    if (p.text) {
+      var tx = el('p', p.title ? 'post-text' : 'post-text post-text-lead', p.text);
+      body.appendChild(tx);
+      if (p.text.length > 320) {
+        var tg = el('button', 'post-more', 'Leer más');
+        tg.type = 'button'; tg.setAttribute('aria-expanded', 'false');
+        tg.addEventListener('click', function () {
+          var open = tx.classList.toggle('expanded');
+          tg.textContent = open ? 'Leer menos' : 'Leer más';
+          tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        body.appendChild(tg);
+      }
+    }
 
     var tags = el('ul', 'post-tags');
     var SRC = { x: 'X', linkedin: 'LinkedIn' };
@@ -45,6 +58,15 @@
     if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
     if (p.example) tags.appendChild(el('li', 'tag-example', 'Ejemplo'));
     body.appendChild(tags);
+    if (p.pages) {
+      var row = el('div', 'post-docs');
+      var vb = el('button', 'doc-btn', 'Ver el extracto (' + p.pages.length + ' págs.)');
+      vb.type = 'button';
+      vb.addEventListener('click', function () { openDoc(p); });
+      row.appendChild(vb);
+      if (p.pdf) { var d = el('a', 'doc-link', 'Descargar PDF'); d.href = p.pdf; d.setAttribute('download', ''); row.appendChild(d); }
+      body.appendChild(row);
+    }
     if (p.source && p.sourceUrl) {
       var o = el('a', 'post-origin', 'Ver el post original en ' + (SRC[p.source] || p.source) + ' ↗');
       o.href = p.sourceUrl; o.target = '_blank'; o.rel = 'noopener noreferrer';
@@ -57,6 +79,35 @@
       art.appendChild(img);
     }
     return art;
+  }
+
+  var dlg;
+  function openDoc(p) {
+    if (!dlg) {
+      dlg = el('dialog', 'doc');
+      dlg.setAttribute('aria-label', 'Visor del documento');
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    dlg.textContent = '';
+    var bar = el('div', 'doc-bar');
+    bar.appendChild(el('span', 'doc-title', p.title));
+    var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
+    cl.addEventListener('click', function () { dlg.close(); });
+    bar.appendChild(cl);
+    dlg.appendChild(bar);
+    var sc = el('div', 'doc-pages');
+    p.pages.forEach(function (src, i) {
+      var im = el('img'); im.src = src; im.alt = 'Página ' + (i + 1) + ' de ' + p.pages.length;
+      sc.appendChild(im);
+    });
+    dlg.appendChild(sc);
+    dlg.showModal();
+    var at = sc.children[p.openAt || 0];
+    if (at && (p.openAt || 0) > 0) {
+      Promise.all(Array.prototype.map.call(sc.children, function (im) { return im.decode ? im.decode().catch(function () {}) : null; }))
+        .then(function () { sc.scrollTop = at.offsetTop - sc.offsetTop - 16; });
+    }
   }
 
   function render(filter) {

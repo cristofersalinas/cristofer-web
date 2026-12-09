@@ -2,10 +2,11 @@
   Entradas del blog. Para añadir una, copia un bloque y rellénalo.
   - category: "fintech" | "marketplace" | "citas"  (define en qué filtro aparece)
   - industry: etiqueta de industria
-  - type: "Ensayo" | "Columna de opinión" | "Post corto" | "Carta al director" | "Reseña" | "Cita" | "Crónica"
+  - type: "Ensayo" | "Columna de opinión" | "Post corto" | "Carta al director" | "Reseña" | "Cita" | "Crónica" | "Artículo"
   - imagePos: opcional, recorte de la miniatura (por ejemplo "center top").
   - image: opcional. Ruta de una imagen (por ejemplo "../img/mi-foto.jpg"). Si no hay, no se muestra.
   - url: opcional. Enlace a la entrada completa.
+  - pages: opcional, lista de imágenes de un documento (PDF/carrusel); pdf: ruta del PDF para descargar; openAt: página (0-based) con la que abre el visor.
   - source: "x" | "linkedin"  (opcional, para posts importados), sourceUrl: enlace al post original, text: texto del post.
     Sin title, el texto se muestra como cuerpo principal (ideal para posts de X).
 */
@@ -31,47 +32,8 @@ window.POSTS = [
   {"text": "Vendan a Mercado Público! 🗣️🗣️\n\n1. Registro como proveedor del estado\n2. AI para licitaciones\n3. Presupuestar: costo + % margen + (días * 0.064%)\n4. Póliza de garantía\n5. Factorizar\n6. Despachar\n7. Relacionarse con encargados de compra\n\nOportunidades de US$3-80k, automatizadas.", "date": "2026-10-16", "category": "fintech", "industry": "Fintech", "type": "Post corto", "source": "x", "sourceUrl": "https://x.com/crissttofers/status/2111229215186272466"},
   {"text": "Hace 17 años atrás, para intentar hacer logos 3D en Paint, pintaba píxel por píxel, uno a uno.\n\nSe sentía una etapa muy original, no tenia referencias.\n\nHoy estoy lleno de referencias, y es como estar copiando todo el tiempo.", "date": "2026-10-28", "category": "otros", "industry": "General", "type": "Post corto", "source": "x", "sourceUrl": "https://x.com/crissttofers/status/2115545742366621936"},
   {"text": "Últimamente pienso mucho en hacer trámites.\n\nEs aburrido, parecen pérdida de tiempo.\n\nPero a veces un email, un reclamo o una beca, buscar oportunidades y tocar puertas en general, son las cosas que realmente mueven la aguja.\n\nY aquí es donde los agentes de AI son muy buenos.", "date": "2026-11-09", "category": "otros", "industry": "IA", "type": "Post corto", "source": "x", "sourceUrl": "https://x.com/crissttofers/status/2119897461242417317"},
-  {
-    title: "Vender a empresas y no analizar pago a 30 días es como ser retail y no aceptar tarjeta",
-    subtitle: "En 2023 salí a negociar con proveedores líneas de pago a crédito para el flujo de caja de mi empresa. Seis proveedores, seis barreras distintas: de cinco días de onboarding a un «no damos crédito».",
-    date: "2024-08-21",
-    category: "fintech",
-    industry: "Fintech",
-    type: "Ensayo",
-    source: "linkedin",
-    sourceUrl: "https://www.linkedin.com/posts/cristofersalinas_tecnologaeda-share-7231853175287222274-Xkqv",
-    image: "../img/blog/credito-b2b-30-dias.jpg"
-  },
-  {
-    title: "Me declaro fan de Uber y DoorDash",
-    subtitle: "Son marketplaces con alto capex, alto opex y bajos márgenes, sustentados en la hiperfrecuencia. Ni fáciles de empezar ni de mantener, pero cuando funcionan mueven la industria entera. Por eso decidí emprender en marketplace.",
-    date: "2023-12-12",
-    category: "marketplace",
-    industry: "Marketplace",
-    type: "Columna de opinión",
-    source: "linkedin",
-    sourceUrl: "https://www.linkedin.com/posts/cristofersalinas_me-declaro-fan-de-uber-y-doordash-son-marketplaces-share-7140175231897235458-RTRR"
-  },
-  {
-    title: "Extracto de AMDD Magazine: la última milla y la propuesta de valor",
-    subtitle: "Me invitaron a la sección «Visiones» de la revista de la Asociación de Marketing Directo y Digital de Chile. Respondí dos preguntas: la importancia de la última milla en un e-commerce y su relación con la estrategia de marketing.",
-    date: "2022-04-04",
-    category: "marketplace",
-    industry: "Logística",
-    type: "Columna de opinión",
-    source: "linkedin",
-    sourceUrl: "https://www.linkedin.com/posts/cristofersalinas_extracto-amdd-magazine-activity-6916861647361888256-1TE3",
-    image: "../img/blog/amdd-portada.jpg"
-  },
-  {
-    title: "Me vieron la cara, ¡y no tengo nada de gringo!",
-    subtitle: "Fui a Av. Brasil, en Santiago, a buscar los mejores precios de repuestos para nuestros clientes en Mecanu. Encontré el mismo aceite que habíamos comprado a 42 mil pesos por 29 mil: le ahorramos el 40% al cliente.",
-    date: "2021-12-28",
-    category: "marketplace",
-    industry: "Automotriz",
-    type: "Crónica",
-    source: "linkedin",
-    sourceUrl: "https://www.linkedin.com/posts/cristofersalinas_me-vieron-la-cara-y-no-tengo-nada-de-gringo-share-6881401142681600000-qohq",
-    image: "../img/blog/repuestos-av-brasil.jpg"
-  }
+  {"title": "Vender a empresas y no analizar pago a 30 días es como ser retail y no aceptar tarjeta", "text": "Más barreras de pago, más clientes perdidos.\n\nEn 2023, salí a negociar con proveedores líneas de pago a crédito para optimizar el flujo de caja de mi empresa.\n\nAsí me fue el primer día:\n\nProveedor 1: \"Muéstranos factura de los últimos 3 meses pagando al contado, sólo analizamos a clientes frecuentes\".\n\nProveedor 2: \"Cómprame sobre 7 cifras y te analizamos venta a crédito\".\n\nProveedor 3: Mail... reunión de 1 hora... más mails y documentos... en total 5 días de onboarding.\n\nProveedor 4: \"No damos crédito\".\n\nProveedor 5: \"Mándenos el balance actualizado de su empresa por mail y carpeta tributaria\".\n\nProveedor 6: \"Venga mañana, hasta las 13 hrs está el jefe de finanzas\".\n\n¿Qué me encontré? Falta de información, falta de #tecnología, procesos vulnerables, empresas que pierden clientes.\n\nLas barreras al crédito en los pagos B2B y el poco uso de tecnologías de análisis de riesgo son un obstáculo para la competitividad de las empresas.\n\nHoy en día existen soluciones para todos estos problemas, desde análisis de riesgo, hasta seguros de cartera de clientes.\n\n¿Pero saben? Así nacen las ideas y nuevos productos, identificando un problema y buscando cómo resolverlo desde allí.\n\nY creo que es lo que más valioso de estar en el sector B2B.", "date": "2024-08-21", "category": "fintech", "industry": "Fintech", "type": "Ensayo", "source": "linkedin", "sourceUrl": "https://www.linkedin.com/posts/cristofersalinas_tecnologaeda-share-7231853175287222274-Xkqv", "image": "../img/blog/credito-b2b-30-dias.jpg"},
+  {"title": "Me declaro fan de Uber y DoorDash", "text": "Son marketplaces, con alto capex, alto opex, bajos márgenes, logística de entrega inmediata. Un cuento no apto para cardiacos, basado en operación y capital, sustentado en la hiper frecuencia.\n\nNi fácil de empezar, ni fácil de mantener.\n\nPero que cuando funcionan mueven brutalmente la industria, modifican el empleo, las leyes, la logística, los supermercados.\n\nPor esto decidí emprender en marketplace.\n\nTodos esos conceptos fancys de flywheel, longtail, network effects y demás, muy útiles por cierto, nacen de marketplace.\n\nSigo sin entender por qué está en tan pocas tesis de inversión y por qué es tan poco sexy para ingenieros.\n\nRespect a marketplace.", "date": "2023-12-12", "category": "marketplace", "industry": "Marketplace", "type": "Columna de opinión", "source": "linkedin", "sourceUrl": "https://www.linkedin.com/posts/cristofersalinas_me-declaro-fan-de-uber-y-doordash-son-marketplaces-share-7140175231897235458-RTRR"},
+  {"title": "La última milla y la propuesta de valor: mi columna en AMDD Magazine", "subtitle": "Sección «Visiones» de la revista de la Asociación de Marketing Directo y Digital de Chile", "text": "¿Cuál es la importancia de la última milla en la propuesta de valor de un e-Commerce?\n\nHubo un momento en donde el mercado nos propuso “despacho en un día”, nos acostumbramos, y hoy es algo que exigimos. Desde luego, la última milla se ha desarrollado a un punto en el que podemos buscar un distribuidor, conectarnos y usarlo, algo perfectible, pero casi resuelto a nivel usuario. Dicho esto, la importancia de la última milla radica en que está siendo un paso –dentro del concepto logístico– para optimizar procesos y crear nuevas propuestas de valor. Sin lugar a dudas, en un futuro cercano, la diferenciación en las propuestas de valor estará en crear modelos de negocio a partir de la logística, y no al revés.\n\n¿Cómo se relaciona esta propuesta de valor con la estrategia de marketing?\n\nPara que funcione la estrategia de marketing hay que ser constante y congruente con la propuesta de valor y la misma debe nacer desde la misión empresarial. Con logística y tecnología podemos crear modelos de negocio que efectivamente inicien conversaciones, no por nada quienes están granjeando las propuestas de valor hoy en día son startups, las que crean máquinas sobre máquinas para optimizar la posibilidad de solucionar problemas que generen valor. El crecimiento de un negocio finalmente relaciona todas las actividades de la cadena de valor, no obstante, para que exista desarrollo debe existir un propósito detrás. Publicaciones como “The Secret Tesla Motors Master Plan” del 2006 –dejo la invitación a leerlo– dan cuenta de ello.", "date": "2022-04-04", "category": "marketplace", "industry": "Logística", "type": "Artículo", "source": "linkedin", "sourceUrl": "https://www.linkedin.com/posts/cristofersalinas_extracto-amdd-magazine-activity-6916861647361888256-1TE3", "image": "../img/blog/amdd/p5.jpg", "imagePos": "center 22%", "pages": ["../img/blog/amdd/p1.jpg", "../img/blog/amdd/p2.jpg", "../img/blog/amdd/p3.jpg", "../img/blog/amdd/p4.jpg", "../img/blog/amdd/p5.jpg", "../img/blog/amdd/p6.jpg"], "openAt": 4, "pdf": "../docs/amdd-magazine-extracto.pdf"},
+  {"title": "Me vieron la cara, ¡y no tengo nada de gringo!", "text": "Fui uno de estos -calurosos y soleados- días a Av. Brasil, no es la teleserie brasilera, es un lugar popular para comprar repuestos de auto en Santiago de Chile, mi misión, encontrar los mejores precios para nuestros clientes en Mecanu.com, por lo que levanté data de local en local y pusimos el pecho a las balas.\n\nEstaba buscando aceites de motor, cuando derrepente veo un bidón dorado, con tapa roja, igualito-igualito al que habíamos comprado el día anterior a 42 mil pesos, revisamos sellos y todo, era el mismo, distribuidor autorizado, de los mejores locales de la zona y todo.\n\n— Maestro, ¿A cuánto está?– le dije.\n— Está a 29 mil– respondió el vendedor.\n\n¡Veintinuevemilpesos el mismo aceite de $42.000!\n\nMe vendieron un sobreprecio tremendo, me vieron la cara, y además no me querían devolver el dinero, quizás ¿Cuántos automovilistas estaremos pagando demás?\n\nAl final reclamamos, nos hicieron la nota de crédito, le hicimos el reembolso a nuestro cliente y cumplimos la misión, le compramos su repuesto 13 mil pesos más barato (foto)\n\nPor una parte, me sentí bien por ahorrar dinero a nuestro cliente, específicamente le ahorramos el 40% del valor de su producto, por otra parte, me dieron más ganas de acabar con esto, con razón la desconfianza quebró la industria automotriz.\n\nHasta hoy 🚙💙🌎...\n\nEn Mecanu.com buscamos sanar la relación quebrada de la industria, somos el Uber del Servicio Automotriz, te seleccionamos al mejor mecánico y el repuesto más conveniente de la zona, sin sobreprecios, porque sabemos que ir al mecánico es un cacho que te hace perder tiempo, estamos modernizando el proceso de compra y servicio para ti -y tu auto-\n\nDesde ya, demos la bienvenida, ¡Al futuro del Servicio Automotriz!", "date": "2021-12-28", "category": "marketplace", "industry": "Automotriz", "type": "Crónica", "source": "linkedin", "sourceUrl": "https://www.linkedin.com/posts/cristofersalinas_me-vieron-la-cara-y-no-tengo-nada-de-gringo-share-6881401142681600000-qohq", "image": "../img/blog/repuestos-av-brasil.jpg"}
 ];
