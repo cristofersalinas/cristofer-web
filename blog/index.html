@@ -36,7 +36,17 @@
       <button role="tab" data-filter="citas" aria-selected="false" tabindex="-1">Citas</button>
     </div>
 
-    <div id="status" class="status" aria-live="polite"></div>
+    <div class="listbar">
+      <div id="status" class="status" aria-live="polite"></div>
+      <label class="sort" title="Relevancia: imagen o documento, respaldo de un medio, extensión y vocabulario técnico">
+        <span>Ordenar</span>
+        <select id="sort">
+          <option value="rel">Relevancia</option>
+          <option value="recent">Más recientes</option>
+          <option value="old">Más antiguos</option>
+        </select>
+      </label>
+    </div>
     <div id="post-list"></div>
     <p id="empty" class="empty" hidden>Todavía no hay entradas en esta categoría.</p>
   </main>

@@ -8,6 +8,7 @@
   var archiveEl = document.getElementById('archive');
   var typesEl = document.getElementById('types');
   var indsEl = document.getElementById('inds');
+  var sortEl = document.getElementById('sort');
   var form = document.getElementById('search');
   var input = document.getElementById('q');
 
@@ -33,6 +34,22 @@
   }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
+  /* ---------- relevancia ---------- */
+  // Puntaje transparente: lo visual, el respaldo de un medio, la extensión y el vocabulario técnico suman.
+  var TECH = ['underwriting','factoring','factoraje','take rate','capex','opex','flywheel','longtail','network effects','b2b','b2c','kyc','aml','saas','mrr','arr','gtm','roadmap','unit economics','aggregator','margen','ticket','pipeline','crm','scoring','riesgo','credito','financiamiento','licitac','poliza','garantia','logistica','ultima milla','marketplace','fintech','funding','agentes','claude','cursor','api','mvp','churn','cohorte','roi','distribuidor','proveedor'];
+  function score(p) {
+    var s = 0;
+    if (p.image) s += 30;                                   // tiene algo visual
+    if (p.pages || p.pdf) s += 10;                          // además, un documento
+    if (p.backing) s += 30;                                 // respaldo de una revista o un diario
+    s += 25 * Math.min(1, (p.text || '').length / 1500);    // extensión
+    var n = 0; TECH.forEach(function (w) { if (p._hay.indexOf(w) > -1) n++; });
+    s += Math.min(20, n * 3);                               // vocabulario técnico
+    s += (p.boost || 0);                                    // ajuste manual
+    return s;
+  }
+  function byScore(a, b) { return (b._score - a._score) || (b._d - a._d); }
+
   var posts = (window.POSTS || []).map(function (p) {
     var d = new Date(p.date.length <= 10 ? p.date + 'T12:00:00Z' : p.date);
     var pt = parts(d);
@@ -40,16 +57,19 @@
     p._type = p.type || (p.source ? 'Post corto' : '');
     p._hay = norm([p.title, p.subtitle, p.text, p.industry, p._type].join(' '));
     return p;
-  }).sort(function (a, b) { return b._d - a._d; });
+  });
+  posts.forEach(function (p) { p._score = score(p); });
+  posts.sort(function (a, b) { return b._d - a._d; });
 
   /* ---------- estado (vive en el hash de la URL) ---------- */
   function readState() {
     var h = (location.hash || '').replace(/^#/, '');
-    var s = { tab: 'todo', m: '', tipo: '', ind: '', q: '' };
+    var s = { tab: 'todo', m: '', tipo: '', ind: '', q: '', sort: 'rel' };
     if (TABS.indexOf(h) > -1) { s.tab = h; return s; }
     var sp = new URLSearchParams(h);
     if (TABS.indexOf(sp.get('tab')) > -1) s.tab = sp.get('tab');
     s.m = sp.get('m') || ''; s.tipo = sp.get('tipo') || ''; s.ind = sp.get('ind') || ''; s.q = sp.get('q') || '';
+    s.sort = ['recent', 'old'].indexOf(sp.get('sort')) > -1 ? sp.get('sort') : 'rel';
     return s;
   }
   function hashOf(s) {
@@ -59,6 +79,7 @@
     if (s.tipo) sp.set('tipo', s.tipo);
     if (s.ind) sp.set('ind', s.ind);
     if (s.q) sp.set('q', s.q);
+    if (s.sort !== 'rel') sp.set('sort', s.sort);
     var t = sp.toString();
     return t ? '#' + t : location.pathname;
   }
@@ -150,6 +171,7 @@
     [['industry', p.industry], ['type', p._type]].forEach(function (t) {
       if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], t[1]));
     });
+    if (p.backing) tags.appendChild(el('li', 'tag-backing', 'En ' + p.backing));
     if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
     if (p.example) tags.appendChild(el('li', 'tag-example', 'Ejemplo'));
     body.appendChild(tags);
@@ -290,6 +312,8 @@
     list.textContent = '';
     clips = [];
     var shown = posts.filter(matches);
+    if (state.sort === 'rel') shown.sort(byScore); else if (state.sort === 'old') shown.sort(function (a, b) { return a._d - b._d; });
+    sortEl.value = state.sort;
     shown.forEach(function (p) { list.appendChild(card(p)); });
     clips.forEach(fitClip);
     empty.hidden = shown.length > 0;
@@ -311,6 +335,7 @@
       next.focus(); next.click();
     });
   });
+  sortEl.addEventListener('change', function () { go(withState(state, { sort: sortEl.value })); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   input.addEventListener('input', function () { go(withState(state, { q: input.value.trim() })); });
   window.addEventListener('hashchange', function () { state = readState(); input.value = state.q; render(); });
