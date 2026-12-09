@@ -96,3 +96,12 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 - Se carga después de `blog.css` en `blog/index.html` y de `article.css` en la plantilla de `scripts/build-posts.js`. El portafolio **no** lo usa.
 - Para quitarlo: borrar esos dos `<link>` (y regenerar con `node scripts/build-posts.js`).
 - Para llevarlo al portafolio: añadir el mismo `<link>` en `index.html` tras `styles.css`.
+
+## Categorías y tipos del blog
+
+- **Pestañas (categorías):** Todo · Fintech · Marketplace · Pensamientos (antes «Citas»: son frases y reflexiones propias, no citas de otras personas). `/pensamientos` abre esa pestaña; `/citas` y `/cita` siguen funcionando como alias.
+- **Tipos de texto:** Post (incluye posts cortos, crónicas y reflexiones breves), Columna de opinión, Artículo y Ensayo. Se define en `type` de cada entrada de `blog/posts.js`; si no hay `type` pero la entrada viene de X o LinkedIn, es «Post».
+
+## Tema Factorial en todo el sitio
+
+`factorial.css` se carga ahora también en el portafolio (`index.html`) y en la página 404, además del blog. Las imágenes de vista previa para compartir (`og/`) y la imagen para X/Instagram también son blanco y negro con DM Sans. Para quitar el tema de todo el sitio, borra los `<link rel="stylesheet" href="…factorial.css">` de `index.html`, `404.html`, `blog/index.html` y de la plantilla de `scripts/build-posts.js`.

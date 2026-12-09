@@ -113,13 +113,13 @@
       "permanent": false
     },
     {
-      "source": "/citas",
-      "destination": "/blog/#citas",
+      "source": "/pensamientos",
+      "destination": "/blog/#pensamientos",
       "permanent": false
     },
     {
-      "source": "/citas/",
-      "destination": "/blog/#citas",
+      "source": "/pensamientos/",
+      "destination": "/blog/#pensamientos",
       "permanent": false
     },
     {
@@ -203,13 +203,13 @@
       "permanent": false
     },
     {
-      "source": "/tipo/post-corto",
-      "destination": "/blog/#tipo=Post%20corto",
+      "source": "/tipo/post",
+      "destination": "/blog/#tipo=Post",
       "permanent": false
     },
     {
-      "source": "/tipo/post-corto/",
-      "destination": "/blog/#tipo=Post%20corto",
+      "source": "/tipo/post/",
+      "destination": "/blog/#tipo=Post",
       "permanent": false
     },
     {
@@ -220,16 +220,6 @@
     {
       "source": "/tipo/columna-de-opinion/",
       "destination": "/blog/#tipo=Columna%20de%20opini%C3%B3n",
-      "permanent": false
-    },
-    {
-      "source": "/tipo/cita",
-      "destination": "/blog/#tipo=Cita",
-      "permanent": false
-    },
-    {
-      "source": "/tipo/cita/",
-      "destination": "/blog/#tipo=Cita",
       "permanent": false
     },
     {
@@ -253,16 +243,6 @@
       "permanent": false
     },
     {
-      "source": "/tipo/cronica",
-      "destination": "/blog/#tipo=Cr%C3%B3nica",
-      "permanent": false
-    },
-    {
-      "source": "/tipo/cronica/",
-      "destination": "/blog/#tipo=Cr%C3%B3nica",
-      "permanent": false
-    },
-    {
       "source": "/marketplaces",
       "destination": "/blog/#marketplace",
       "permanent": false
@@ -274,12 +254,22 @@
     },
     {
       "source": "/cita",
-      "destination": "/blog/#citas",
+      "destination": "/blog/#pensamientos",
       "permanent": false
     },
     {
       "source": "/cita/",
-      "destination": "/blog/#citas",
+      "destination": "/blog/#pensamientos",
+      "permanent": false
+    },
+    {
+      "source": "/citas",
+      "destination": "/blog/#pensamientos",
+      "permanent": false
+    },
+    {
+      "source": "/citas/",
+      "destination": "/blog/#pensamientos",
       "permanent": false
     },
     {

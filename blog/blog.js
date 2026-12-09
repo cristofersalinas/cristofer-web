@@ -1,5 +1,5 @@
 (function () {
-  var TABS = ['todo', 'fintech', 'marketplace', 'citas'];
+  var TABS = ['todo', 'fintech', 'marketplace', 'pensamientos'];
   var Lib = window.BlogLib;
   var Site = window.Site || { t: function (k) { return k; }, tr: function (v) { return v; }, locale: function () { return 'es'; }, apply: function () {}, onLang: function () {} };
   var list = document.getElementById('post-list');
@@ -70,7 +70,7 @@
     var d = Lib.dateOf(p);
     var pt = parts(d);
     p._d = d; p._ym = pt.year + '-' + pt.month; p._y = pt.year;
-    p._type = p.type || (p.source ? 'Post corto' : '');
+    p._type = p.type || (p.source ? 'Post' : '');
     p._hay = norm([p.title, p.subtitle, p.text, p.industry, p._type].join(' '));
     return p;
   });

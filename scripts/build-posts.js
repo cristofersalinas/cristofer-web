@@ -35,11 +35,11 @@ function ogSvg(title, kicker, dateText) {
   const startY = 330 - (lines.length - 1) * (size * 0.62);
   const tspans = lines.map((l, i) => `<tspan x="80" y="${Math.round(startY + i * size * 1.22)}">${esc(l)}</tspan>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#fde6c8"/>
-<text x="80" y="110" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="2" fill="#7a5a2f">${esc((kicker || '').toUpperCase())}</text>
-<text font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="${size}" font-weight="700" fill="#2d2720" letter-spacing="-1.5">${tspans}</text>
-<text x="80" y="560" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#2d2720">Cristofer Salinas</text>
-<text x="1120" y="560" text-anchor="end" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="26" fill="#7a5a2f">${esc(dateText || 'southamericanrocker.com')}</text>
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="80" y="110" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="2" fill="#6b6b6b">${esc((kicker || '').toUpperCase())}</text>
+<text font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="${size}" font-weight="500" fill="#000000" letter-spacing="-2">${tspans}</text>
+<text x="80" y="560" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="30" font-weight="500" fill="#000000">Cristofer Salinas</text>
+<text x="1120" y="560" text-anchor="end" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="26" fill="#6b6b6b">${esc(dateText || 'southamericanrocker.com')}</text>
 </svg>`;
 }
 let ogOk = true;
@@ -94,7 +94,7 @@ function imgSize(file) {
 function tagsHtml(p) {
   const t = [];
   if (p.industry) t.push(`<li class="tag-industry" data-tr>${esc(p.industry)}</li>`);
-  const type = p.type || (p.source ? 'Post corto' : '');
+  const type = p.type || (p.source ? 'Post' : '');
   if (type) t.push(`<li class="tag-type" data-tr>${esc(type)}</li>`);
   if (p.backing) t.push(`<li class="tag-backing" data-i18n="backing" data-x="${esc(p.backing)}">En ${esc(p.backing)}</li>`);
   if (p.source) t.push(`<li class="tag-source">${esc(SRC[p.source] || p.source)}</li>`);
@@ -140,7 +140,7 @@ function relatedFor(p) {
 function cardHtml(o) {
   const pv = L.preview(o);
   const img = o.image ? `<img class="rel-img" src="${rootUrl(o.image)}" alt="" loading="lazy"${o.imagePos ? ` style="object-position:${esc(o.imagePos)}"` : ''}>` : '';
-  const kind = [o.industry, o.type || (o.source ? 'Post corto' : '')].filter(Boolean).join(' · ');
+  const kind = [o.industry, o.type || (o.source ? 'Post' : '')].filter(Boolean).join(' · ');
   return `<a class="rel-card" href="/blog/${o._slug}/">
   ${img}
   <span class="rel-meta"><time datetime="${o._d.toISOString()}" data-fmt="short">${esc(L.fmtShort(o._d))}</time>${kind ? ' · <span data-tr>' + esc(kind) + '</span>' : ''}</span>
@@ -160,7 +160,7 @@ function page(p) {
     topFig = `<figure class="fig fig-center fig-top"><img src="${rootUrl(p.image)}" alt=""${dims}></figure>`;
   }
   const dek = p.title && p.subtitle ? `<p class="dek">${esc(p.subtitle)}</p>` : '';
-  const type = p.type || (p.source ? 'Post corto' : '');
+  const type = p.type || (p.source ? 'Post' : '');
   const kicker = [p.industry, type].filter(Boolean).join(' · ');
   const actions = [];
   if (p.pages) {
@@ -291,7 +291,7 @@ posts.forEach(p => {
 fs.writeFileSync(manifest, JSON.stringify(slugs, null, 1) + '\n');
 
 // Imágenes de vista previa
-posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [p.industry, p.type || (p.source ? 'Post corto' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
+posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [p.industry, p.type || (p.source ? 'Post' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
 writeOg('home', 'Cristofer Salinas', 'Product Manager', 'southamericanrocker.com');
 writeOg('blog', 'Blog: fintech, marketplaces y producto', 'Blog', 'southamericanrocker.com');
 

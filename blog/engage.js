@@ -22,26 +22,26 @@
   function card(w, h, story) {
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var x = c.getContext('2d');
-    x.fillStyle = '#fde6c8'; x.fillRect(0, 0, w, h);
-    var pad = Math.round(w * 0.075), fam = 'headingFont, "Zalando Sans", Arial, sans-serif';
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+    var pad = Math.round(w * 0.075), fam = '"DM Sans", Arial, sans-serif';
     var size = Math.round(w * (story ? 0.095 : 0.066));
     x.textBaseline = 'alphabetic';
     var kick = ((document.querySelector('.kicker') || {}).dataset || {}).orig || (document.querySelector('.kicker') || {}).textContent || '';
-    x.fillStyle = '#7a5a2f'; x.font = '600 ' + Math.round(w * (story ? 0.034 : 0.024)) + 'px ' + fam;
+    x.fillStyle = '#6b6b6b'; x.font = '600 ' + Math.round(w * (story ? 0.034 : 0.024)) + 'px ' + fam;
     x.fillText(kick.toUpperCase(), pad, story ? h * 0.2 : pad + 20);
-    x.fillStyle = '#2d2720'; x.font = '700 ' + size + 'px ' + fam;
+    x.fillStyle = '#000000'; x.font = '500 ' + size + 'px ' + fam;
     var lines = wrap(x, title, w - pad * 2);
     if (lines.length > 6) { lines = lines.slice(0, 6); lines[5] = lines[5].replace(/\s*\S*$/, '') + '…'; }
     var lh = size * 1.18, y0 = story ? (h - lines.length * lh) / 2 : (h - lines.length * lh) / 2 + 10;
     lines.forEach(function (l, i) { x.fillText(l, pad, y0 + (i + 1) * lh); });
-    x.font = '600 ' + Math.round(w * (story ? 0.044 : 0.03)) + 'px ' + fam; x.fillStyle = '#2d2720';
+    x.font = '600 ' + Math.round(w * (story ? 0.044 : 0.03)) + 'px ' + fam; x.fillStyle = '#000000';
     x.fillText('Cristofer Salinas', pad, h - pad - (story ? 110 : 20));
-    x.font = '500 ' + Math.round(w * (story ? 0.038 : 0.026)) + 'px ' + fam; x.fillStyle = '#7a5a2f';
+    x.font = '500 ' + Math.round(w * (story ? 0.038 : 0.026)) + 'px ' + fam; x.fillStyle = '#6b6b6b';
     x.fillText(story ? (Site.lang === 'en' ? 'Read it at southamericanrocker.com' : 'Léelo en southamericanrocker.com') : 'southamericanrocker.com/blog', pad, h - pad + (story ? -40 : 24));
     return c;
   }
   function toBlob(c) { return new Promise(function (res) { c.toBlob(res, 'image/png'); }); }
-  function ready() { return (document.fonts && document.fonts.load) ? document.fonts.load('700 48px headingFont').catch(function () {}) : Promise.resolve(); }
+  function ready() { return (document.fonts && document.fonts.load) ? document.fonts.load('500 48px "DM Sans"').catch(function () {}) : Promise.resolve(); }
   function slug() { return (location.pathname.split('/').filter(Boolean).pop() || 'entrada'); }
   function shareImage(kind, btn) {
     var story = kind === 'story';

@@ -23,7 +23,7 @@
   var DICT = {
     'nav.portfolio': ['Portafolio', 'Portfolio'],
     'nav.blog': ['Blog', 'Blog'],
-    'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.citas': ['Citas', 'Quotes'],
+    'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.pensamientos': ['Pensamientos', 'Thoughts'],
     'tabs.label': ['Filtrar entradas', 'Filter posts'],
     'sort': ['Ordenar', 'Sort'],
     'sort.rel': ['Relevancia', 'Relevance'], 'sort.recent': ['Más recientes', 'Newest'], 'sort.old': ['Más antiguos', 'Oldest'],
@@ -62,8 +62,8 @@
   };
   /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */
   var VALUES = {
-    'Post corto': 'Short post', 'Columna de opinión': 'Opinion column', 'Cita': 'Quote', 'Ensayo': 'Essay', 'Artículo': 'Article', 'Crónica': 'Chronicle',
-    'Producto': 'Product', 'IA': 'AI', 'Empleo': 'Jobs', 'Pymes': 'SMBs', 'Logística': 'Logistics', 'Automotriz': 'Automotive', 'Citas': 'Quotes'
+    'Columna de opinión': 'Opinion column', 'Ensayo': 'Essay', 'Artículo': 'Article',
+    'Producto': 'Product', 'IA': 'AI', 'Empleo': 'Jobs', 'Pymes': 'SMBs', 'Logística': 'Logistics', 'Automotriz': 'Automotive'
   };
 
   function t(key, vars) {
