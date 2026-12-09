@@ -8,11 +8,12 @@
 
   function dateOf(p) { return new Date(p.date.length <= 10 ? p.date + 'T12:00:00Z' : p.date); }
   function tzOf(d) { return d.getTime() < MOVE ? 'America/Santiago' : 'Europe/Madrid'; }
+  function loc() { return (typeof window !== 'undefined' && window.Site) ? window.Site.locale() : 'es'; }
   function fmtShort(d) {
-    return d.toLocaleDateString('es', { timeZone: tzOf(d), day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
+    return d.toLocaleDateString(loc(), { timeZone: tzOf(d), day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
   }
   function fmtLong(d) {
-    return d.toLocaleDateString('es', { timeZone: tzOf(d), day: 'numeric', month: 'long', year: 'numeric' });
+    return d.toLocaleDateString(loc(), { timeZone: tzOf(d), day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   function flat(s) {

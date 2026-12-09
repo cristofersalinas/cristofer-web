@@ -1,5 +1,6 @@
 /* Visor de documentos (por ejemplo, el extracto de una revista) dentro de la página de una entrada */
 (function () {
+  var Site = window.Site || { t: function (k) { return k; } };
   var btn = document.querySelector('.doc-open');
   if (!btn) return;
   var pages = [];
@@ -9,16 +10,16 @@
   btn.addEventListener('click', function () {
     if (!dlg) {
       dlg = el('dialog', 'doc');
-      dlg.setAttribute('aria-label', 'Visor del documento');
+      dlg.setAttribute('aria-label', Site.t('doc.viewer'));
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       document.body.appendChild(dlg);
       var bar = el('div', 'doc-bar');
       bar.appendChild(el('span', 'doc-title', btn.getAttribute('data-title') || 'Documento'));
-      var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
+      var cl = el('button', 'doc-close', Site.t('doc.close')); cl.type = 'button';
       cl.addEventListener('click', function () { dlg.close(); });
       bar.appendChild(cl); dlg.appendChild(bar);
       var sc = el('div', 'doc-pages');
-      pages.forEach(function (src, i) { var im = el('img'); im.src = src; im.alt = 'Página ' + (i + 1) + ' de ' + pages.length; sc.appendChild(im); });
+      pages.forEach(function (src, i) { var im = el('img'); im.src = src; im.alt = Site.t('doc.page', { i: i + 1, n: pages.length }); sc.appendChild(im); });
       dlg.appendChild(sc);
     }
     dlg.showModal();

@@ -1,6 +1,7 @@
 (function () {
   var TABS = ['todo', 'fintech', 'marketplace', 'citas'];
   var Lib = window.BlogLib;
+  var Site = window.Site || { t: function (k) { return k; }, tr: function (v) { return v; }, locale: function () { return 'es'; }, apply: function () {}, onLang: function () {} };
   var list = document.getElementById('post-list');
   var empty = document.getElementById('empty');
   var status = document.getElementById('status');
@@ -27,7 +28,7 @@
   function fmt(d) { return Lib.fmtShort(d); }
   function monthName(ym) {
     var a = ym.split('-');
-    var n = new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleDateString('es', { timeZone: 'UTC', month: 'long' });
+    var n = new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleDateString(Site.locale(), { timeZone: 'UTC', month: 'long' });
     return n.charAt(0).toUpperCase() + n.slice(1);
   }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
@@ -110,11 +111,11 @@
   function tagsOf(p) {
     var tags = el('ul', 'post-tags');
     [['industry', p.industry], ['type', p._type]].forEach(function (t) {
-      if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], t[1]));
+      if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], Site.tr(t[1])));
     });
-    if (p.backing) tags.appendChild(el('li', 'tag-backing', 'En ' + p.backing));
+    if (p.backing) tags.appendChild(el('li', 'tag-backing', Site.t('backing', { x: p.backing })));
     if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
-    if (p.example) tags.appendChild(el('li', 'tag-example', 'Ejemplo'));
+    if (p.example) tags.appendChild(el('li', 'tag-example', Site.t('example')));
     return tags;
   }
   function metaOf(p, cls) {
@@ -190,7 +191,7 @@
     function fill(target, map, key) {
       target.textContent = '';
       Object.keys(map).sort(function (a, b) { return map[b] - map[a] || a.localeCompare(b); }).forEach(function (k) {
-        var li = el('li'); li.appendChild(link(k, map[k], state, null, key, k)); target.appendChild(li);
+        var li = el('li'); li.appendChild(link(Site.tr(k), map[k], state, null, key, k)); target.appendChild(li);
       });
     }
     fill(typesEl, countBy(function (p) { return p._type; }), 'tipo');
@@ -210,18 +211,18 @@
     status.textContent = '';
     var active = [];
     if (state.m) active.push(['m', monthName(state.m) + ' ' + state.m.slice(0, 4)]);
-    if (state.tipo) active.push(['tipo', state.tipo]);
-    if (state.ind) active.push(['ind', state.ind]);
+    if (state.tipo) active.push(['tipo', Site.tr(state.tipo)]);
+    if (state.ind) active.push(['ind', Site.tr(state.ind)]);
     if (state.q) active.push(['q', '«' + state.q + '»']);
-    status.appendChild(el('span', 'count-text', n + (n === 1 ? ' entrada' : ' entradas')));
+    status.appendChild(el('span', 'count-text', n + ' ' + Site.t(n === 1 ? 'entry' : 'entries')));
     active.forEach(function (a) {
       var b = el('button', 'chip-x', a[1] + ' ×'); b.type = 'button';
-      b.setAttribute('aria-label', 'Quitar filtro ' + a[1]);
+      b.setAttribute('aria-label', Site.t('rm.filter', { x: a[1] }));
       b.addEventListener('click', function () { var o = {}; o[a[0]] = ''; if (a[0] === 'q') input.value = ''; go(withState(state, o)); });
       status.appendChild(b);
     });
     if (active.length) {
-      var c = el('button', 'clear', 'Quitar filtros'); c.type = 'button';
+      var c = el('button', 'clear', Site.t('rm.all')); c.type = 'button';
       c.addEventListener('click', function () { input.value = ''; go(withState(state, { m: '', tipo: '', ind: '', q: '' })); });
       status.appendChild(c);
     }
@@ -257,4 +258,5 @@
   window.addEventListener('hashchange', function () { state = readState(); input.value = state.q; render(); });
   input.value = state.q;
   render();
+  Site.onLang(function () { render(); });
 })();

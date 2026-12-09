@@ -36,10 +36,10 @@ function imgSize(file) {
 
 function tagsHtml(p) {
   const t = [];
-  if (p.industry) t.push(`<li class="tag-industry">${esc(p.industry)}</li>`);
+  if (p.industry) t.push(`<li class="tag-industry" data-tr>${esc(p.industry)}</li>`);
   const type = p.type || (p.source ? 'Post corto' : '');
-  if (type) t.push(`<li class="tag-type">${esc(type)}</li>`);
-  if (p.backing) t.push(`<li class="tag-backing">En ${esc(p.backing)}</li>`);
+  if (type) t.push(`<li class="tag-type" data-tr>${esc(type)}</li>`);
+  if (p.backing) t.push(`<li class="tag-backing" data-i18n="backing" data-x="${esc(p.backing)}">En ${esc(p.backing)}</li>`);
   if (p.source) t.push(`<li class="tag-source">${esc(SRC[p.source] || p.source)}</li>`);
   return `<ul class="post-tags">${t.join('')}</ul>`;
 }
@@ -86,7 +86,7 @@ function cardHtml(o) {
   const kind = [o.industry, o.type || (o.source ? 'Post corto' : '')].filter(Boolean).join(' · ');
   return `<a class="rel-card" href="/blog/${o._slug}/">
   ${img}
-  <span class="rel-meta">${esc(L.fmtShort(o._d))}${kind ? ' · ' + esc(kind) : ''}</span>
+  <span class="rel-meta"><time datetime="${o._d.toISOString()}" data-fmt="short">${esc(L.fmtShort(o._d))}</time>${kind ? ' · <span data-tr>' + esc(kind) + '</span>' : ''}</span>
   <span class="rel-title">${esc(pv.title)}</span>
   ${pv.desc ? `<span class="rel-desc">${esc(pv.desc)}</span>` : ''}
 </a>`;
@@ -107,10 +107,10 @@ function page(p) {
   const kicker = [p.industry, type].filter(Boolean).join(' · ');
   const actions = [];
   if (p.pages) {
-    actions.push(`<button class="doc-btn doc-open" type="button" data-title="${esc(title)}" data-pages='${esc(JSON.stringify(p.pages.map(rootUrl)))}' data-open="${p.openAt || 0}">Ver el extracto (${p.pages.length} págs.)</button>`);
-    if (p.pdf) actions.push(`<a class="doc-link" href="${rootUrl(p.pdf)}" download>Descargar PDF</a>`);
+    actions.push(`<button class="doc-btn doc-open" type="button" data-i18n="doc.open" data-n="${p.pages.length}" data-title="${esc(title)}" data-pages='${esc(JSON.stringify(p.pages.map(rootUrl)))}' data-open="${p.openAt || 0}">Ver el extracto (${p.pages.length} págs.)</button>`);
+    if (p.pdf) actions.push(`<a class="doc-link" href="${rootUrl(p.pdf)}" download data-i18n="doc.dl">Descargar PDF</a>`);
   }
-  if (p.source && p.sourceUrl) actions.push(`<a class="post-origin" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver el post original en ${esc(SRC[p.source] || p.source)} ↗</a>`);
+  if (p.source && p.sourceUrl) actions.push(`<a class="post-origin" data-i18n="origin" data-x="${esc(SRC[p.source] || p.source)}" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver el post original en ${esc(SRC[p.source] || p.source)} ↗</a>`);
   const desc = pv.desc || title;
   const ogImg = p.hero || p.image;
   const url = `${SITE}/blog/${p._slug}/`;
@@ -136,6 +136,7 @@ ${ogImg ? `<meta property="og:image" content="${SITE}${rootUrl(ogImg)}">` : ''}
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/article.css">
+<script src="/site.js"></script>
 <script src="/script.js" defer></script>
 <script src="/blog/article.js" defer></script>
 </head>
@@ -144,21 +145,21 @@ ${ogImg ? `<meta property="og:image" content="${SITE}${rootUrl(ogImg)}">` : ''}
   <div class="topbar-inner">
     <a class="brand" href="/">Cristofer Salinas</a>
     <nav class="topnav" aria-label="Principal">
-      <a href="/">Portafolio</a>
-      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/" data-i18n="nav.portfolio">Portafolio</a>
+      <a href="/blog/" aria-current="page" data-i18n="nav.blog">Blog</a>
     </nav>
   </div>
 </header>
-<nav class="crumbs" aria-label="Ruta de navegación">
-  <div class="crumbs-in"><a href="/">Inicio</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${p.industry ? `<span aria-hidden="true">›</span><span aria-current="page">${esc(p.industry)}</span>` : ''}</div>
+<nav class="crumbs" aria-label="Ruta de navegación" data-i18n-attr="aria-label:crumb.label">
+  <div class="crumbs-in"><a href="/" data-i18n="crumb.home">Inicio</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${p.industry ? `<span aria-hidden="true">›</span><span aria-current="page" data-tr>${esc(p.industry)}</span>` : ''}</div>
 </nav>
 ${hero}
 <main class="article">
   <header class="a-head" data-reveal>
-    ${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}
+    ${kicker ? `<p class="kicker" data-tr>${esc(kicker)}</p>` : ''}
     <h1>${esc(title)}</h1>
     ${dek}
-    <div class="a-meta"><span>Cristofer Salinas</span><time datetime="${p._d.toISOString()}">${esc(L.fmtLong(p._d))}</time><span>${L.readMin(p)} min de lectura</span></div>
+    <div class="a-meta"><span>Cristofer Salinas</span><time datetime="${p._d.toISOString()}" data-fmt="long">${esc(L.fmtLong(p._d))}</time><span data-i18n="read" data-n="${L.readMin(p)}">${L.readMin(p)} min de lectura</span></div>
   </header>
   <div class="a-body" data-reveal>
 ${topFig}
@@ -168,21 +169,21 @@ ${bodyHtml(p, title)}
     ${tagsHtml(p)}
     ${actions.length ? `<div class="a-actions">${actions.join('')}</div>` : ''}
   </div>
-  <section class="author-box" aria-label="Autor" data-reveal>
+  <section class="author-box" aria-label="Autor" data-i18n-attr="aria-label:author" data-reveal>
     <div>
-      <p class="kicker">Escrito por</p>
+      <p class="kicker" data-i18n="written">Escrito por</p>
       <p class="author-name">Cristofer Salinas</p>
-      <p class="author-bio">Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
+      <p class="author-bio" data-i18n="bio">Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
     </div>
-    <a class="btn-outline" href="/blog/">Ver el blog →</a>
+    <a class="btn-outline" href="/blog/" data-i18n="see.blog">Ver el blog →</a>
   </section>
 </main>
 <section class="more" aria-labelledby="mas">
-  <h2 id="mas">Sigue leyendo</h2>
+  <h2 id="mas" data-i18n="keep.reading">Sigue leyendo</h2>
   <div class="rel-grid" data-reveal>
 ${related}
   </div>
-  <p class="more-cta"><a class="btn-outline" href="/blog/">Ver más entradas →</a></p>
+  <p class="more-cta"><a class="btn-outline" href="/blog/" data-i18n="see.more">Ver más entradas →</a></p>
 </section>
 <div class="site-foot">
   <footer>

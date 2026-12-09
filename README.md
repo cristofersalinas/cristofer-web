@@ -61,3 +61,14 @@ Las redirecciones viven en `vercel.json` y **se generan** con:
 - **Tipos de texto:** `/tipo/columna-de-opinion`, `/tipo/ensayo`, `/tipo/post-corto`, etc.
 - **Secciones del portafolio:** `/welpay`, `/creditalo`, `/finfast`, `/xepelin`, `/mecanu`, `/trabajos` (también `/proyectos`, `/portafolio`) y `/contacto`. Cada proyecto tiene `id` en su `<article>`.
 - Ejecuta el script cuando cambien las categorías o industrias de `blog/posts.js`, o los proyectos de `index.html`, y sube `vercel.json`.
+
+## Idioma y modo oscuro
+
+- `site.js` (se carga en el `<head>` de todas las páginas) gestiona **tema** (claro/oscuro) e **idioma** (es/en).
+- Dos interruptores minimalistas (EN/ES y sol/luna) en la barra superior del blog y de cada entrada. La elección se guarda en `localStorage` (`theme`, `lang`) y el tema también se respeta en el portafolio.
+- Sin elección guardada: el tema sigue al sistema y el idioma al del navegador (español si empieza por `es`, si no inglés).
+- Los textos de la interfaz en inglés están en el diccionario `DICT` de `site.js`; los valores de tipo e industria (p. ej. «Columna de opinión» → «Opinion column») en `VALUES`. El valor original sigue siendo la clave de los filtros y de las URLs cortas.
+- En HTML: `data-i18n="clave"` (texto), `data-i18n-attr="atributo:clave"` (atributos), `data-tr` (valores de tipo/industria) y `<time data-fmt="long|short">` (fechas).
+- **El contenido de las entradas no se traduce**: cada texto queda en el idioma en que se escribió.
+- Tras cambiar plantillas o textos, ejecuta `node scripts/build-posts.js` y sube las páginas generadas.
+- El CSS del modo oscuro tiene dos variantes: automática (`@media prefers-color-scheme`, salvo que `data-theme="light"`) y manual (`:root[data-theme="dark"]`).

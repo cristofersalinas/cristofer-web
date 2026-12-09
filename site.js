@@ -1,0 +1,123 @@
+/* Tema (claro/oscuro) e idioma (es/en) de todo el sitio. Se carga en el <head>, sin defer, para evitar el parpadeo.
+   - Tema: guarda 'light' | 'dark' en localStorage. Sin elección, sigue al sistema.
+   - Idioma: guarda 'es' | 'en'. Sin elección, usa el idioma del navegador.
+   - El texto base de las páginas está en español; los textos en inglés viven en DICT. */
+(function () {
+  var root = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- tema ---------- */
+  var theme = get('theme');
+  if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme:dark)').matches;
+  }
+
+  /* ---------- idioma ---------- */
+  var lang = get('lang');
+  if (lang !== 'es' && lang !== 'en') lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  root.setAttribute('lang', lang);
+
+  var DICT = {
+    'nav.portfolio': ['Portafolio', 'Portfolio'],
+    'nav.blog': ['Blog', 'Blog'],
+    'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.citas': ['Citas', 'Quotes'],
+    'tabs.label': ['Filtrar entradas', 'Filter posts'],
+    'sort': ['Ordenar', 'Sort'],
+    'sort.rel': ['Relevancia', 'Relevance'], 'sort.recent': ['Más recientes', 'Newest'], 'sort.old': ['Más antiguos', 'Oldest'],
+    'sort.title': ['Relevancia: imagen o documento, respaldo de un medio, extensión, vocabulario técnico y temas (fintech, estadística, probabilidad)',
+                   'Relevance: image or document, media backing, length, technical vocabulary and topics (fintech, statistics, probability)'],
+    'empty': ['Todavía no hay entradas en esta categoría.', 'No posts in this category yet.'],
+    'search': ['Buscar en el blog', 'Search the blog'],
+    'side.archive': ['Archivo', 'Archive'], 'side.type': ['Tipo', 'Type'], 'side.industry': ['Industria', 'Industry'],
+    'side.label': ['Explorar el blog', 'Explore the blog'],
+    'bio': ['Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.',
+            'Intrapreneur and fan of fintech and marketplaces. Product Manager with over 5 years in fintech, lending and marketplaces.'],
+    'portfolio.link': ['Ver mi portafolio', 'See my portfolio'],
+    'entry': ['entrada', 'post'], 'entries': ['entradas', 'posts'],
+    'rm.filter': ['Quitar filtro {x}', 'Remove filter {x}'], 'rm.all': ['Quitar filtros', 'Clear filters'],
+    'crumb.home': ['Inicio', 'Home'], 'crumb.label': ['Ruta de navegación', 'Breadcrumb'],
+    'read': ['{n} min de lectura', '{n} min read'],
+    'written': ['Escrito por', 'Written by'], 'author': ['Autor', 'Author'],
+    'see.blog': ['Ver el blog →', 'See the blog →'], 'see.more': ['Ver más entradas →', 'More posts →'],
+    'keep.reading': ['Sigue leyendo', 'Keep reading'],
+    'doc.open': ['Ver el extracto ({n} págs.)', 'View the excerpt ({n} pp.)'], 'doc.dl': ['Descargar PDF', 'Download PDF'],
+    'doc.viewer': ['Visor del documento', 'Document viewer'], 'doc.close': ['Cerrar', 'Close'], 'doc.page': ['Página {i} de {n}', 'Page {i} of {n}'],
+    'origin': ['Ver el post original en {x} ↗', 'See the original post on {x} ↗'],
+    'sw.lang': ['Cambiar idioma', 'Switch language'], 'sw.theme': ['Cambiar entre modo claro y oscuro', 'Switch between light and dark mode'],
+    'backing': ['En {x}', 'In {x}'], 'example': ['Ejemplo', 'Example'],
+    'title.blog': ['Blog · Cristofer Salinas', 'Blog · Cristofer Salinas']
+  };
+  /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */
+  var VALUES = {
+    'Post corto': 'Short post', 'Columna de opinión': 'Opinion column', 'Cita': 'Quote', 'Ensayo': 'Essay', 'Artículo': 'Article', 'Crónica': 'Chronicle',
+    'Producto': 'Product', 'IA': 'AI', 'Empleo': 'Jobs', 'Pymes': 'SMBs', 'Logística': 'Logistics', 'Automotriz': 'Automotive', 'Citas': 'Quotes'
+  };
+
+  function t(key, vars) {
+    var e = DICT[key]; var s = e ? e[lang === 'en' ? 1 : 0] : key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+  function tr(v) { return lang === 'en' && VALUES[v] ? VALUES[v] : v; }
+  function locale() { return lang === 'en' ? 'en' : 'es'; }
+
+  function apply(rootEl) {
+    var r = rootEl || document;
+    Array.prototype.forEach.call(r.querySelectorAll('[data-i18n]'), function (n) {
+      var vars = n.dataset.n ? { n: n.dataset.n } : n.dataset.x ? { x: n.dataset.x } : null;
+      n.textContent = t(n.dataset.i18n, vars);
+    });
+    Array.prototype.forEach.call(r.querySelectorAll('[data-i18n-attr]'), function (n) {
+      n.dataset.i18nAttr.split(';').forEach(function (pair) { var a = pair.split(':'); n.setAttribute(a[0], t(a[1])); });
+    });
+    Array.prototype.forEach.call(r.querySelectorAll('[data-tr]'), function (n) {
+      if (n.dataset.orig == null) n.dataset.orig = n.textContent;
+      n.textContent = n.dataset.orig.split(' · ').map(tr).join(' · ');
+    });
+    Array.prototype.forEach.call(r.querySelectorAll('time[data-fmt]'), function (n) {
+      var d = new Date(n.getAttribute('datetime'));
+      var tz = d.getTime() < Date.UTC(2026, 6, 1) ? 'America/Santiago' : 'Europe/Madrid';
+      var o = n.dataset.fmt === 'long' ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' };
+      o.timeZone = tz;
+      n.textContent = d.toLocaleDateString(locale(), o).replace(/\./g, '');
+    });
+    var ttl = document.querySelector('title[data-i18n]'); if (ttl) ttl.textContent = t(ttl.dataset.i18n);
+  }
+
+  var listeners = [];
+  function setLang(l) {
+    lang = l; set('lang', l); root.setAttribute('lang', l);
+    apply(); syncSwitches();
+    listeners.forEach(function (fn) { fn(l); });
+  }
+  function setTheme(th) { set('theme', th); root.setAttribute('data-theme', th); syncSwitches(); }
+
+  /* ---------- interruptores (minimalistas, en la barra superior) ---------- */
+  var SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg>';
+  var MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"></path></svg>';
+  var btnLang, btnTheme;
+  function syncSwitches() {
+    if (btnLang) { btnLang.textContent = lang === 'en' ? 'ES' : 'EN'; btnLang.setAttribute('aria-label', t('sw.lang')); btnLang.title = t('sw.lang'); }
+    if (btnTheme) { btnTheme.innerHTML = isDark() ? SUN : MOON; btnTheme.setAttribute('aria-label', t('sw.theme')); btnTheme.title = t('sw.theme'); }
+  }
+  function mount() {
+    var nav = document.querySelector('.topnav');
+    if (nav && !nav.querySelector('.sw')) {
+      var box = document.createElement('span'); box.className = 'sw-box';
+      btnLang = document.createElement('button'); btnLang.type = 'button'; btnLang.className = 'sw sw-lang';
+      btnTheme = document.createElement('button'); btnTheme.type = 'button'; btnTheme.className = 'sw sw-theme';
+      btnLang.addEventListener('click', function () { setLang(lang === 'en' ? 'es' : 'en'); });
+      btnTheme.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark'); });
+      box.appendChild(btnLang); box.appendChild(btnTheme); nav.appendChild(box);
+      syncSwitches();
+    }
+    apply();
+    window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncSwitches);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+
+  window.Site = { t: t, tr: tr, locale: locale, apply: apply, onLang: function (fn) { listeners.push(fn); }, get lang() { return lang; } };
+})();

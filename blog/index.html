@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog · Cristofer Salinas</title>
+<title data-i18n="title.blog">Blog · Cristofer Salinas</title>
 <meta name="description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
 <meta property="og:title" content="Blog · Cristofer Salinas">
 <meta property="og:description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
@@ -11,6 +11,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="blog.css">
+<script src="../site.js"></script>
 <script src="lib.js" defer></script>
 <script src="posts.js" defer></script>
 <script src="blog.js" defer></script>
@@ -20,8 +21,8 @@
   <div class="topbar-inner">
     <a class="brand" href="../">Cristofer Salinas</a>
     <nav class="topnav" aria-label="Principal">
-      <a href="../">Portafolio</a>
-      <a href="./" aria-current="page">Blog</a>
+      <a href="../" data-i18n="nav.portfolio">Portafolio</a>
+      <a href="./" aria-current="page" data-i18n="nav.blog">Blog</a>
     </nav>
   </div>
 </header>
@@ -30,26 +31,26 @@
   <main class="main">
     <h1 class="page-title">Blog</h1>
 
-    <div class="tabs" role="tablist" aria-label="Filtrar entradas">
-      <button role="tab" data-filter="todo" aria-selected="true">Todo</button>
-      <button role="tab" data-filter="fintech" aria-selected="false" tabindex="-1">Fintech</button>
-      <button role="tab" data-filter="marketplace" aria-selected="false" tabindex="-1">Marketplace</button>
-      <button role="tab" data-filter="citas" aria-selected="false" tabindex="-1">Citas</button>
+    <div class="tabs" role="tablist" aria-label="Filtrar entradas" data-i18n-attr="aria-label:tabs.label">
+      <button role="tab" data-filter="todo" aria-selected="true" data-i18n="tab.todo">Todo</button>
+      <button role="tab" data-filter="fintech" aria-selected="false" tabindex="-1" data-i18n="tab.fintech">Fintech</button>
+      <button role="tab" data-filter="marketplace" aria-selected="false" tabindex="-1" data-i18n="tab.marketplace">Marketplace</button>
+      <button role="tab" data-filter="citas" aria-selected="false" tabindex="-1" data-i18n="tab.citas">Citas</button>
     </div>
 
     <div class="listbar">
       <div id="status" class="status" aria-live="polite"></div>
-      <label class="sort" title="Relevancia: imagen o documento, respaldo de un medio, extensión, vocabulario técnico y temas (fintech, estadística, probabilidad)">
-        <span>Ordenar</span>
+      <label class="sort" title="Relevancia: imagen o documento, respaldo de un medio, extensión, vocabulario técnico y temas (fintech, estadística, probabilidad)" data-i18n-attr="title:sort.title">
+        <span data-i18n="sort">Ordenar</span>
         <select id="sort">
-          <option value="rel">Relevancia</option>
-          <option value="recent">Más recientes</option>
-          <option value="old">Más antiguos</option>
+          <option value="rel" data-i18n="sort.rel">Relevancia</option>
+          <option value="recent" data-i18n="sort.recent">Más recientes</option>
+          <option value="old" data-i18n="sort.old">Más antiguos</option>
         </select>
       </label>
     </div>
     <div id="post-list"></div>
-    <p id="empty" class="empty" hidden>Todavía no hay entradas en esta categoría.</p>
+    <p id="empty" class="empty" hidden data-i18n="empty">Todavía no hay entradas en esta categoría.</p>
   </main>
 
   <aside class="side">
@@ -57,24 +58,24 @@
       <div class="profile">
         <img src="../img/portrait.jpg" alt="Retrato de Cristofer Salinas" width="88" height="88">
         <h2>Cristofer Salinas</h2>
-        <p>Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
-        <a class="more" href="../">Ver mi portafolio</a>
+        <p data-i18n="bio">Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
+        <a class="more" href="../" data-i18n="portfolio.link">Ver mi portafolio</a>
       </div>
       <form id="search" class="search" role="search">
-        <label class="sr-only" for="q">Buscar en el blog</label>
-        <input id="q" type="search" placeholder="Buscar en el blog" autocomplete="off">
+        <label class="sr-only" for="q" data-i18n="search">Buscar en el blog</label>
+        <input id="q" type="search" placeholder="Buscar en el blog" data-i18n-attr="placeholder:search" autocomplete="off">
       </form>
-      <nav class="side-nav" aria-label="Explorar el blog">
+      <nav class="side-nav" aria-label="Explorar el blog" data-i18n-attr="aria-label:side.label">
         <section>
-          <h3>Archivo</h3>
+          <h3 data-i18n="side.archive">Archivo</h3>
           <div id="archive"></div>
         </section>
         <section>
-          <h3>Tipo</h3>
+          <h3 data-i18n="side.type">Tipo</h3>
           <ul id="types" class="side-list"></ul>
         </section>
         <section>
-          <h3>Industria</h3>
+          <h3 data-i18n="side.industry">Industria</h3>
           <ul id="inds" class="side-list"></ul>
         </section>
       </nav>

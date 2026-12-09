@@ -22,8 +22,11 @@
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;  /* 700 solo en display y cifras */
   --lh-tight:1.25;--lh-body:1.55;--lh-read:1.7;
 }
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#101010;--ink:#edf1f0;--muted:#a7b5b7;--accent:#9acdd0;--name:#c2e6e7;
+    --divider:#2c2c2c;--link:#a6c4c7;--link-hover:#fff;--pill-surface:#222;--pill-ink:#929292}
 @media (prefers-color-scheme:dark){
-  :root{--surface:#101010;--ink:#edf1f0;--muted:#a7b5b7;--accent:#9acdd0;--name:#c2e6e7;
+  :root:not([data-theme="light"]){--surface:#101010;--ink:#edf1f0;--muted:#a7b5b7;--accent:#9acdd0;--name:#c2e6e7;
     --divider:#2c2c2c;--link:#a6c4c7;--link-hover:#fff;--pill-surface:#222;--pill-ink:#929292}
 }
 html{-webkit-text-size-adjust:100%}
@@ -82,7 +85,8 @@ img{display:block;max-width:100%}
 .tip p{margin:0}
 .tip a{display:inline-block;margin-top:8px;font-size:var(--fs-2xs);opacity:.75;text-decoration:underline}
 .tip a:hover{opacity:1}
-@media (prefers-color-scheme:dark){.cover{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}.tip{background:#2a3334;color:#edf1f0}.tip::before{background:#2a3334}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}:root:not([data-theme="light"]) .tip{background:#2a3334;color:#edf1f0}:root:not([data-theme="light"]) .tip::before{background:#2a3334}}
+:root[data-theme="dark"] .cover{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}:root[data-theme="dark"] .tip{background:#2a3334;color:#edf1f0}:root[data-theme="dark"] .tip::before{background:#2a3334}
 @keyframes tip-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tip{animation:none}}
 .read-more{display:inline-block;margin-top:12px;font-size:var(--fs-sm);color:var(--link)}
@@ -134,7 +138,8 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .g-btn[disabled]{opacity:0;pointer-events:none}
 .g-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .g-prev{left:10px}.g-next{right:10px}
-@media (prefers-color-scheme:dark){.gallery{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}.g-frame{box-shadow:0 0 0 .5pt #ffffff2e,0 10px 30px -12px #0008}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gallery{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}:root:not([data-theme="light"]) .g-frame{box-shadow:0 0 0 .5pt #ffffff2e,0 10px 30px -12px #0008}}
+:root[data-theme="dark"] .gallery{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}:root[data-theme="dark"] .g-frame{box-shadow:0 0 0 .5pt #ffffff2e,0 10px 30px -12px #0008}
 @media (max-width:640px){.gallery{--w:84%}.g-stage{padding-top:28px}.g-caption{padding:10px 20px 16px}.g-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.g-stage{scroll-behavior:auto}.g-slide,.g-frame img{transition:none}}
 
@@ -143,3 +148,10 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .video-frame{margin:0 0 24px;border-radius:8px;overflow:hidden;background:var(--c-light,#eee)}
 .video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .video-frame figcaption{padding:10px 4px 0;font-size:var(--fs-xs);color:var(--muted);background:var(--surface)}
+
+/* Interruptores de idioma y tema (minimalistas, solo texto e icono) */
+.sw-box{display:inline-flex;align-items:center;gap:14px;margin-left:8px}
+.sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:var(--fs-xs);font-weight:var(--fw-medium);letter-spacing:.04em;transition:color .16s ease-out}
+.sw:hover{color:var(--ink)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.sw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
