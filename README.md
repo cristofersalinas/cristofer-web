@@ -122,4 +122,4 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 
 Todas las visuales de los proyectos (carrusel, vídeo y cifra) usan el mismo componente `.gallery`: caja de proporción 5:3 (máximo 480 px de alto; 5:4 en móvil) con fotogramas 16:9 centrados. Así el encuadre no cambia de un proyecto a otro; solo cambia en móvil. Efectos (inspirados en la galería de renemorales.com): la diapositiva activa va a color y a escala completa, las demás en gris, atenuadas y con velo suave; degradados en los bordes que se apagan al llegar al extremo; el pie de foto entra deslizándose; las flechas y el teclado navegan. Si hay una sola diapositiva (vídeo de Welpay, cifra de Xepelin) se ocultan las flechas.
 
-Pie de página: arriba solo van «Email» y «CV»; Blog, LinkedIn, X, GitHub y Goodreads están abajo, como iconos.
+Pie de página: arriba van «Email», «CV» y «Blog»; LinkedIn, X, GitHub y Goodreads están abajo, como iconos.
