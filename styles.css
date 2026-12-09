@@ -230,3 +230,14 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 html{scroll-padding-top:80px}
 /* La barra tiene el mismo ancho y posición en todas las páginas. En el portafolio no se muestra el cambio de idioma (el contenido está solo en español) */
 .home .sw-lang{visibility:hidden;pointer-events:none}
+
+/* Pie de página: mismo ancho y posición que la barra superior en todas las páginas */
+.site-foot{max-width:1160px;margin:0 auto;padding:0 24px}
+.site-foot footer{margin-top:96px}
+
+/* Cambio de página sin parpadeo: el navegador mantiene la página anterior hasta que la nueva está lista y la barra no se mueve */
+@view-transition{navigation:auto}
+.topbar{view-transition-name:topbar}
+::view-transition-group(topbar){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

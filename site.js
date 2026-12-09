@@ -116,7 +116,7 @@
     if (btnLang) { btnLang.textContent = lang === 'en' ? 'ES' : 'EN'; btnLang.setAttribute('aria-label', t('sw.lang')); btnLang.title = t('sw.lang'); }
     if (btnTheme) { btnTheme.innerHTML = isDark() ? SUN : MOON; btnTheme.setAttribute('aria-label', t('sw.theme')); btnTheme.title = t('sw.theme'); }
   }
-  function mount() {
+  function bar() {
     var nav = document.querySelector('.topnav');
     if (nav && !nav.querySelector('.sw')) {
       var box = document.createElement('span'); box.className = 'sw-box';
@@ -127,8 +127,12 @@
       box.appendChild(btnLang); box.appendChild(btnTheme); nav.appendChild(box);
       syncSwitches();
     }
-    apply();
-    window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncSwitches);
+    var tb = document.querySelector('.topbar'); if (tb) apply(tb);
+  }
+  var wired = false;
+  function mount() {
+    bar(); apply();
+    if (!wired) { wired = true; window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', syncSwitches); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
@@ -148,5 +152,5 @@
     if (ANALYTICS.goatcounter) add('https://gc.zgo.at/count.js', { 'data-goatcounter': 'https://' + ANALYTICS.goatcounter + '.goatcounter.com/count' });
   })();
 
-  window.Site = { track: track, t: t, tr: tr, locale: locale, apply: apply, onLang: function (fn) { listeners.push(fn); }, get lang() { return lang; } };
+  window.Site = { bar: bar, track: track, t: t, tr: tr, locale: locale, apply: apply, onLang: function (fn) { listeners.push(fn); }, get lang() { return lang; } };
 })();

@@ -132,3 +132,11 @@ Pie de página: arriba van «Email», «CV» y «Blog»; LinkedIn, X, GitHub y G
 ## Barra superior
 
 La barra (marca a la izquierda; Portafolio · Blog; idioma; tema) es la misma en el portafolio, el blog, las entradas y el CV, y se queda **fija** al bajar (`.topbar` en `styles.css`, `position:sticky`). Tiene exactamente el mismo ancho y posición en todas las páginas (así no «salta» al cambiar de una a otra). En el portafolio (`<body class="home">`) no se muestra el cambio de idioma, porque ese contenido solo está en español (`data-lang="es"` en `<html>` fuerza el español). Arriba, bajo el saludo, solo quedan Email y CV. La columna lateral del blog queda pegada justo debajo de la barra.
+
+## Cambio de página sin parpadeo
+
+- **Transición entre páginas** (`@view-transition` en `styles.css`): el navegador mantiene la página anterior hasta que la nueva está lista, y la barra superior no se mueve (`view-transition-name:topbar`). Funciona en Chrome/Edge y Safari recientes; en otros navegadores, la navegación normal.
+- **La barra se monta antes del primer pintado:** `<script>…Site.bar()…</script>` justo después de `</header>` crea los botones de idioma y tema y traduce la barra, para que no aparezcan ni cambien de tamaño un instante después.
+- **Blog:** los scripts del listado llevan `blocking="render"`, así no se pinta la página vacía antes de que aparezcan las entradas.
+- **Tipografía:** DM Sans con `font-display:block` (y precarga), para que no se vea un instante la fuente de reserva.
+- Medido en local: 0 desplazamientos de diseño al cargar el portafolio y el blog.

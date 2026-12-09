@@ -1,7 +1,7 @@
 /* Sistema de diseño de Factorial aplicado al blog: tipografía (DM Sans 300/400/500), escala, proporciones y UI,
    en blanco y negro. Se carga después de styles.css y blog.css, solo en las páginas del blog.
    Para volver al estilo anterior, quita el <link> a este archivo. */
-@font-face{font-family:'DM Sans';src:url(/fonts/DMSans-VariableFont_opsz_wght.ttf) format('truetype');font-weight:100 1000;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/DMSans-VariableFont_opsz_wght.ttf) format('truetype');font-weight:100 1000;font-display:block}
 
 /* ---------- Color: solo blanco, negro y grises neutros ---------- */
 :root,:root[data-theme="light"]{
@@ -93,5 +93,4 @@ body{line-height:1.3}
 .tags li.tag-area{background:var(--ink);color:var(--surface)}
 .tags li.tag-industry{box-shadow:inset 0 0 0 1px var(--divider);color:var(--link)}
 .tip{border-radius:12px;border:1px solid var(--divider)}
-footer{margin-top:140px}
 .g-stage:focus-visible{outline:3px solid color-mix(in srgb,var(--ink) 25%,transparent);outline-offset:3px}

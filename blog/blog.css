@@ -121,5 +121,3 @@ dialog.doc[open]{display:flex;flex-direction:column}
 @media (max-width:560px){.sort>span{display:none}}
 
 
-.site-foot{max-width:1160px;margin:0 auto;padding:0 24px}
-.site-foot footer{margin-top:56px}
