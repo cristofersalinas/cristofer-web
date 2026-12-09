@@ -3,6 +3,8 @@
 
 *,*::before,*::after{box-sizing:border-box}
 :root{
+  --c-light:#d9ebff;--c-dark:#202730; /* un solo color de fondo para las visuales de todos los proyectos */
+
   color-scheme:light dark;
   --surface:#fff;--ink:#232d2e;--muted:#5f7173;--accent:#27636c;--name:#204c54;
   --divider:#dce7e8;--link:#47646a;--link-hover:#161b1c;--pill-surface:#f5f5f5;--pill-ink:#404040;
