@@ -71,3 +71,17 @@ document.documentElement.classList.add('js');
     set(0);
   });
 })();
+
+/* Vídeos en bucle: solo cargan y se reproducen mientras están en pantalla */
+(function () {
+  var vids = document.querySelectorAll('.video-frame video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (i) {
+      var v = i.target;
+      if (i.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
