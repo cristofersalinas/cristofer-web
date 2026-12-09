@@ -37,24 +37,34 @@
 .fig figcaption .cap-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
 .fig-top{margin-top:0}
 
-.a-foot{padding-top:30px;margin-top:40px;border-top:1px solid var(--divider)}
+.a-foot{padding-top:26px;margin-top:36px;border-top:1px solid var(--divider)}
 .a-foot .post-tags{margin-top:0}
 .a-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px;font-size:13px}
 
-.author-box{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:48px;padding:28px 0;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+.author-box{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:36px;padding:26px 0 0;border-top:1px solid var(--divider)}
 .author-name{font-family:var(--font-body);font-size:20px;font-weight:600;margin-top:6px}
 .author-bio{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted);max-width:420px}
 .btn-outline{display:inline-block;padding:10px 18px;border:1px solid var(--ink);border-radius:2px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .16s,color .16s}
 .btn-outline:hover{background:var(--ink);color:var(--surface)}
 .btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* Sigue leyendo */
-.more{max-width:720px;margin:0 auto;padding:56px 24px 96px}
-.more h2{font-family:var(--font-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:4px}
-.more .post:last-of-type{border-bottom:0}
-.more .post-title{font-size:21px}
-.more-cta{margin-top:20px;text-align:center}
-.more .post-open{display:-webkit-box}
+/* Sigue leyendo: tres tarjetas en fila */
+.more{max-width:1040px;margin:0 auto;padding:64px 24px 96px}
+.more h2{font-family:var(--font-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:20px}
+.rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rel-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--divider);border-radius:4px;transition:border-color .16s,transform .16s}
+.rel-card:hover{border-color:var(--ink)}
+.rel-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rel-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;background:var(--pill-surface)}
+.rel-meta{font-size:12px;color:var(--muted)}
+.rel-title{font-size:18px;font-weight:700;line-height:1.28;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.rel-desc{font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.more-cta{margin-top:28px;text-align:center}
+@media (max-width:820px){
+  .rel-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 8px;scrollbar-width:none}
+  .rel-grid::-webkit-scrollbar{display:none}
+  .rel-card{scroll-snap-align:start}
+}
 
 @media (max-width:560px){
   .a-body{font-size:18px}

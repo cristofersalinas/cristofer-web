@@ -82,15 +82,14 @@ function relatedFor(p) {
 }
 function cardHtml(o) {
   const pv = L.preview(o);
-  const img = o.image ? `<img class="post-img" src="${rootUrl(o.image)}" alt="" loading="lazy"${o.imagePos ? ` style="object-position:${esc(o.imagePos)}"` : ''}>` : '';
-  return `<article class="post${o.image ? ' has-image' : ''}">
-  <div class="post-main">
-    <div class="post-meta"><img class="avatar" src="/img/portrait.jpg" alt="" width="24" height="24"><span class="author">Cristofer Salinas</span><span class="dot">·</span><time datetime="${o._d.toISOString()}">${esc(L.fmtShort(o._d))}</time></div>
-    <h3 class="post-title"><a class="post-open" href="/blog/${o._slug}/">${esc(pv.title)}</a></h3>
-    ${pv.desc ? `<p class="post-desc">${esc(pv.desc)}</p>` : ''}
-    ${tagsHtml(o)}
-  </div>${img}
-</article>`;
+  const img = o.image ? `<img class="rel-img" src="${rootUrl(o.image)}" alt="" loading="lazy"${o.imagePos ? ` style="object-position:${esc(o.imagePos)}"` : ''}>` : '';
+  const kind = [o.industry, o.type || (o.source ? 'Post corto' : '')].filter(Boolean).join(' · ');
+  return `<a class="rel-card" href="/blog/${o._slug}/">
+  ${img}
+  <span class="rel-meta">${esc(L.fmtShort(o._d))}${kind ? ' · ' + esc(kind) : ''}</span>
+  <span class="rel-title">${esc(pv.title)}</span>
+  ${pv.desc ? `<span class="rel-desc">${esc(pv.desc)}</span>` : ''}
+</a>`;
 }
 
 function page(p) {
@@ -179,7 +178,9 @@ ${bodyHtml(p, title)}
 </main>
 <section class="more" aria-labelledby="mas">
   <h2 id="mas">Sigue leyendo</h2>
+  <div class="rel-grid">
 ${related}
+  </div>
   <p class="more-cta"><a class="btn-outline" href="/blog/">Ver más entradas →</a></p>
 </section>
 </body>

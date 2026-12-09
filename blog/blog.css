@@ -1,3 +1,6 @@
+/* Paleta del blog: solo blanco, negro y grises */
+:root{--surface:#fff;--ink:#0d0d0d;--muted:#6b6b6b;--accent:#0d0d0d;--name:#0d0d0d;--divider:#e7e7e7;--link:#3d3d3d;--link-hover:#000;--pill-surface:#f2f2f2;--pill-ink:#3d3d3d}
+@media (prefers-color-scheme:dark){:root{--surface:#0c0c0c;--ink:#f2f2f2;--muted:#9b9b9b;--accent:#f2f2f2;--name:#f2f2f2;--divider:#262626;--link:#cfcfcf;--link-hover:#fff;--pill-surface:#1b1b1b;--pill-ink:#bfbfbf}}
 .topbar{border-bottom:1px solid var(--divider)}
 .topbar-inner{max-width:1160px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
 .brand{font-family:var(--font-heading);font-weight:600;font-size:17px}
