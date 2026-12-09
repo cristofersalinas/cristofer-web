@@ -58,6 +58,7 @@
     'nl.ok': ['Listo, gracias por suscribirte.', 'Done, thanks for subscribing.'], 'nl.invalid': ['Escribe un correo válido.', 'Enter a valid email.'],
     'nl.err': ['No se pudo suscribir. Inténtalo de nuevo.', 'Could not subscribe. Please try again.'],
     'nl.soon': ['La suscripción estará disponible muy pronto.', 'Subscriptions will be available very soon.'],
+    'cv.title': ['Currículum', 'Résumé'], 'cv.download': ['Descargar PDF', 'Download PDF'], 'cv.open': ['Abrir en pestaña nueva', 'Open in new tab'], 'cv.page': ['Página {i} del currículum', 'Résumé page {i}'],
     'title.blog': ['Blog · Cristofer Salinas', 'Blog · Cristofer Salinas']
   };
   /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */

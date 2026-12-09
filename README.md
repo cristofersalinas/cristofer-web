@@ -105,3 +105,8 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 ## Tema Factorial en todo el sitio
 
 `factorial.css` se carga ahora también en el portafolio (`index.html`) y en la página 404, además del blog. Las imágenes de vista previa para compartir (`og/`) y la imagen para X/Instagram también son blanco y negro con DM Sans. Para quitar el tema de todo el sitio, borra los `<link rel="stylesheet" href="…factorial.css">` de `index.html`, `404.html`, `blog/index.html` y de la plantilla de `scripts/build-posts.js`.
+
+## CV
+
+- `cv.pdf` es el PDF para descargar. `/cv/` (`cv/index.html`) es el visor: muestra las páginas como imágenes (`img/cv/cv-1.jpg`, `cv-2.jpg`) con botones para descargar o abrir el PDF. El enlace «CV» del portafolio lleva al visor.
+- Para actualizarlo: sustituir `cv.pdf` y regenerar las imágenes de las páginas (se dibujan a 1700 px de ancho desde el PDF) en `img/cv/`. Si cambia el número de páginas, editar `cv/index.html`.

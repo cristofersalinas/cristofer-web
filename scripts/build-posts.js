@@ -299,7 +299,7 @@ writeOg('blog', 'Blog: fintech, marketplaces y producto', 'Blog', 'southamerican
 const xml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const items = posts.slice(0, 30).map(p => { const pv = L.preview(p); return `<item><title>${xml(pv.title)}</title><link>${SITE}/blog/${p._slug}/</link><guid>${SITE}/blog/${p._slug}/</guid><pubDate>${p._d.toUTCString()}</pubDate><description>${xml((pv.desc || pv.title).slice(0, 300))}</description></item>`; }).join('\n');
 fs.writeFileSync(path.join(ROOT, 'blog/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog · Cristofer Salinas</title><link>${SITE}/blog/</link><description>Ensayos, columnas y citas sobre fintech y marketplaces.</description><language>es</language>\n${items}\n</channel></rss>\n`);
-const urls = [SITE + '/', SITE + '/blog/'].concat(posts.map(p => `${SITE}/blog/${p._slug}/`));
+const urls = [SITE + '/', SITE + '/blog/', SITE + '/cv/'].concat(posts.map(p => `${SITE}/blog/${p._slug}/`));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Páginas generadas:', slugs.length);
