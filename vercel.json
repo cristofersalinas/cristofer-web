@@ -1,4 +1,336 @@
 {
   "trailingSlash": true,
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/trabajos",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/trabajos/",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/welpay",
+      "destination": "/#welpay",
+      "permanent": false
+    },
+    {
+      "source": "/welpay/",
+      "destination": "/#welpay",
+      "permanent": false
+    },
+    {
+      "source": "/creditalo",
+      "destination": "/#creditalo",
+      "permanent": false
+    },
+    {
+      "source": "/creditalo/",
+      "destination": "/#creditalo",
+      "permanent": false
+    },
+    {
+      "source": "/finfast",
+      "destination": "/#finfast",
+      "permanent": false
+    },
+    {
+      "source": "/finfast/",
+      "destination": "/#finfast",
+      "permanent": false
+    },
+    {
+      "source": "/xepelin",
+      "destination": "/#xepelin",
+      "permanent": false
+    },
+    {
+      "source": "/xepelin/",
+      "destination": "/#xepelin",
+      "permanent": false
+    },
+    {
+      "source": "/mecanu",
+      "destination": "/#mecanu",
+      "permanent": false
+    },
+    {
+      "source": "/mecanu/",
+      "destination": "/#mecanu",
+      "permanent": false
+    },
+    {
+      "source": "/contacto",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos/",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/portafolio",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/portafolio/",
+      "destination": "/#trabajos",
+      "permanent": false
+    },
+    {
+      "source": "/fintech",
+      "destination": "/blog/#fintech",
+      "permanent": false
+    },
+    {
+      "source": "/fintech/",
+      "destination": "/blog/#fintech",
+      "permanent": false
+    },
+    {
+      "source": "/marketplace",
+      "destination": "/blog/#marketplace",
+      "permanent": false
+    },
+    {
+      "source": "/marketplace/",
+      "destination": "/blog/#marketplace",
+      "permanent": false
+    },
+    {
+      "source": "/citas",
+      "destination": "/blog/#citas",
+      "permanent": false
+    },
+    {
+      "source": "/citas/",
+      "destination": "/blog/#citas",
+      "permanent": false
+    },
+    {
+      "source": "/general",
+      "destination": "/blog/#ind=General",
+      "permanent": false
+    },
+    {
+      "source": "/general/",
+      "destination": "/blog/#ind=General",
+      "permanent": false
+    },
+    {
+      "source": "/startups",
+      "destination": "/blog/#ind=Startups",
+      "permanent": false
+    },
+    {
+      "source": "/startups/",
+      "destination": "/blog/#ind=Startups",
+      "permanent": false
+    },
+    {
+      "source": "/producto",
+      "destination": "/blog/#ind=Producto",
+      "permanent": false
+    },
+    {
+      "source": "/producto/",
+      "destination": "/blog/#ind=Producto",
+      "permanent": false
+    },
+    {
+      "source": "/ia",
+      "destination": "/blog/#ind=IA",
+      "permanent": false
+    },
+    {
+      "source": "/ia/",
+      "destination": "/blog/#ind=IA",
+      "permanent": false
+    },
+    {
+      "source": "/empleo",
+      "destination": "/blog/#ind=Empleo",
+      "permanent": false
+    },
+    {
+      "source": "/empleo/",
+      "destination": "/blog/#ind=Empleo",
+      "permanent": false
+    },
+    {
+      "source": "/pymes",
+      "destination": "/blog/#ind=Pymes",
+      "permanent": false
+    },
+    {
+      "source": "/pymes/",
+      "destination": "/blog/#ind=Pymes",
+      "permanent": false
+    },
+    {
+      "source": "/logistica",
+      "destination": "/blog/#ind=Log%C3%ADstica",
+      "permanent": false
+    },
+    {
+      "source": "/logistica/",
+      "destination": "/blog/#ind=Log%C3%ADstica",
+      "permanent": false
+    },
+    {
+      "source": "/automotriz",
+      "destination": "/blog/#ind=Automotriz",
+      "permanent": false
+    },
+    {
+      "source": "/automotriz/",
+      "destination": "/blog/#ind=Automotriz",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/post-corto",
+      "destination": "/blog/#tipo=Post%20corto",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/post-corto/",
+      "destination": "/blog/#tipo=Post%20corto",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/columna-de-opinion",
+      "destination": "/blog/#tipo=Columna%20de%20opini%C3%B3n",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/columna-de-opinion/",
+      "destination": "/blog/#tipo=Columna%20de%20opini%C3%B3n",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/cita",
+      "destination": "/blog/#tipo=Cita",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/cita/",
+      "destination": "/blog/#tipo=Cita",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/ensayo",
+      "destination": "/blog/#tipo=Ensayo",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/ensayo/",
+      "destination": "/blog/#tipo=Ensayo",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/articulo",
+      "destination": "/blog/#tipo=Art%C3%ADculo",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/articulo/",
+      "destination": "/blog/#tipo=Art%C3%ADculo",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/cronica",
+      "destination": "/blog/#tipo=Cr%C3%B3nica",
+      "permanent": false
+    },
+    {
+      "source": "/tipo/cronica/",
+      "destination": "/blog/#tipo=Cr%C3%B3nica",
+      "permanent": false
+    },
+    {
+      "source": "/marketplaces",
+      "destination": "/blog/#marketplace",
+      "permanent": false
+    },
+    {
+      "source": "/marketplaces/",
+      "destination": "/blog/#marketplace",
+      "permanent": false
+    },
+    {
+      "source": "/cita",
+      "destination": "/blog/#citas",
+      "permanent": false
+    },
+    {
+      "source": "/cita/",
+      "destination": "/blog/#citas",
+      "permanent": false
+    },
+    {
+      "source": "/startup",
+      "destination": "/blog/#ind=Startups",
+      "permanent": false
+    },
+    {
+      "source": "/startup/",
+      "destination": "/blog/#ind=Startups",
+      "permanent": false
+    },
+    {
+      "source": "/pyme",
+      "destination": "/blog/#ind=Pymes",
+      "permanent": false
+    },
+    {
+      "source": "/pyme/",
+      "destination": "/blog/#ind=Pymes",
+      "permanent": false
+    },
+    {
+      "source": "/ai",
+      "destination": "/blog/#ind=IA",
+      "permanent": false
+    },
+    {
+      "source": "/ai/",
+      "destination": "/blog/#ind=IA",
+      "permanent": false
+    },
+    {
+      "source": "/jobs",
+      "destination": "/blog/#ind=Empleo",
+      "permanent": false
+    },
+    {
+      "source": "/jobs/",
+      "destination": "/blog/#ind=Empleo",
+      "permanent": false
+    },
+    {
+      "source": "/writing",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/writing/",
+      "destination": "/blog/",
+      "permanent": false
+    }
+  ]
 }

@@ -49,3 +49,15 @@ Hacer push a `main` despliega la web (https://www.southamericanrocker.com). Tard
 - `/` portafolio · `/blog/` listado · `/blog/<slug>/` cada entrada · cualquier otra ruta muestra `404.html`.
 - `vercel.json` con `trailingSlash: true`: `/blog` redirige a `/blog/`. Es necesario porque las páginas usan rutas relativas (`blog.css`, `lib.js`); sin la barra final se rompían los estilos.
 - Páginas nuevas: crea la carpeta `nombre/index.html` y se sirve en `/nombre/`. Usa rutas absolutas (`/styles.css`) en las páginas nuevas.
+
+### URLs cortas
+
+Las redirecciones viven en `vercel.json` y **se generan** con:
+
+    node scripts/build-routes.js
+
+- **Categorías del blog:** `/fintech`, `/marketplace` (también `/marketplaces`), `/citas` → pestaña del blog.
+- **Industrias:** `/startups`, `/ia`, `/empleo`, `/pymes`, `/logistica`, `/automotriz`, `/producto`, `/general` → filtro por industria.
+- **Tipos de texto:** `/tipo/columna-de-opinion`, `/tipo/ensayo`, `/tipo/post-corto`, etc.
+- **Secciones del portafolio:** `/welpay`, `/creditalo`, `/finfast`, `/xepelin`, `/mecanu`, `/trabajos` (también `/proyectos`, `/portafolio`) y `/contacto`. Cada proyecto tiene `id` en su `<article>`.
+- Ejecuta el script cuando cambien las categorías o industrias de `blog/posts.js`, o los proyectos de `index.html`, y sube `vercel.json`.
