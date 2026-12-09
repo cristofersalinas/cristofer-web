@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Cristofer Salinas</title>
+<meta name="description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
+<meta property="og:title" content="Blog · Cristofer Salinas">
+<meta property="og:description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
+<link rel="preload" href="../fonts/ZalandoSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="blog.css">
+<script src="posts.js" defer></script>
+<script src="blog.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">Cristofer Salinas</a>
+    <nav class="topnav" aria-label="Principal">
+      <a href="../">Portafolio</a>
+      <a href="./" aria-current="page">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <h1 class="page-title">Blog</h1>
+
+    <div class="tabs" role="tablist" aria-label="Filtrar entradas">
+      <button role="tab" data-filter="todo" aria-selected="true">Todo</button>
+      <button role="tab" data-filter="fintech" aria-selected="false" tabindex="-1">Fintech</button>
+      <button role="tab" data-filter="marketplace" aria-selected="false" tabindex="-1">Marketplace</button>
+      <button role="tab" data-filter="citas" aria-selected="false" tabindex="-1">Citas</button>
+    </div>
+
+    <div id="post-list" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden>Todavía no hay entradas en esta categoría.</p>
+  </main>
+
+  <aside class="side">
+    <img src="../img/portrait.jpg" alt="Retrato de Cristofer Salinas" width="88" height="88">
+    <h2>Cristofer Salinas</h2>
+    <p>Product Manager. Escribo sobre fintech, marketplaces y lo que aprendo construyendo producto.</p>
+    <a class="more" href="../">Ver mi portafolio</a>
+  </aside>
+</div>
+</body>
+</html>
