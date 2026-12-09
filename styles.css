@@ -215,7 +215,7 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 @media (prefers-reduced-motion:reduce){.gallery::before,.gallery::after,.g-slide,.g-frame img,.g-frame::after{transition:none}.g-caption.enter{animation:none}}
 
 /* Emoji nativo: se ve como el de iPhone/Mac en dispositivos Apple y con el del sistema en el resto */
-.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;display:inline-block}
+.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;display:inline-block;margin-right:.08em}
 
 /* Logos oficiales de marca (Simple Icons): se rellenan con el color del texto */
 .social-links svg.brand,.share-dialog svg.brand{fill:currentColor;stroke:none}
@@ -241,3 +241,6 @@ html{scroll-padding-top:80px}
 ::view-transition-group(topbar){animation:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Presentación del portafolio: saludo y párrafo en bloques separados */
+.profile-bio p{margin:0}
