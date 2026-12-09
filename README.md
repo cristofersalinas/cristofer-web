@@ -83,9 +83,9 @@ Las redirecciones viven en `vercel.json` y **se generan** con:
 
 **Boletín:** el formulario llama a `api/subscribe.js` (función de Vercel) y guarda el correo en una audiencia de **Resend**. Configuración (una sola vez):
 1. Crear cuenta en resend.com y verificar el dominio `southamericanrocker.com` (registros DNS en Namecheap).
-2. Crear una *Audience* y una API key.
-3. En Vercel → Settings → Environment Variables: `RESEND_API_KEY` y `RESEND_AUDIENCE_ID`. Redesplegar.
-4. Enviar una entrada: `RESEND_API_KEY=… RESEND_AUDIENCE_ID=… NEWSLETTER_FROM="Cristofer <c@southamericanrocker.com>" node scripts/send-newsletter.js <slug>` crea el borrador; con `--send` lo envía. Incluye enlace de baja.
+2. Crear una API key (permiso completo).
+3. En Vercel → Settings → Environment Variables: `RESEND_API_KEY` (obligatoria). Opcional: `RESEND_SEGMENT_ID` para añadir los suscriptores a un segmento concreto. Redesplegar.
+4. Enviar una entrada: `RESEND_API_KEY=… RESEND_SEGMENT_ID=… NEWSLETTER_FROM="Cristofer <c@southamericanrocker.com>" node scripts/send-newsletter.js <slug>` crea el borrador; con `--send` lo envía. Incluye enlace de baja.
 Sin esas variables el formulario muestra «La suscripción estará disponible muy pronto».
 
 **Métricas** (sin cookies, no requieren aviso de cookies): `site.js` carga Vercel Web Analytics y Speed Insights (activar ambos en Vercel → proyecto → Analytics / Speed Insights) y, opcionalmente, GoatCounter (poner su código en `ANALYTICS.goatcounter` de `site.js`). Eventos propios: `share_x`, `share_linkedin`, `share_whatsapp`, `share_copy`, `share_native`, `share_story`, `share_image_x` y `newsletter_subscribe` (los eventos personalizados de Vercel requieren plan Pro; GoatCounter los cuenta gratis). Recomendado además: dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
