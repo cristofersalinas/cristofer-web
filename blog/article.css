@@ -8,7 +8,7 @@
 .hero img{width:100%;height:100%;object-fit:cover}
 
 .article{padding:0 24px}
-.a-head,.a-body,.a-foot,.author-box{max-width:640px;margin-left:auto;margin-right:auto}
+.a-head,.a-body,.a-foot,.engage,.author-box{max-width:640px;margin-left:auto;margin-right:auto}
 .a-head{padding-top:clamp(36px,6vw,64px)}
 .kicker{font-size:var(--fs-2xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .a-head h1{font-family:var(--font-heading);font-weight:var(--fw-bold);font-size:var(--fs-display);line-height:1.06;letter-spacing:-.03em;margin-top:18px;text-wrap:balance}
@@ -49,10 +49,12 @@
 .btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Sigue leyendo: tres tarjetas en fila */
-.more{max-width:1040px;margin:0 auto;padding:64px 24px 8px}
+/* Todo lo de la entrada va en la columna de lectura (640 px). «Sigue leyendo» es una banda aparte, a todo el ancho, con fondo propio. */
+.more{margin:72px 0 0;padding:56px 24px 64px;background:var(--pill-surface)}
+.more>*{max-width:1040px;margin-left:auto;margin-right:auto}
 .more h2{font-family:var(--font-body);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:var(--fw-semibold);color:var(--muted);margin-bottom:20px}
 .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.rel-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--divider);border-radius:4px;transition:border-color .16s,transform .16s}
+.rel-card{background:var(--surface);display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--divider);border-radius:4px;transition:border-color .16s,transform .16s}
 .rel-card:hover{border-color:var(--ink)}
 .rel-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rel-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;background:var(--pill-surface)}

@@ -175,7 +175,7 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .share-btn[hidden]{display:none}
 .share-compact{margin-top:14px}
-.engage{margin:40px 0 8px;padding:24px 0;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);display:grid;gap:28px}
+.engage{margin-top:28px;padding:0;display:grid;gap:28px}
 .nl{display:grid;gap:6px}
 .nl-title{font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
 .nl-sub{font-size:var(--fs-xs);color:var(--muted)}
