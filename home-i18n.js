@@ -23,8 +23,8 @@
     'Startup chilena de logística de marca blanca para talleres mecánicos y servicios de movilidad, con un marketplace de servicios a domicilio.':
       'Chilean white-label logistics startup for auto repair shops and mobility services, with an at-home services marketplace.',
     /* Descripciones de los proyectos */
-    '<p>Construí herramientas de IA con Claude Code que formaron a 70 ejecutivos de cuentas y sustituyeron a un proveedor de 1.000 € al mes sin coste, un ahorro de 12.000 € al año.</p>':
-      '<p>I built AI tools with Claude Code that trained 70 account executives and replaced a €1,000/month vendor at no cost, saving €12,000 a year.</p>',
+    '<p>Construí herramientas de IA que formaron a 70 ejecutivos de cuentas y sustituyeron a un proveedor de 1.000 € al mes sin coste, un ahorro de 12.000 € al año.</p>':
+      '<p>I built AI tools that trained 70 account executives and replaced a €1,000/month vendor at no cost, saving €12,000 a year.</p>',
     '<p>Construí el producto de cero a uno y conseguí un <strong>fondo de deuda de 500.000 USD</strong> (US$500K) para financiar la cartera de préstamos.</p>':
       '<p>I built the product from zero to one and secured a <strong>US$500K debt fund</strong> to finance the loan portfolio.</p>',
     '<p>Desarrollé «FAST», un modelo de lead scoring sobre datos de licitaciones públicas para priorizar la prospección comercial, que dio un <strong>25% de ROI en 8 meses</strong>. Después monté el modelo operativo de una nueva función de Revenue.</p>':
