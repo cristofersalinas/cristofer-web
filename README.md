@@ -157,7 +157,7 @@ Archivos en `img/xepelin/`, de las webs oficiales de cada empresa salvo CCU (Wik
 
 ## Creditalo: diapositiva de escenarios
 
-La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, con los escenarios donde se presentó el proyecto: Abastible, UC Berkeley, Stanford, Plug and Play y South Summit. Archivos `img/creditalo/org-*`: Abastible, UC Berkeley y Stanford (SVG de Wikimedia Commons, dominio público), Plug and Play (SVG oficial de su web) y South Summit (PNG de 4000×1500 de Wikimedia Commons, reducido a 1600 px). Las marcas son de sus titulares y se muestran solo para indicar dónde se presentó el proyecto.
+La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, con los escenarios donde se presentó el proyecto: Abastible, UC Berkeley, Stanford, Plug and Play y South Summit. Archivos `img/creditalo/org-*`: Abastible (SVG de Wikimedia Commons, dominio público), UC Berkeley (SVG oficial de berkeley.edu), Stanford (composición con el Block S y el logotipo «Stanford» en vectores de Wikimedia Commons y «University» del logotipo de Stanford), Plug and Play (SVG oficial de su web) y South Summit (PNG de 4000×1500 de Wikimedia Commons, reducido a 1600 px). Las marcas son de sus titulares y se muestran solo para indicar dónde se presentó el proyecto.
 
 ## Blog: índices y etiquetas simplificados
 
