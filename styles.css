@@ -137,3 +137,7 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 @media (prefers-reduced-motion:reduce){.g-stage{scroll-behavior:auto}.g-slide,.g-frame img{transition:none}}
 
 .entry-text strong{font-weight:var(--fw-semibold)}
+
+.video-frame{margin:0 0 24px;border-radius:8px;overflow:hidden;background:var(--c-light,#eee)}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.video-frame figcaption{padding:10px 4px 0;font-size:var(--fs-xs);color:var(--muted);background:var(--surface)}
