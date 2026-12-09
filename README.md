@@ -89,3 +89,10 @@ Las redirecciones viven en `vercel.json` y **se generan** con:
 Sin esas variables el formulario muestra «La suscripción estará disponible muy pronto».
 
 **Métricas** (sin cookies, no requieren aviso de cookies): `site.js` carga Vercel Web Analytics y Speed Insights (activar ambos en Vercel → proyecto → Analytics / Speed Insights) y, opcionalmente, GoatCounter (poner su código en `ANALYTICS.goatcounter` de `site.js`). Eventos propios: `share_x`, `share_linkedin`, `share_whatsapp`, `share_copy`, `share_native`, `share_story`, `share_image_x` y `newsletter_subscribe` (los eventos personalizados de Vercel requieren plan Pro; GoatCounter los cuenta gratis). Recomendado además: dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
+
+## Tema Factorial (solo blog)
+
+`factorial.css` aplica al blog (listado y entradas) la tipografía, escala, proporciones y UI del sistema de diseño de Factorial, en blanco y negro: DM Sans (300/400/500, tracking -3%), esquinas de 12 px en imágenes y cajas y de 6 px en etiquetas, botones y campos, sin sombras decorativas, hover oscureciendo y foco con anillo de 3 px. Incluye modo claro y oscuro (negro/blanco puros con grises neutros).
+- Se carga después de `blog.css` en `blog/index.html` y de `article.css` en la plantilla de `scripts/build-posts.js`. El portafolio **no** lo usa.
+- Para quitarlo: borrar esos dos `<link>` (y regenerar con `node scripts/build-posts.js`).
+- Para llevarlo al portafolio: añadir el mismo `<link>` en `index.html` tras `styles.css`.

@@ -193,12 +193,12 @@ function page(p) {
 <meta name="twitter:creator" content="@crissttofers">
 <link rel="alternate" type="application/rss+xml" title="Blog · Cristofer Salinas" href="${SITE}/blog/feed.xml">
 <meta property="article:published_time" content="${p._d.toISOString()}">
-<link rel="preload" href="/fonts/ZalandoSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/fonts/ZalandoSansSemiExpanded.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/DMSans-VariableFont_opsz_wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/article.css">
+<link rel="stylesheet" href="/factorial.css">
 <script src="/site.js"></script>
 <script src="/script.js" defer></script>
 <script src="/blog/article.js" defer></script>

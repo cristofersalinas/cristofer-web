@@ -1,0 +1,67 @@
+/* Sistema de diseño de Factorial aplicado al blog: tipografía (DM Sans 300/400/500), escala, proporciones y UI,
+   en blanco y negro. Se carga después de styles.css y blog.css, solo en las páginas del blog.
+   Para volver al estilo anterior, quita el <link> a este archivo. */
+@font-face{font-family:'DM Sans';src:url(/fonts/DMSans-VariableFont_opsz_wght.ttf) format('truetype');font-weight:100 1000;font-display:swap}
+
+/* ---------- Color: solo blanco, negro y grises neutros ---------- */
+:root,:root[data-theme="light"]{
+  color-scheme:light;
+  --surface:#fff;--ink:#000;--muted:#6b6b6b;--accent:#000;--name:#000;
+  --divider:#e6e6e6;--link:#3d3d3d;--link-hover:#000;--pill-surface:#f6f6f6;--pill-ink:#3d3d3d;
+  --font-body:'DM Sans',ui-sans-serif,system-ui,sans-serif;--font-heading:'DM Sans',ui-sans-serif,system-ui,sans-serif;
+  --fw-regular:400;--fw-medium:500;--fw-semibold:500;--fw-bold:500;
+  --fs-display:clamp(40px,6vw,72px);--fs-xl:24px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --surface:#000;--ink:#fff;--muted:#a0a0a0;--accent:#fff;--name:#fff;
+  --divider:#262626;--link:#d0d0d0;--link-hover:#fff;--pill-surface:#171717;--pill-ink:#d0d0d0;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --surface:#000;--ink:#fff;--muted:#a0a0a0;--accent:#fff;--name:#fff;
+    --divider:#262626;--link:#d0d0d0;--link-hover:#fff;--pill-surface:#171717;--pill-ink:#d0d0d0;
+  }
+}
+
+/* ---------- Tipografía: tracking apretado en títulos, pesos 300 / 400 / 500 ---------- */
+body{letter-spacing:-.01em;font-weight:400}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em}
+.page-title,.a-head h1{font-weight:500;letter-spacing:-.04em;line-height:1.02}
+.post-title,.rel-title,.author-name{font-weight:500;letter-spacing:-.025em}
+.post-meta,.a-meta,.rel-meta,.status,.count,.kicker,.crumbs-in{font-weight:300}
+.kicker,.crumbs-in,.more h2{letter-spacing:.06em}
+.post-desc,.dek,.rel-desc{font-weight:300;letter-spacing:-.01em}
+.a-body p,.a-body li{font-weight:400;line-height:1.5;letter-spacing:-.01em}
+.brand,.topnav a{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- Proporciones: más aire, 80 px de margen en escritorio ---------- */
+@media (min-width:1000px){.layout,.topbar-inner,.site-foot{padding-left:80px;padding-right:80px;max-width:1280px}}
+.main{padding-top:80px}
+.page-title{margin-bottom:48px}
+.post{padding:36px 0}
+
+/* ---------- Formas: 12 px en imágenes y cajas, 6 px en etiquetas, botones y campos; sin sombras decorativas ---------- */
+.post-img,.fig img,.rel-img,.doc-pages img{border-radius:12px}
+.profile img{border-radius:12px}
+.post-tags li,.chip-x,.doc-btn{border-radius:6px}
+.post-tags li{padding:4px 9px;font-weight:400}
+.post-tags .tag-type{background:#000;color:#fff}
+:root[data-theme="dark"] .post-tags .tag-type{background:#fff;color:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .post-tags .tag-type{background:#fff;color:#000}}
+.post-tags .tag-backing{box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
+.search input,.nl-row input[type=email]{border-radius:6px;font-weight:400}
+.nl-row button,.btn-outline{border-radius:6px;font-weight:500}
+.btn-outline{border-color:var(--divider)}
+.btn-outline:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rel-card{border-radius:12px;padding:20px}
+.rel-card:hover{border-color:var(--ink)}
+dialog.doc{border-radius:12px}
+.fig figcaption{font-weight:300}
+
+/* ---------- Interacción: hover oscureciendo, foco con anillo de 3 px al 25 % ---------- */
+[role="tab"]{font-weight:400}
+[role="tab"][aria-selected="true"]{font-weight:500}
+.nl-row button:hover{opacity:1;background:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.sw:focus-visible,.share-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--ink) 25%,transparent);outline-offset:3px}
