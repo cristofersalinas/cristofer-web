@@ -117,3 +117,9 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 - **Vercel Web Analytics y Speed Insights:** activados en el plan Hobby (gratis). Los carga `site.js`; no usan cookies.
 
 **GoatCounter (eventos):** cuenta `cristofersalinas` → https://cristofersalinas.goatcounter.com. El código está en `ANALYTICS.goatcounter` de `site.js`. Registra visitas y los eventos `share_*` y `newsletter_subscribe` (aparecen en el panel como rutas `evento/<nombre>`). Gratis para uso personal; sin cookies.
+
+## Visuales del portafolio (misma caja para todos)
+
+Todas las visuales de los proyectos (carrusel, vídeo y cifra) usan el mismo componente `.gallery`: caja de proporción 5:3 (máximo 480 px de alto; 5:4 en móvil) con fotogramas 16:9 centrados. Así el encuadre no cambia de un proyecto a otro; solo cambia en móvil. Efectos (inspirados en la galería de renemorales.com): la diapositiva activa va a color y a escala completa, las demás en gris, atenuadas y con velo suave; degradados en los bordes que se apagan al llegar al extremo; el pie de foto entra deslizándose; las flechas y el teclado navegan. Si hay una sola diapositiva (vídeo de Welpay, cifra de Xepelin) se ocultan las flechas.
+
+Pie de página: arriba solo van «Email» y «CV»; Blog, LinkedIn, X, GitHub y Goodreads están abajo, como iconos.

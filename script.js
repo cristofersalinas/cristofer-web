@@ -35,6 +35,7 @@ document.documentElement.classList.add('js');
     var cap = g.querySelector('.g-caption');
     var prev = g.querySelector('.g-prev'), next = g.querySelector('.g-next');
     var cur = -1, raf = 0;
+    if (slides.length === 1) g.classList.add('single');
 
     function nearest() {
       var c = stage.scrollLeft + stage.clientWidth / 2, best = 0, d = Infinity;
@@ -46,9 +47,15 @@ document.documentElement.classList.add('js');
     }
     function set(i) {
       if (i === cur) return;
+      var cur0 = cur;
       cur = i;
       slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      var dir = cur0 < 0 ? 0 : (i > cur0 ? 1 : -1);
       cap.textContent = slides[i].dataset.caption || '';
+      if (dir && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        cap.style.setProperty('--cx', (dir * 12) + 'px'); cap.classList.remove('enter'); void cap.offsetWidth; cap.classList.add('enter');
+      }
+      g.dataset.pos = slides.length < 2 ? 'start' : (i === 0 ? 'start' : (i === slides.length - 1 ? 'end' : 'mid'));
       prev.disabled = i === 0; next.disabled = i === slides.length - 1;
     }
     function go(i) {
@@ -74,7 +81,7 @@ document.documentElement.classList.add('js');
 
 /* Vídeos en bucle: solo cargan y se reproducen mientras están en pantalla */
 (function () {
-  var vids = document.querySelectorAll('.video-frame video');
+  var vids = document.querySelectorAll('.g-frame video');
   if (!vids.length || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (items) {
     items.forEach(function (i) {
