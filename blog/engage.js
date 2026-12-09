@@ -86,7 +86,7 @@
       var email = (form.elements.email.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = Site.t('nl.invalid'); return; }
       btn.disabled = true; msg.textContent = '…';
-      fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      fetch('/api/subscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email, website: form.elements.website.value, lang: Site.lang, source: location.pathname }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (o) {
