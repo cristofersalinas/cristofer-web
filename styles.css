@@ -228,8 +228,5 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .topnav a:hover{color:var(--link-hover)}
 .topnav a[aria-current="page"]{color:var(--ink)}
 html{scroll-padding-top:80px}
-/* En el portafolio la barra sigue el ancho del contenido y el idioma no se cambia (el contenido está en español) */
-.home .topbar{padding-inline:24px}
-.home .topbar-inner{max-width:960px;padding:0}
-.home .sw-lang{display:none}
-@media (min-width:900px){.home .topbar{padding-inline:80px}}
+/* La barra tiene el mismo ancho y posición en todas las páginas. En el portafolio no se muestra el cambio de idioma (el contenido está solo en español) */
+.home .sw-lang{visibility:hidden;pointer-events:none}
