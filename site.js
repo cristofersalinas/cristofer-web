@@ -48,6 +48,16 @@
     'origin': ['Ver el post original en {x} ↗', 'See the original post on {x} ↗'],
     'sw.lang': ['Cambiar idioma', 'Switch language'], 'sw.theme': ['Cambiar entre modo claro y oscuro', 'Switch between light and dark mode'],
     'backing': ['En {x}', 'In {x}'], 'example': ['Ejemplo', 'Example'],
+    'share': ['Compartir', 'Share'], 'share.native': ['Compartir', 'Share'], 'share.x': ['X', 'X'], 'share.linkedin': ['LinkedIn', 'LinkedIn'], 'share.whatsapp': ['WhatsApp', 'WhatsApp'],
+    'share.copy': ['Copiar enlace', 'Copy link'], 'share.copied': ['Enlace copiado', 'Link copied'],
+    'share.imgx': ['Imagen para X', 'Image for X'], 'share.imgx.ok': ['Imagen descargada', 'Image downloaded'],
+    'share.story': ['Historia de Instagram', 'Instagram story'], 'share.story.ok': ['Imagen descargada: añade el enlace', 'Image saved: add the link sticker'],
+    'nl.title': ['Recibe las entradas nuevas por correo', 'Get new posts by email'],
+    'nl.sub': ['Una vez por entrada. Sin spam; te das de baja cuando quieras.', 'One email per post. No spam; unsubscribe anytime.'],
+    'nl.ph': ['tu@correo.com', 'you@email.com'], 'nl.label': ['Correo electrónico', 'Email address'], 'nl.btn': ['Suscribirme', 'Subscribe'],
+    'nl.ok': ['Listo, gracias por suscribirte.', 'Done, thanks for subscribing.'], 'nl.invalid': ['Escribe un correo válido.', 'Enter a valid email.'],
+    'nl.err': ['No se pudo suscribir. Inténtalo de nuevo.', 'Could not subscribe. Please try again.'],
+    'nl.soon': ['La suscripción estará disponible muy pronto.', 'Subscriptions will be available very soon.'],
     'title.blog': ['Blog · Cristofer Salinas', 'Blog · Cristofer Salinas']
   };
   /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */
@@ -119,5 +129,21 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  window.Site = { t: t, tr: tr, locale: locale, apply: apply, onLang: function (fn) { listeners.push(fn); }, get lang() { return lang; } };
+  /* ---------- métricas (sin cookies, no hace falta aviso de cookies) ---------- */
+  var ANALYTICS = { goatcounter: '' };   // opcional: código de GoatCounter (p. ej. 'cristofer' para cristofer.goatcounter.com)
+  function track(name, data) {
+    try { if (window.va) window.va('event', Object.assign({ name: name }, data || {})); } catch (e) {}
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'evento/' + name, title: name, event: true }); } catch (e) {}
+  }
+  (function analytics() {
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+    function add(src, attrs) { var s = document.createElement('script'); s.src = src; s.defer = true; for (var k in attrs || {}) s.setAttribute(k, attrs[k]); document.head.appendChild(s); }
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    add('/_vercel/insights/script.js');            // Vercel Web Analytics: visitas, páginas, orígenes, países, dispositivos
+    add('/_vercel/speed-insights/script.js');      // Vercel Speed Insights: Core Web Vitals reales
+    if (ANALYTICS.goatcounter) add('https://gc.zgo.at/count.js', { 'data-goatcounter': 'https://' + ANALYTICS.goatcounter + '.goatcounter.com/count' });
+  })();
+
+  window.Site = { track: track, t: t, tr: tr, locale: locale, apply: apply, onLang: function (fn) { listeners.push(fn); }, get lang() { return lang; } };
 })();

@@ -17,6 +17,63 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 const rootUrl = p => '/' + String(p).replace(/^\.\.\//, '').replace(/^\//, '');
 const SRC = L.SRC;
 const SITE = 'https://www.southamericanrocker.com';
+const { execFileSync } = require('child_process');
+
+/* Imagen de vista previa (1200x630) para X, LinkedIn y WhatsApp. Usa rsvg-convert si está instalado (brew install librsvg). */
+const FONTCONF = path.join(ROOT, 'scripts/fonts.conf');
+function wrapLines(text, max, lines) {
+  const words = String(text).split(/\s+/); const out = []; let cur = '';
+  words.forEach(w => { if ((cur + ' ' + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+  if (cur) out.push(cur);
+  if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/[ ,.;:]*\S*$/, '') + '…'; }
+  return out;
+}
+function ogSvg(title, kicker, dateText) {
+  const size = title.length > 90 ? 52 : title.length > 55 ? 62 : 74;
+  const max = Math.floor(1040 / (size * 0.5));
+  const lines = wrapLines(title, max, 4);
+  const startY = 330 - (lines.length - 1) * (size * 0.62);
+  const tspans = lines.map((l, i) => `<tspan x="80" y="${Math.round(startY + i * size * 1.22)}">${esc(l)}</tspan>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fde6c8"/>
+<text x="80" y="110" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="2" fill="#7a5a2f">${esc((kicker || '').toUpperCase())}</text>
+<text font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="${size}" font-weight="700" fill="#2d2720" letter-spacing="-1.5">${tspans}</text>
+<text x="80" y="560" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#2d2720">Cristofer Salinas</text>
+<text x="1120" y="560" text-anchor="end" font-family="Zalando Sans, Helvetica, Arial, sans-serif" font-size="26" fill="#7a5a2f">${esc(dateText || 'southamericanrocker.com')}</text>
+</svg>`;
+}
+let ogOk = true;
+function writeOg(name, title, kicker, dateText) {
+  if (!ogOk) return false;
+  const dir = path.join(ROOT, 'og'); fs.mkdirSync(dir, { recursive: true });
+  const svg = path.join(dir, name + '.svg'), png = path.join(dir, name + '.png');
+  fs.writeFileSync(svg, ogSvg(title, kicker, dateText));
+  try { execFileSync('rsvg-convert', [svg, '-o', png], { env: Object.assign({}, process.env, { FONTCONFIG_FILE: FONTCONF }), stdio: 'ignore' }); }
+  catch (e) { ogOk = false; console.warn('rsvg-convert no disponible: se omiten las imágenes de vista previa'); }
+  fs.rmSync(svg, { force: true });
+  return ogOk;
+}
+
+/* Botones de compartir y formulario de suscripción (el comportamiento vive en blog/engage.js) */
+function shareHtml(compact) {
+  const b = (k, label, cls = '') => `<button type="button" class="share-btn ${cls}" data-share="${k}" data-i18n="share.${k}">${label}</button>`;
+  return `<div class="share${compact ? ' share-compact' : ''}" data-share-bar>
+  <span class="share-label" data-i18n="share">Compartir</span>
+  ${b('native', 'Compartir', 'share-native')}
+  ${b('x', 'X')}${b('linkedin', 'LinkedIn')}${b('whatsapp', 'WhatsApp')}${b('copy', 'Copiar enlace')}
+  ${compact ? '' : b('imgx', 'Imagen para X') + b('story', 'Historia de Instagram')}
+</div>`;
+}
+const NL_HTML = `<form class="nl" data-nl novalidate>
+  <p class="nl-title" data-i18n="nl.title">Recibe las entradas nuevas por correo</p>
+  <p class="nl-sub" data-i18n="nl.sub">Una vez por entrada. Sin spam; te das de baja cuando quieras.</p>
+  <div class="nl-row">
+    <input type="email" name="email" required autocomplete="email" placeholder="tu@correo.com" data-i18n-attr="placeholder:nl.ph;aria-label:nl.label">
+    <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" data-i18n="nl.btn">Suscribirme</button>
+  </div>
+  <p class="nl-msg" role="status" aria-live="polite"></p>
+</form>`;
 
 function imgSize(file) {
   try {
@@ -128,7 +185,13 @@ function page(p) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc.slice(0, 200))}">
 <meta property="og:url" content="${url}">
-${ogImg ? `<meta property="og:image" content="${SITE}${rootUrl(ogImg)}">` : ''}
+<meta property="og:image" content="${SITE}/og/${p._slug}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Cristofer Salinas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@crissttofers">
+<link rel="alternate" type="application/rss+xml" title="Blog · Cristofer Salinas" href="${SITE}/blog/feed.xml">
 <meta property="article:published_time" content="${p._d.toISOString()}">
 <link rel="preload" href="/fonts/ZalandoSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/ZalandoSansSemiExpanded.ttf" as="font" type="font/ttf" crossorigin>
@@ -139,6 +202,7 @@ ${ogImg ? `<meta property="og:image" content="${SITE}${rootUrl(ogImg)}">` : ''}
 <script src="/site.js"></script>
 <script src="/script.js" defer></script>
 <script src="/blog/article.js" defer></script>
+<script src="/blog/engage.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -160,6 +224,7 @@ ${hero}
     <h1>${esc(title)}</h1>
     ${dek}
     <div class="a-meta"><span>Cristofer Salinas</span><time datetime="${p._d.toISOString()}" data-fmt="long">${esc(L.fmtLong(p._d))}</time><span data-i18n="read" data-n="${L.readMin(p)}">${L.readMin(p)} min de lectura</span></div>
+    ${shareHtml(true)}
   </header>
   <div class="a-body" data-reveal>
 ${topFig}
@@ -169,6 +234,10 @@ ${bodyHtml(p, title)}
     ${tagsHtml(p)}
     ${actions.length ? `<div class="a-actions">${actions.join('')}</div>` : ''}
   </div>
+  <section class="engage" data-reveal>
+    ${shareHtml(false)}
+    ${NL_HTML}
+  </section>
   <section class="author-box" aria-label="Autor" data-i18n-attr="aria-label:author" data-reveal>
     <div>
       <p class="kicker" data-i18n="written">Escrito por</p>
@@ -220,4 +289,17 @@ posts.forEach(p => {
   fs.writeFileSync(path.join(dir, 'index.html'), page(p));
 });
 fs.writeFileSync(manifest, JSON.stringify(slugs, null, 1) + '\n');
+
+// Imágenes de vista previa
+posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [p.industry, p.type || (p.source ? 'Post corto' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
+writeOg('home', 'Cristofer Salinas', 'Product Manager', 'southamericanrocker.com');
+writeOg('blog', 'Blog: fintech, marketplaces y producto', 'Blog', 'southamericanrocker.com');
+
+// RSS, sitemap y robots
+const xml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const items = posts.slice(0, 30).map(p => { const pv = L.preview(p); return `<item><title>${xml(pv.title)}</title><link>${SITE}/blog/${p._slug}/</link><guid>${SITE}/blog/${p._slug}/</guid><pubDate>${p._d.toUTCString()}</pubDate><description>${xml((pv.desc || pv.title).slice(0, 300))}</description></item>`; }).join('\n');
+fs.writeFileSync(path.join(ROOT, 'blog/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog · Cristofer Salinas</title><link>${SITE}/blog/</link><description>Ensayos, columnas y citas sobre fintech y marketplaces.</description><language>es</language>\n${items}\n</channel></rss>\n`);
+const urls = [SITE + '/', SITE + '/blog/'].concat(posts.map(p => `${SITE}/blog/${p._slug}/`));
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Páginas generadas:', slugs.length);

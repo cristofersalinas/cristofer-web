@@ -7,6 +7,12 @@
 <meta name="description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
 <meta property="og:title" content="Blog · Cristofer Salinas">
 <meta property="og:description" content="Ensayos, columnas, reseñas y citas de Cristofer Salinas sobre fintech y marketplaces.">
+<meta property="og:image" content="https://www.southamericanrocker.com/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Blog · Cristofer Salinas" href="/blog/feed.xml">
+<link rel="canonical" href="https://www.southamericanrocker.com/blog/">
 <link rel="preload" href="../fonts/ZalandoSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
@@ -15,6 +21,7 @@
 <script src="lib.js" defer></script>
 <script src="posts.js" defer></script>
 <script src="blog.js" defer></script>
+<script src="engage.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -64,6 +71,16 @@
       <form id="search" class="search" role="search">
         <label class="sr-only" for="q" data-i18n="search">Buscar en el blog</label>
         <input id="q" type="search" placeholder="Buscar en el blog" data-i18n-attr="placeholder:search" autocomplete="off">
+      </form>
+      <form class="nl" data-nl novalidate>
+        <p class="nl-title" data-i18n="nl.title">Recibe las entradas nuevas por correo</p>
+        <p class="nl-sub" data-i18n="nl.sub">Una vez por entrada. Sin spam; te das de baja cuando quieras.</p>
+        <div class="nl-row">
+          <input type="email" name="email" required autocomplete="email" placeholder="tu@correo.com" data-i18n-attr="placeholder:nl.ph;aria-label:nl.label">
+          <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" data-i18n="nl.btn">Suscribirme</button>
+        </div>
+        <p class="nl-msg" role="status" aria-live="polite"></p>
       </form>
       <nav class="side-nav" aria-label="Explorar el blog" data-i18n-attr="aria-label:side.label">
         <section>

@@ -72,3 +72,20 @@ Las redirecciones viven en `vercel.json` y **se generan** con:
 - **El contenido de las entradas no se traduce**: cada texto queda en el idioma en que se escribió.
 - Tras cambiar plantillas o textos, ejecuta `node scripts/build-posts.js` y sube las páginas generadas.
 - El CSS del modo oscuro tiene dos variantes: automática (`@media prefers-color-scheme`, salvo que `data-theme="light"`) y manual (`:root[data-theme="dark"]`).
+
+## Compartir, boletín y métricas
+
+**Compartir** (`blog/engage.js`, en cada entrada): botón nativo del móvil, X, LinkedIn, WhatsApp, copiar enlace, *Imagen para X* (1600×900) e *Historia de Instagram* (1080×1920). Las imágenes se dibujan en el navegador. En móvil se abren con el menú de compartir; en escritorio se descargan. Instagram **no permite** que una historia creada desde una web lleve un enlace automático: la imagen dice dónde leerlo y el enlace se añade con el sticker «Enlace» de la app. Los enlaces compartidos llevan `utm_source` para ver de dónde llega la gente.
+
+**Vista previa al pegar el enlace** (X, LinkedIn, WhatsApp, iMessage): cada entrada tiene `og:image` propia en `og/<slug>.png` (1200×630), generada con `node scripts/build-posts.js` (requiere `brew install librsvg`). También `/og/home.png` y `/og/blog.png`.
+
+**SEO y suscripción por RSS:** `blog/feed.xml`, `sitemap.xml` y `robots.txt` se generan con el mismo script.
+
+**Boletín:** el formulario llama a `api/subscribe.js` (función de Vercel) y guarda el correo en una audiencia de **Resend**. Configuración (una sola vez):
+1. Crear cuenta en resend.com y verificar el dominio `southamericanrocker.com` (registros DNS en Namecheap).
+2. Crear una *Audience* y una API key.
+3. En Vercel → Settings → Environment Variables: `RESEND_API_KEY` y `RESEND_AUDIENCE_ID`. Redesplegar.
+4. Enviar una entrada: `RESEND_API_KEY=… RESEND_AUDIENCE_ID=… NEWSLETTER_FROM="Cristofer <c@southamericanrocker.com>" node scripts/send-newsletter.js <slug>` crea el borrador; con `--send` lo envía. Incluye enlace de baja.
+Sin esas variables el formulario muestra «La suscripción estará disponible muy pronto».
+
+**Métricas** (sin cookies, no requieren aviso de cookies): `site.js` carga Vercel Web Analytics y Speed Insights (activar ambos en Vercel → proyecto → Analytics / Speed Insights) y, opcionalmente, GoatCounter (poner su código en `ANALYTICS.goatcounter` de `site.js`). Eventos propios: `share_x`, `share_linkedin`, `share_whatsapp`, `share_copy`, `share_native`, `share_story`, `share_image_x` y `newsletter_subscribe` (los eventos personalizados de Vercel requieren plan Pro; GoatCounter los cuenta gratis). Recomendado además: dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
