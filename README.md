@@ -123,3 +123,8 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 Todas las visuales de los proyectos (carrusel, vídeo y cifra) usan el mismo componente `.gallery`: caja de proporción 5:3 (máximo 480 px de alto; 5:4 en móvil) con fotogramas 16:9 centrados. Así el encuadre no cambia de un proyecto a otro; solo cambia en móvil. Efectos (inspirados en la galería de renemorales.com): la diapositiva activa va a color y a escala completa, las demás en gris, atenuadas y con velo suave; degradados en los bordes que se apagan al llegar al extremo; el pie de foto entra deslizándose; las flechas y el teclado navegan. Si hay una sola diapositiva (vídeo de Welpay, cifra de Xepelin) se ocultan las flechas.
 
 Pie de página: arriba van «Email», «CV» y «Blog»; LinkedIn, X, GitHub y Goodreads están abajo, como iconos.
+
+## Iconos de marca y compartir
+
+- **Logos oficiales** (X, LinkedIn, GitHub, WhatsApp, Instagram, Goodreads) de [Simple Icons](https://simpleicons.org) (licencia CC0). Los SVG originales están en `img/icons/`; en el HTML van en línea (`<svg class="brand">`) para tomar el color del texto. Los iconos de marca son de sus respectivos titulares; solo se usan para enlazar a esos servicios.
+- **Compartir:** un botón con el icono de compartir. En móvil (iPhone, iPad, Android) abre el menú nativo del sistema; en escritorio abre una ventana con X, LinkedIn, WhatsApp, Instagram (imagen de historia), imagen para X, «Más opciones…» (si el navegador lo soporta) y copiar enlace. Lógica en `blog/engage.js`; el botón lo genera `scripts/build-posts.js`.

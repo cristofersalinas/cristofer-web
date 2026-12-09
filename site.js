@@ -48,6 +48,7 @@
     'origin': ['Ver el post original en {x} ↗', 'See the original post on {x} ↗'],
     'sw.lang': ['Cambiar idioma', 'Switch language'], 'sw.theme': ['Cambiar entre modo claro y oscuro', 'Switch between light and dark mode'],
     'backing': ['En {x}', 'In {x}'], 'example': ['Ejemplo', 'Example'],
+    'share.title': ['Compartir esta entrada', 'Share this post'], 'share.close': ['Cerrar', 'Close'], 'share.instagram': ['Instagram', 'Instagram'], 'share.more': ['Más opciones…', 'More options…'], 'share.link': ['Enlace', 'Link'],
     'share': ['Compartir', 'Share'], 'share.native': ['Compartir', 'Share'], 'share.x': ['X', 'X'], 'share.linkedin': ['LinkedIn', 'LinkedIn'], 'share.whatsapp': ['WhatsApp', 'WhatsApp'],
     'share.copy': ['Copiar enlace', 'Copy link'], 'share.copied': ['Enlace copiado', 'Link copied'],
     'share.imgx': ['Imagen para X', 'Image for X'], 'share.imgx.ok': ['Imagen descargada', 'Image downloaded'],
