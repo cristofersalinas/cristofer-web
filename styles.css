@@ -196,3 +196,6 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .g-frame.metric::after{display:none}
 @media (hover:hover){.g-slide:not(.active):hover{scale:.96}}
 @media (prefers-reduced-motion:reduce){.gallery::before,.gallery::after,.g-slide,.g-frame img,.g-frame::after{transition:none}.g-caption.enter{animation:none}}
+
+/* Emoji nativo: se ve como el de iPhone/Mac en dispositivos Apple y con el del sistema en el resto */
+.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;display:inline-block}
