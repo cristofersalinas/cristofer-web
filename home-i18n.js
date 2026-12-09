@@ -5,8 +5,8 @@
   var EN = {
     /* Presentación */
     'Hola, soy <strong>Cristofer</strong> <span class="emoji" aria-hidden="true">👋</span>': 'Hi, I’m <strong>Cristofer</strong> <span class="emoji" aria-hidden="true">👋</span>',
-    'Intraemprendedor. Construí el área de Revenue de una financiera con +10k pymes. Cofundé Mecanu, de 0 a +450 clientes, y Creditalo.com, plataforma de riesgo crediticio con IA donde levanté 500k US$ en deuda. Reporté directo al Chief Risk Officer de Xepelin, fintech Serie B, en Chile y México.':
-      'Intrapreneur. I built the Revenue area at a financial company with 10k+ SMEs. I co-founded Mecanu, from 0 to 450+ customers, and Creditalo.com, an AI credit-risk platform where I raised US$500K in debt. I reported directly to the Chief Risk Officer at Xepelin, a Series B fintech, in Chile and Mexico.',
+    'Intraemprendedor. Construí el área de Revenue de una financiera con +10k pymes. Cofundé Mecanu, de 0 a +450 clientes, y Creditalo.com, plataforma de riesgo crediticio con IA donde levanté 500k US$ en deuda. Reporté directo al Chief Risk Officer de Xepelin, fintech Serie B, en Chile y México, y participé del plan de stock options.':
+      'Intrapreneur. I built the Revenue area at a financial company with 10k+ SMEs. I co-founded Mecanu, from 0 to 450+ customers, and Creditalo.com, an AI credit-risk platform where I raised US$500K in debt. I reported directly to the Chief Risk Officer at Xepelin, a Series B fintech, in Chile and Mexico, and took part in the stock option plan.',
     'Retrato de Cristofer Salinas': 'Portrait of Cristofer Salinas',
     /* Fechas */
     'Ago 2026 – Presente': 'Aug 2026 – Present', 'Mar 2025 – Abr 2026': 'Mar 2025 – Apr 2026', 'Ene 2021 – Feb 2024': 'Jan 2021 – Feb 2024',
@@ -67,7 +67,7 @@
     'Página de inicio de mecanu.com con un coche blanco visto desde arriba': 'mecanu.com home page with a white car seen from above',
     'Sección «Cómo funciona» de mecanu.com con los tres pasos de la entrega': '“How it works” section of mecanu.com with the three delivery steps',
     'Anterior': 'Previous', 'Siguiente': 'Next', 'Capturas de Mecanu': 'Mecanu screenshots', 'Material de Creditalo': 'Creditalo material',
-    'Resultado en Xepelin': 'Result at Xepelin', 'Slides de FinFast': 'FinFast slides', 'Vídeo de Welpay': 'Welpay video',
+    'Resultado y clientes en Xepelin': 'Result and customers at Xepelin', 'Corporativos chilenos con los que trabajé en Xepelin': 'Chilean corporates I worked with at Xepelin', 'Slides de FinFast': 'FinFast slides', 'Vídeo de Welpay': 'Welpay video',
     'Vídeo de lanzamiento de la tarjeta de beneficios para empleados de Factorial': 'Launch video of the benefits card for Factorial employees',
     'Etiquetas': 'Tags', 'Contacto': 'Contact', 'Principal': 'Main', 'Redes': 'Social links'
   };

@@ -93,3 +93,51 @@ document.documentElement.classList.add('js');
   }, { threshold: 0.25 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+
+/* Diapositiva de logos: las tarjetas se desplazan hacia la izquierda; cuanto más cerca del centro, más color y opacidad */
+(function () {
+  var frames = document.querySelectorAll('.g-frame.logos');
+  if (!frames.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  frames.forEach(function (frame) {
+    var view = frame.querySelector('.logos-viewport'), track = frame.querySelector('.logos-track');
+    var slide = frame.closest('.g-slide');
+    var base = Array.prototype.slice.call(track.children);
+    base.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelector('img').alt = ''; track.appendChild(k); });
+    var cards = Array.prototype.slice.call(track.children);
+    var x = 0, last = 0, raf = 0, setW = 0, W = 0, SPEED = 38;
+    function measure() {
+      W = view.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      setW = base.reduce(function (a, c) { return a + c.offsetWidth + gap; }, 0);
+    }
+    function paint() {
+      var cx = W / 2;
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i], mid = c.offsetLeft - x + c.offsetWidth / 2;
+        var d = Math.min(1, Math.abs(mid - cx) / (W * 0.46));
+        c.style.opacity = (1 - 0.78 * Math.pow(d, 1.15)).toFixed(3);
+        c.style.filter = 'grayscale(' + Math.min(1, d * 1.7).toFixed(3) + ')';
+      }
+      track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
+    }
+    function tick(t) {
+      if (!last) last = t;
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      x += SPEED * dt; if (x >= setW) x -= setW;
+      paint(); raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    var visible = false;
+    function sync() { if (visible && slide.classList.contains('active') && document.visibilityState === 'visible') start(); else stop(); }
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(frame);
+    new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('resize', function () { measure(); paint(); });
+    measure(); x = setW * 0.12; paint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); paint(); });
+    frame.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { measure(); paint(); }); });
+  });
+})();

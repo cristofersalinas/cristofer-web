@@ -148,3 +148,9 @@ El portafolio también cambia de idioma (botón ES/EN de la barra). El HTML est�
 ## Blog: buscador y barra lateral
 
 Hay dos buscadores sincronizados: uno en la cabecera de la lista (a la derecha del título «Blog») y otro en la barra lateral, justo encima del archivo. En móvil solo se muestra el primero. El formulario de suscripción de la barra lateral es una tarjeta; el enlace «Ver mi portafolio» se quitó porque Portafolio ya está en la barra superior.
+
+## Xepelin: diapositiva de corporativos
+
+La segunda diapositiva de Xepelin muestra, en un carrusel que se desplaza solo hacia la izquierda, los logos de IANSA, CCU, Derco, Autoplanet, Colbún y Wildfoods. Las tarjetas del centro recuperan el color original y las de los lados se atenúan según se alejan (lógica en `script.js`, estilos al final de `styles.css`). Solo se anima mientras la diapositiva está activa y visible; con «reducir movimiento» queda estática.
+
+Archivos en `img/xepelin/`, de las webs oficiales de cada empresa salvo CCU (Wikimedia Commons): IANSA (SVG, azul y dorado), CCU (SVG, 2018), Derco (SVG; el texto, que en la web va en gris claro para fondos oscuros, se oscureció para el fondo claro), Autoplanet (JPG de 277 px: es el único tamaño público), Colbún (PNG de 1800 px, recortado sin el lema) y Wildfoods (PNG negro). Las marcas son de sus titulares y se muestran solo como referencia de trabajo.

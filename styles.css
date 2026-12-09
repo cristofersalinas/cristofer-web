@@ -249,3 +249,13 @@ html{scroll-padding-top:80px}
 .side .nl-row{flex-wrap:wrap}
 .side .nl-row input[type=email]{flex:1 1 100%}
 .side .nl-row button{flex:1 1 100%;text-align:center}
+
+/* Diapositiva de logos (Xepelin): tarjetas en movimiento; las del centro recuperan el color original y las de los lados se atenúan */
+.g-frame.logos{background:#f3f3f3;box-shadow:0 0 0 .5pt #0000001f}
+:root[data-theme="dark"] .g-frame.logos{background:#1c1c1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-frame.logos{background:#1c1c1c}}
+.g-frame.logos::after{display:none}
+.logos-viewport{position:absolute;inset:0;overflow:hidden}
+.logos-track{position:absolute;left:0;top:50%;display:flex;gap:clamp(10px,2.2cqi,18px);translate:0 -50%;will-change:transform}
+.logo-card{flex:0 0 clamp(96px,calc(var(--fw) * .27),190px);aspect-ratio:16/10;display:grid;place-items:center;padding:clamp(10px,1.8cqi,18px);background:#fff;border-radius:12px;box-shadow:0 0 0 1px #0000000f,0 8px 24px -16px #0003}
+.logo-card img{max-width:84%;max-height:66%;width:auto;height:auto;object-fit:contain;display:block}
