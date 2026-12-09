@@ -36,15 +36,38 @@
       <button role="tab" data-filter="citas" aria-selected="false" tabindex="-1">Citas</button>
     </div>
 
-    <div id="post-list" aria-live="polite"></div>
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="post-list"></div>
     <p id="empty" class="empty" hidden>Todavía no hay entradas en esta categoría.</p>
   </main>
 
   <aside class="side">
-    <img src="../img/portrait.jpg" alt="Retrato de Cristofer Salinas" width="88" height="88">
-    <h2>Cristofer Salinas</h2>
-    <p>Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
-    <a class="more" href="../">Ver mi portafolio</a>
+    <div class="side-inner">
+      <div class="profile">
+        <img src="../img/portrait.jpg" alt="Retrato de Cristofer Salinas" width="88" height="88">
+        <h2>Cristofer Salinas</h2>
+        <p>Intraemprendedor y fan de fintech y marketplaces. Product Manager con más de 5 años en fintech, lending y marketplaces.</p>
+        <a class="more" href="../">Ver mi portafolio</a>
+      </div>
+      <form id="search" class="search" role="search">
+        <label class="sr-only" for="q">Buscar en el blog</label>
+        <input id="q" type="search" placeholder="Buscar en el blog" autocomplete="off">
+      </form>
+      <nav class="side-nav" aria-label="Explorar el blog">
+        <section>
+          <h3>Archivo</h3>
+          <div id="archive"></div>
+        </section>
+        <section>
+          <h3>Tipo</h3>
+          <ul id="types" class="side-list"></ul>
+        </section>
+        <section>
+          <h3>Industria</h3>
+          <ul id="inds" class="side-list"></ul>
+        </section>
+      </nav>
+    </div>
   </aside>
 </div>
 </body>
