@@ -131,7 +131,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
   /* ---------- métricas (sin cookies, no hace falta aviso de cookies) ---------- */
-  var ANALYTICS = { goatcounter: '' };   // opcional: código de GoatCounter (p. ej. 'cristofer' para cristofer.goatcounter.com)
+  var ANALYTICS = { goatcounter: 'cristofersalinas' };   // opcional: código de GoatCounter (p. ej. 'cristofer' para cristofer.goatcounter.com)
   function track(name, data) {
     try { if (window.va) window.va('event', Object.assign({ name: name }, data || {})); } catch (e) {}
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'evento/' + name, title: name, event: true }); } catch (e) {}

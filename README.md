@@ -115,3 +115,5 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 
 - **Search Console:** propiedad de tipo *Dominio* `southamericanrocker.com`, verificada por DNS (registro TXT `google-site-verification=…` en la raíz, en Namecheap; **no borrarlo**). Cuenta: cristofer.salar@gmail.com. Sitemap enviado: `https://www.southamericanrocker.com/sitemap.xml` (se regenera con `node scripts/build-posts.js`).
 - **Vercel Web Analytics y Speed Insights:** activados en el plan Hobby (gratis). Los carga `site.js`; no usan cookies.
+
+**GoatCounter (eventos):** cuenta `cristofersalinas` → https://cristofersalinas.goatcounter.com. El código está en `ANALYTICS.goatcounter` de `site.js`. Registra visitas y los eventos `share_*` y `newsletter_subscribe` (aparecen en el panel como rutas `evento/<nombre>`). Gratis para uso personal; sin cookies.
