@@ -122,3 +122,5 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 @media (prefers-color-scheme:dark){.gallery{--cover-bg:var(--c-dark);--cover-ink:color-mix(in oklch,var(--c-light) 60%,white)}.g-frame{box-shadow:0 0 0 .5pt #ffffff2e,0 10px 30px -12px #0008}}
 @media (max-width:640px){.gallery{--w:84%}.g-stage{padding-top:28px}.g-caption{padding:10px 20px 16px}.g-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.g-stage{scroll-behavior:auto}.g-slide,.g-frame img{transition:none}}
+
+.entry-text strong{font-weight:600}

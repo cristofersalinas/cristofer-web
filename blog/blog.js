@@ -53,7 +53,7 @@
 
     art.appendChild(body);
     if (p.image) {
-      var img = el('img', 'post-img'); img.src = p.image; img.alt = ''; img.loading = 'lazy';
+      var img = el('img', 'post-img'); img.src = p.image; img.alt = ''; img.loading = 'lazy'; if (p.imagePos) img.style.objectPosition = p.imagePos;
       art.appendChild(img);
     }
     return art;
