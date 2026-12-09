@@ -26,3 +26,48 @@ document.documentElement.classList.add('js');
   document.addEventListener('click', function (e) { if (!e.target.closest('.title-wrap')) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 })();
+
+/* Galerías desplazables */
+(function () {
+  document.querySelectorAll('.gallery').forEach(function (g) {
+    var stage = g.querySelector('.g-stage');
+    var slides = Array.prototype.slice.call(g.querySelectorAll('.g-slide'));
+    var cap = g.querySelector('.g-caption');
+    var prev = g.querySelector('.g-prev'), next = g.querySelector('.g-next');
+    var cur = -1, raf = 0;
+
+    function nearest() {
+      var c = stage.scrollLeft + stage.clientWidth / 2, best = 0, d = Infinity;
+      slides.forEach(function (s, i) {
+        var m = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c);
+        if (m < d) { d = m; best = i; }
+      });
+      return best;
+    }
+    function set(i) {
+      if (i === cur) return;
+      cur = i;
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      cap.textContent = slides[i].dataset.caption || '';
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var s = slides[i];
+      stage.scrollTo({ left: s.offsetLeft - (stage.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' });
+    }
+    stage.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { set(nearest()); });
+    }, { passive: true });
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    slides.forEach(function (s, i) { s.addEventListener('click', function () { if (i !== cur) go(i); }); });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    window.addEventListener('resize', function () { go(cur < 0 ? 0 : cur); });
+    set(0);
+  });
+})();
