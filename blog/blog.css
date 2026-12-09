@@ -20,8 +20,12 @@
 [role="tab"][aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-bottom:1px solid var(--ink)}
 [role="tab"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
 
-.post{display:flex;gap:32px;justify-content:space-between;align-items:flex-start;padding:32px 0;border-bottom:1px solid var(--divider)}
-.post-body{min-width:0;flex:1}
+/* Cada entrada: cabecera (fecha, título) junto a la miniatura; el texto ocupa todo el ancho debajo */
+.post{display:grid;grid-template-columns:minmax(0,1fr);padding:32px 0;border-bottom:1px solid var(--divider)}
+.post.has-image{grid-template-columns:minmax(0,1fr) 200px;column-gap:32px}
+.post-head{grid-column:1;min-width:0}
+.post-rest{grid-column:1 / -1;min-width:0}
+.post-img{grid-column:2;grid-row:1}
 .post-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px}
 .post-meta .avatar{border-radius:50%;object-fit:cover;object-position:center 30%}
 .post-meta .author{color:var(--ink)}
@@ -32,16 +36,16 @@
 .post-tags li{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;background:var(--pill-surface);color:var(--pill-ink)}
 .post-tags .tag-type{background:transparent;box-shadow:inset 0 0 0 1px var(--divider);color:var(--link)}
 .post-tags .tag-example{background:transparent;color:var(--muted);font-style:italic}
-.post-text{--clamp:6;display:-webkit-box;-webkit-line-clamp:var(--clamp);-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font-size:16px;line-height:1.55;white-space:pre-line;text-wrap:pretty}
-.post-text.expanded{display:block;overflow:visible}
-.post-more{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:13px;color:var(--link)}
-.post-more:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
+.post-text-lead{margin-top:0;font-size:19px;line-height:1.5;color:var(--ink)}
+.post-more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 14px;border-radius:999px;font-size:13px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--divider);transition:background .16s}
+.post-more[hidden]{display:none}
+.post-more:hover{background:var(--pill-surface)}
 .post-more:focus-visible,.doc-btn:focus-visible,.doc-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.post-text-lead{--clamp:9;margin-top:0;font-size:19px;line-height:1.5;color:var(--ink)}
 .post-tags .tag-source{background:var(--ink);color:var(--surface)}
 .post-origin{display:inline-block;margin-top:14px;font-size:13px;color:var(--link)}
 .post-origin:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
-.post-img{flex:0 0 auto;width:200px;height:134px;object-fit:cover;border-radius:4px;background:var(--pill-surface)}
+
+.post-img{width:200px;height:134px;object-fit:cover;border-radius:4px;background:var(--pill-surface)}
 .empty{padding:48px 0;color:var(--muted)}
 
 .profile img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 30%}
@@ -62,8 +66,8 @@
   .side-nav{order:2;margin:0;padding:32px 0 64px;border-top:1px solid var(--divider)}
 }
 @media (max-width:560px){
-  .post{flex-direction:column-reverse;gap:16px}
-  .post-img{width:100%;height:auto;aspect-ratio:3/2}
+  .post.has-image{grid-template-columns:minmax(0,1fr)}
+  .post-img{grid-column:1;grid-row:1;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:16px}
   .post-title{font-size:20px}
 }
 
@@ -109,3 +113,10 @@ dialog.doc[open]{display:flex;flex-direction:column}
 .clear{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .clear:hover{color:var(--link-hover)}
 .chip-x:focus-visible,.clear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Vista previa con desvanecido: los textos largos se cortan a 12 líneas */
+.post-text{margin-top:8px;font-size:16px;line-height:1.55;white-space:pre-line;text-wrap:pretty;transition:max-height .35s ease}
+.post-text.clipped{overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 5.5em),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 5.5em),transparent)}
+.post-text.opening{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.post-text{transition:none}}
+.post-rest .post-text{margin-top:16px}
