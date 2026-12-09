@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/article.css">
+<script src="/script.js" defer></script>
 <script src="/blog/article.js" defer></script>
 </head>
 <body>
@@ -35,13 +36,13 @@
 </nav>
 
 <main class="article">
-  <header class="a-head">
+  <header class="a-head" data-reveal>
     <p class="kicker">Automotriz · Crónica</p>
     <h1>Me vieron la cara, ¡y no tengo nada de gringo!</h1>
     
     <div class="a-meta"><span>Cristofer Salinas</span><time datetime="2021-12-28T01:11:22.000Z">27 de diciembre de 2021</time><span>2 min de lectura</span></div>
   </header>
-  <div class="a-body">
+  <div class="a-body" data-reveal>
 <figure class="fig fig-center fig-top"><img src="/img/blog/repuestos-av-brasil.jpg" alt=""></figure>
 <p>Fui uno de estos -calurosos y soleados- días a Av. Brasil, no es la teleserie brasilera, es un lugar popular para comprar repuestos de auto en Santiago de Chile, mi misión, encontrar los mejores precios para nuestros clientes en Mecanu.com, por lo que levanté data de local en local y pusimos el pecho a las balas.</p>
 <p>Estaba buscando aceites de motor, cuando derrepente veo un bidón dorado, con tapa roja, igualito-igualito al que habíamos comprado el día anterior a 42 mil pesos, revisamos sellos y todo, era el mismo, distribuidor autorizado, de los mejores locales de la zona y todo.</p>
@@ -54,11 +55,11 @@
 <p>En Mecanu.com buscamos sanar la relación quebrada de la industria, somos el Uber del Servicio Automotriz, te seleccionamos al mejor mecánico y el repuesto más conveniente de la zona, sin sobreprecios, porque sabemos que ir al mecánico es un cacho que te hace perder tiempo, estamos modernizando el proceso de compra y servicio para ti -y tu auto-</p>
 <p>Desde ya, demos la bienvenida, ¡Al futuro del Servicio Automotriz!</p>
   </div>
-  <footer class="a-foot">
+  <div class="a-foot" data-reveal>
     <ul class="post-tags"><li class="tag-industry">Automotriz</li><li class="tag-type">Crónica</li><li class="tag-source">LinkedIn</li></ul>
     <div class="a-actions"><a class="post-origin" href="https://www.linkedin.com/posts/cristofersalinas_me-vieron-la-cara-y-no-tengo-nada-de-gringo-share-6881401142681600000-qohq" target="_blank" rel="noopener noreferrer">Ver el post original en LinkedIn ↗</a></div>
-  </footer>
-  <section class="author-box" aria-label="Autor">
+  </div>
+  <section class="author-box" aria-label="Autor" data-reveal>
     <div>
       <p class="kicker">Escrito por</p>
       <p class="author-name">Cristofer Salinas</p>
@@ -69,7 +70,7 @@
 </main>
 <section class="more" aria-labelledby="mas">
   <h2 id="mas">Sigue leyendo</h2>
-  <div class="rel-grid">
+  <div class="rel-grid" data-reveal>
 <a class="rel-card" href="/blog/una-solucion-para-mercados-fragmentados-no-es-buena-por/">
   
   <span class="rel-meta">17 mar 2026 · Marketplace · Columna de opinión</span>
@@ -91,5 +92,23 @@
   </div>
   <p class="more-cta"><a class="btn-outline" href="/blog/">Ver más entradas →</a></p>
 </section>
+<div class="site-foot">
+  <footer>
+    <div class="footer-inner">
+      <div class="place">Barcelona, 2026</div>
+      <nav class="social-links" aria-label="Redes">
+        <a href="https://linkedin.com/in/cristofersalinas" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://x.com/crissttofers" aria-label="X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+        </a>
+        <a href="https://github.com/cristofersalinas" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>

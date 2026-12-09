@@ -49,7 +49,7 @@
 .btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Sigue leyendo: tres tarjetas en fila */
-.more{max-width:1040px;margin:0 auto;padding:64px 24px 96px}
+.more{max-width:1040px;margin:0 auto;padding:64px 24px 8px}
 .more h2{font-family:var(--font-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:20px}
 .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .rel-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--divider);border-radius:4px;transition:border-color .16s,transform .16s}

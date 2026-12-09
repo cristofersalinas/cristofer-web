@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/article.css">
+<script src="/script.js" defer></script>
 <script src="/blog/article.js" defer></script>
 </head>
 <body>
@@ -35,21 +36,21 @@
 </nav>
 
 <main class="article">
-  <header class="a-head">
+  <header class="a-head" data-reveal>
     <p class="kicker">General · Cita</p>
     <h1>Por lo general, uno debería tropezarse con las excepciones, no buscarlas.</h1>
     
     <div class="a-meta"><span>Cristofer Salinas</span><time datetime="2026-10-10T21:47:01.000Z">10 de octubre de 2026</time><span>1 min de lectura</span></div>
   </header>
-  <div class="a-body">
+  <div class="a-body" data-reveal>
 
 
   </div>
-  <footer class="a-foot">
+  <div class="a-foot" data-reveal>
     <ul class="post-tags"><li class="tag-industry">General</li><li class="tag-type">Cita</li><li class="tag-source">X</li></ul>
     <div class="a-actions"><a class="post-origin" href="https://x.com/crissttofers/status/2109038016966869492" target="_blank" rel="noopener noreferrer">Ver el post original en X ↗</a></div>
-  </footer>
-  <section class="author-box" aria-label="Autor">
+  </div>
+  <section class="author-box" aria-label="Autor" data-reveal>
     <div>
       <p class="kicker">Escrito por</p>
       <p class="author-name">Cristofer Salinas</p>
@@ -60,7 +61,7 @@
 </main>
 <section class="more" aria-labelledby="mas">
   <h2 id="mas">Sigue leyendo</h2>
-  <div class="rel-grid">
+  <div class="rel-grid" data-reveal>
 <a class="rel-card" href="/blog/la-suerte-de-principiante-es-real/">
   
   <span class="rel-meta">4 oct 2026 · General · Cita</span>
@@ -82,5 +83,23 @@
   </div>
   <p class="more-cta"><a class="btn-outline" href="/blog/">Ver más entradas →</a></p>
 </section>
+<div class="site-foot">
+  <footer>
+    <div class="footer-inner">
+      <div class="place">Barcelona, 2026</div>
+      <nav class="social-links" aria-label="Redes">
+        <a href="https://linkedin.com/in/cristofersalinas" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://x.com/crissttofers" aria-label="X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+        </a>
+        <a href="https://github.com/cristofersalinas" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>
