@@ -158,3 +158,12 @@ Archivos en `img/xepelin/`, de las webs oficiales de cada empresa salvo CCU (Wik
 ## Creditalo: diapositiva de escenarios
 
 La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, con los escenarios donde se presentó el proyecto: Abastible, UC Berkeley, Stanford, Plug and Play y South Summit. Archivos `img/creditalo/org-*`: Abastible, UC Berkeley y Stanford (SVG de Wikimedia Commons, dominio público), Plug and Play (SVG oficial de su web) y South Summit (PNG de 4000×1500 de Wikimedia Commons, reducido a 1600 px). Las marcas son de sus titulares y se muestran solo para indicar dónde se presentó el proyecto.
+
+## Blog: índices y etiquetas simplificados
+
+- **Industrias agrupadas:** «General», las entradas sin industria y las industrias con una sola entrada se muestran juntas como **Otros** (`Lib.assignIndustries` en `blog/lib.js`; se calcula solo, no hay que tocar nada). Las entradas sobre experiencia personal en startups van como **Startups** (campo `industry` de cada entrada en `blog/posts.js`). Los **tipos** no se agrupan: Artículo y Ensayo se quedan aunque tengan una sola entrada.
+- **Archivo:** solo por años (ya no por meses).
+- **Etiquetas de cada entrada:** industria (no se muestra «Otros»), tipo, respaldo de un medio si lo hay, y el **tiempo de lectura** con un icono de reloj («3 min de lectura»). Ya no se muestra la red social de origen (LinkedIn, X).
+- **Vistas previas sin autor:** sin foto ni nombre en el listado; la autoría vive en la barra lateral y al final de cada entrada.
+- **Buscador principal:** alineado a la izquierda, bajo el título.
+- Rutas cortas: `/otros` y `/startups` abren esos filtros; `/general`, `/empleo`, `/pymes`, `/producto`, `/logistica` y `/automotriz` redirigen a `/otros`.

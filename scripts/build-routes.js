@@ -25,7 +25,9 @@ const tabs = (blogJs.match(/TABS\s*=\s*\[([^\]]*)\]/)[1].match(/'([^']+)'/g) || 
 tabs.forEach(t => add(t, '/blog/#' + t));
 
 // 3) Industrias del blog (filtro ind=)
-const inds = [...new Set(posts.map(p => p.industry).filter(Boolean))];
+const L = require('../blog/lib.js');
+const gposts = posts.map(p => Object.assign({}, p)); L.assignIndustries(gposts);
+const inds = [...new Set(gposts.map(p => p._ind).filter(Boolean))];
 inds.forEach(i => add(slug(i), '/blog/#ind=' + encodeURIComponent(i)));
 
 // 4) Tipos de texto (filtro tipo=) bajo /tipo/<x>
@@ -33,7 +35,7 @@ const types = [...new Set(posts.map(p => p.type || (p.source ? 'Post' : '')).fil
 types.forEach(t => add('tipo/' + slug(t), '/blog/#tipo=' + encodeURIComponent(t)));
 
 // 5) Alias (plurales, sin acento, en inglés)
-const alias = { marketplaces: 'marketplace', cita: 'notas', citas: 'notas', pensamientos: 'notas', startup: 'startups', pyme: 'pymes', ai: 'ia', logistica: 'logistica', jobs: 'empleo', writing: 'blog' };
+const alias = { general: 'otros', empleo: 'otros', pymes: 'otros', producto: 'otros', logistica: 'otros', automotriz: 'otros', marketplaces: 'marketplace', cita: 'notas', citas: 'notas', pensamientos: 'notas', startup: 'startups', pyme: 'pymes', ai: 'ia', logistica: 'logistica', jobs: 'empleo', writing: 'blog' };
 Object.entries(alias).forEach(([a, b]) => { if (routes[b]) add(a, routes[b]); else if (b === 'blog') add(a, '/blog/'); });
 
 const redirects = [];

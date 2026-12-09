@@ -123,13 +123,13 @@
       "permanent": false
     },
     {
-      "source": "/general",
-      "destination": "/blog/#ind=General",
+      "source": "/otros",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
-      "source": "/general/",
-      "destination": "/blog/#ind=General",
+      "source": "/otros/",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
@@ -143,16 +143,6 @@
       "permanent": false
     },
     {
-      "source": "/producto",
-      "destination": "/blog/#ind=Producto",
-      "permanent": false
-    },
-    {
-      "source": "/producto/",
-      "destination": "/blog/#ind=Producto",
-      "permanent": false
-    },
-    {
       "source": "/ia",
       "destination": "/blog/#ind=IA",
       "permanent": false
@@ -160,46 +150,6 @@
     {
       "source": "/ia/",
       "destination": "/blog/#ind=IA",
-      "permanent": false
-    },
-    {
-      "source": "/empleo",
-      "destination": "/blog/#ind=Empleo",
-      "permanent": false
-    },
-    {
-      "source": "/empleo/",
-      "destination": "/blog/#ind=Empleo",
-      "permanent": false
-    },
-    {
-      "source": "/pymes",
-      "destination": "/blog/#ind=Pymes",
-      "permanent": false
-    },
-    {
-      "source": "/pymes/",
-      "destination": "/blog/#ind=Pymes",
-      "permanent": false
-    },
-    {
-      "source": "/logistica",
-      "destination": "/blog/#ind=Log%C3%ADstica",
-      "permanent": false
-    },
-    {
-      "source": "/logistica/",
-      "destination": "/blog/#ind=Log%C3%ADstica",
-      "permanent": false
-    },
-    {
-      "source": "/automotriz",
-      "destination": "/blog/#ind=Automotriz",
-      "permanent": false
-    },
-    {
-      "source": "/automotriz/",
-      "destination": "/blog/#ind=Automotriz",
       "permanent": false
     },
     {
@@ -240,6 +190,56 @@
     {
       "source": "/tipo/articulo/",
       "destination": "/blog/#tipo=Art%C3%ADculo",
+      "permanent": false
+    },
+    {
+      "source": "/general",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/general/",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/empleo",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/empleo/",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/pymes",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/pymes/",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/producto",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/producto/",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/automotriz",
+      "destination": "/blog/#ind=Otros",
+      "permanent": false
+    },
+    {
+      "source": "/automotriz/",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
@@ -294,12 +294,12 @@
     },
     {
       "source": "/pyme",
-      "destination": "/blog/#ind=Pymes",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
       "source": "/pyme/",
-      "destination": "/blog/#ind=Pymes",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
@@ -314,12 +314,12 @@
     },
     {
       "source": "/jobs",
-      "destination": "/blog/#ind=Empleo",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {
       "source": "/jobs/",
-      "destination": "/blog/#ind=Empleo",
+      "destination": "/blog/#ind=Otros",
       "permanent": false
     },
     {

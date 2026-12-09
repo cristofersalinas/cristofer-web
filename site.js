@@ -65,7 +65,7 @@
   /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */
   var VALUES = {
     'Columna de opinión': 'Opinion column', 'Ensayo': 'Essay', 'Artículo': 'Article',
-    'Producto': 'Product', 'IA': 'AI', 'Empleo': 'Jobs', 'Pymes': 'SMBs', 'Logística': 'Logistics', 'Automotriz': 'Automotive'
+    'Producto': 'Product', 'Otros': 'Other', 'IA': 'AI', 'Empleo': 'Jobs', 'Pymes': 'SMBs', 'Logística': 'Logistics', 'Automotriz': 'Automotive'
   };
 
   function t(key, vars) {

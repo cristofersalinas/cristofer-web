@@ -96,5 +96,12 @@
   }
   function readMin(p) { return Math.max(1, Math.round(wordsOf(p) / 190)); }
 
-  return { SRC: SRC, dateOf: dateOf, tzOf: tzOf, fmtShort: fmtShort, fmtLong: fmtLong, flat: flat, plain: plain, preview: preview, slugify: slugify, assignSlugs: assignSlugs, blocksOf: blocksOf, wordsOf: wordsOf, readMin: readMin };
+  /* Agrupa las industrias: «General», las vacías y las que solo tienen una entrada van a «Otros». Escribe p._ind. */
+  function assignIndustries(posts) {
+    var n = {};
+    posts.forEach(function (p) { if (p.industry) n[p.industry] = (n[p.industry] || 0) + 1; });
+    posts.forEach(function (p) { p._ind = (!p.industry || p.industry === 'General' || n[p.industry] < 2) ? 'Otros' : p.industry; });
+    return posts;
+  }
+  return { assignIndustries: assignIndustries, SRC: SRC, dateOf: dateOf, tzOf: tzOf, fmtShort: fmtShort, fmtLong: fmtLong, flat: flat, plain: plain, preview: preview, slugify: slugify, assignSlugs: assignSlugs, blocksOf: blocksOf, wordsOf: wordsOf, readMin: readMin };
 });

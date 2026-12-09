@@ -12,6 +12,8 @@ const posts = window.POSTS.slice();
 posts.forEach(p => { p._d = L.dateOf(p); });
 posts.sort((a, b) => b._d - a._d);
 L.assignSlugs(posts);
+L.assignIndustries(posts);
+const indOf = p => (p._ind && p._ind !== 'Otros') ? p._ind : '';
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rootUrl = p => '/' + String(p).replace(/^\.\.\//, '').replace(/^\//, '');
@@ -92,11 +94,10 @@ function imgSize(file) {
 
 function tagsHtml(p) {
   const t = [];
-  if (p.industry) t.push(`<li class="tag-industry" data-tr>${esc(p.industry)}</li>`);
+  if (indOf(p)) t.push(`<li class="tag-industry" data-tr>${esc(indOf(p))}</li>`);
   const type = p.type || (p.source ? 'Post' : '');
   if (type) t.push(`<li class="tag-type" data-tr>${esc(type)}</li>`);
   if (p.backing) t.push(`<li class="tag-backing" data-i18n="backing" data-x="${esc(p.backing)}">En ${esc(p.backing)}</li>`);
-  if (p.source) t.push(`<li class="tag-source">${esc(SRC[p.source] || p.source)}</li>`);
   return `<ul class="post-tags">${t.join('')}</ul>`;
 }
 
@@ -139,7 +140,7 @@ function relatedFor(p) {
 function cardHtml(o) {
   const pv = L.preview(o);
   const img = o.image ? `<img class="rel-img" src="${rootUrl(o.image)}" alt="" loading="lazy"${o.imagePos ? ` style="object-position:${esc(o.imagePos)}"` : ''}>` : '';
-  const kind = [o.industry, o.type || (o.source ? 'Post' : '')].filter(Boolean).join(' · ');
+  const kind = [indOf(o), o.type || (o.source ? 'Post' : '')].filter(Boolean).join(' · ');
   return `<a class="rel-card" href="/blog/${o._slug}/">
   ${img}
   <span class="rel-meta"><time datetime="${o._d.toISOString()}" data-fmt="short">${esc(L.fmtShort(o._d))}</time>${kind ? ' · <span data-tr>' + esc(kind) + '</span>' : ''}</span>
@@ -160,7 +161,7 @@ function page(p) {
   }
   const dek = p.title && p.subtitle ? `<p class="dek">${esc(p.subtitle)}</p>` : '';
   const type = p.type || (p.source ? 'Post' : '');
-  const kicker = [p.industry, type].filter(Boolean).join(' · ');
+  const kicker = [indOf(p), type].filter(Boolean).join(' · ');
   const actions = [];
   if (p.pages) {
     actions.push(`<button class="doc-btn doc-open" type="button" data-i18n="doc.open" data-n="${p.pages.length}" data-title="${esc(title)}" data-pages='${esc(JSON.stringify(p.pages.map(rootUrl)))}' data-open="${p.openAt || 0}">Ver el extracto (${p.pages.length} págs.)</button>`);
@@ -215,7 +216,7 @@ function page(p) {
 </header>
 <script>window.Site&&Site.bar&&Site.bar()</script>
 <nav class="crumbs" aria-label="Ruta de navegación" data-i18n-attr="aria-label:crumb.label">
-  <div class="crumbs-in"><a href="/" data-i18n="crumb.home">Inicio</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${p.industry ? `<span aria-hidden="true">›</span><span aria-current="page" data-tr>${esc(p.industry)}</span>` : ''}</div>
+  <div class="crumbs-in"><a href="/" data-i18n="crumb.home">Inicio</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${indOf(p) ? `<span aria-hidden="true">›</span><span aria-current="page" data-tr>${esc(indOf(p))}</span>` : ''}</div>
 </nav>
 ${hero}
 <main class="article">
@@ -294,7 +295,7 @@ posts.forEach(p => {
 fs.writeFileSync(manifest, JSON.stringify(slugs, null, 1) + '\n');
 
 // Imágenes de vista previa
-posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [p.industry, p.type || (p.source ? 'Post' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
+posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [indOf(p), p.type || (p.source ? 'Post' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
 writeOg('home', 'Cristofer Salinas', 'Product Manager', 'southamericanrocker.com');
 writeOg('blog', 'Blog: fintech, marketplaces y producto', 'Blog', 'southamericanrocker.com');
 

@@ -76,6 +76,7 @@
     return p;
   });
   Lib.assignSlugs(posts);
+  Lib.assignIndustries(posts);
   posts.forEach(function (p) { p._score = score(p); });
   posts.sort(function (a, b) { return b._d - a._d; });
 
@@ -109,22 +110,20 @@
   /* ---------- vista previa y lector ---------- */
   var SRC = Lib.SRC;
   var preview = Lib.preview;
+  var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
   function tagsOf(p) {
     var tags = el('ul', 'post-tags');
-    [['industry', p.industry], ['type', p._type]].forEach(function (t) {
+    [['industry', p._ind === 'Otros' ? '' : p._ind], ['type', p._type]].forEach(function (t) {
       if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], Site.tr(t[1])));
     });
     if (p.backing) tags.appendChild(el('li', 'tag-backing', Site.t('backing', { x: p.backing })));
-    if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
     if (p.example) tags.appendChild(el('li', 'tag-example', Site.t('example')));
+    var rt = el('li', 'tag-read'); rt.innerHTML = CLOCK + '<span></span>'; rt.lastChild.textContent = Site.t('read', { n: Lib.readMin(p) });
+    tags.appendChild(rt);
     return tags;
   }
   function metaOf(p, cls) {
     var meta = el('div', cls);
-    var av = el('img', 'avatar'); av.src = '../img/portrait.jpg'; av.alt = ''; av.width = 24; av.height = 24;
-    meta.appendChild(av);
-    meta.appendChild(el('span', 'author', 'Cristofer Salinas'));
-    meta.appendChild(el('span', 'dot', '·'));
     var tm = el('time', 'date', fmt(p._d)); tm.dateTime = p._d.toISOString();
     meta.appendChild(tm);
     return meta;
@@ -167,27 +166,15 @@
     return m;
   }
   function renderSide() {
-    // Archivo por año y mes
+    // Archivo: solo años
     archiveEl.textContent = '';
     var byYear = {};
-    posts.forEach(function (p) { (byYear[p._y] = byYear[p._y] || {})[p._ym] = ((byYear[p._y] || {})[p._ym] || 0) + 1; });
-    var years = Object.keys(byYear).sort(function (a, b) { return b - a; });
-    var activeYear = state.m ? state.m.slice(0, 4) : null;
-    years.forEach(function (y, i) {
-      var det = el('details', 'year');
-      if (activeYear ? activeYear === y : i === 0) det.open = true;
-      var total = 0; Object.keys(byYear[y]).forEach(function (k) { total += byYear[y][k]; });
-      var sm = el('summary'); sm.appendChild(el('span', null, y)); sm.appendChild(el('span', 'count', String(total)));
-      det.appendChild(sm);
-      var ul = el('ul');
-      Object.keys(byYear[y]).sort().reverse().forEach(function (ym) {
-        var li = el('li');
-        li.appendChild(link(monthName(ym), byYear[y][ym], state, null, 'm', ym));
-        ul.appendChild(li);
-      });
-      det.appendChild(ul);
-      archiveEl.appendChild(det);
+    posts.forEach(function (p) { byYear[p._y] = (byYear[p._y] || 0) + 1; });
+    var ul = el('ul', 'side-list');
+    Object.keys(byYear).sort(function (a, b) { return b - a; }).forEach(function (y) {
+      var li = el('li'); li.appendChild(link(y, byYear[y], state, null, 'm', y)); ul.appendChild(li);
     });
+    archiveEl.appendChild(ul);
     // Tipo e industria
     function fill(target, map, key) {
       target.textContent = '';
@@ -196,22 +183,22 @@
       });
     }
     fill(typesEl, countBy(function (p) { return p._type; }), 'tipo');
-    fill(indsEl, countBy(function (p) { return p.industry; }), 'ind');
+    fill(indsEl, countBy(function (p) { return p._ind; }), 'ind');
   }
 
   /* ---------- listado ---------- */
   function matches(p) {
     if (state.tab !== 'todo' && p.category !== state.tab) return false;
-    if (state.m && p._ym !== state.m) return false;
+    if (state.m && (state.m.length === 4 ? p._y !== state.m : p._ym !== state.m)) return false;
     if (state.tipo && p._type !== state.tipo) return false;
-    if (state.ind && p.industry !== state.ind) return false;
+    if (state.ind && p._ind !== state.ind) return false;
     if (state.q && p._hay.indexOf(norm(state.q)) === -1) return false;
     return true;
   }
   function renderStatus(n) {
     status.textContent = '';
     var active = [];
-    if (state.m) active.push(['m', monthName(state.m) + ' ' + state.m.slice(0, 4)]);
+    if (state.m) active.push(['m', state.m.length === 4 ? state.m : monthName(state.m) + ' ' + state.m.slice(0, 4)]);
     if (state.tipo) active.push(['tipo', Site.tr(state.tipo)]);
     if (state.ind) active.push(['ind', Site.tr(state.ind)]);
     if (state.q) active.push(['q', '«' + state.q + '»']);
