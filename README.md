@@ -110,3 +110,8 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 
 - `cv.pdf` es el PDF para descargar. `/cv/` (`cv/index.html`) es el visor: muestra las páginas como imágenes (`img/cv/cv-1.jpg`, `cv-2.jpg`) con botones para descargar o abrir el PDF. El enlace «CV» del portafolio lleva al visor.
 - Para actualizarlo: sustituir `cv.pdf` y regenerar las imágenes de las páginas (se dibujan a 1700 px de ancho desde el PDF) en `img/cv/`. Si cambia el número de páginas, editar `cv/index.html`.
+
+## Search Console y analíticas
+
+- **Search Console:** propiedad de tipo *Dominio* `southamericanrocker.com`, verificada por DNS (registro TXT `google-site-verification=…` en la raíz, en Namecheap; **no borrarlo**). Cuenta: cristofer.salar@gmail.com. Sitemap enviado: `https://www.southamericanrocker.com/sitemap.xml` (se regenera con `node scripts/build-posts.js`).
+- **Vercel Web Analytics y Speed Insights:** activados en el plan Hobby (gratis). Los carga `site.js`; no usan cookies.
