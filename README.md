@@ -128,3 +128,7 @@ Pie de página: arriba van «Email», «CV» y «Blog»; LinkedIn, X, GitHub y G
 
 - **Logos oficiales** (X, LinkedIn, GitHub, WhatsApp, Instagram, Goodreads) de [Simple Icons](https://simpleicons.org) (licencia CC0). Los SVG originales están en `img/icons/`; en el HTML van en línea (`<svg class="brand">`) para tomar el color del texto. Los iconos de marca son de sus respectivos titulares; solo se usan para enlazar a esos servicios.
 - **Compartir:** un botón con el icono de compartir. En móvil (iPhone, iPad, Android) abre el menú nativo del sistema; en escritorio abre una ventana con X, LinkedIn, WhatsApp, Instagram (imagen de historia), imagen para X, «Más opciones…» (si el navegador lo soporta) y copiar enlace. Lógica en `blog/engage.js`; el botón lo genera `scripts/build-posts.js`.
+
+## Barra superior
+
+La barra (marca a la izquierda; Portafolio · Blog; idioma; tema) es la misma en el portafolio, el blog, las entradas y el CV, y se queda **fija** al bajar (`.topbar` en `styles.css`, `position:sticky`). En el portafolio (`<body class="home">`) sigue el ancho del contenido (960 px) y no muestra el cambio de idioma, porque ese contenido solo está en español (`data-lang="es"` en `<html>` fuerza el español). Arriba, bajo el saludo, solo quedan Email y CV. La columna lateral del blog queda pegada justo debajo de la barra.

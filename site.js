@@ -18,6 +18,7 @@
   /* ---------- idioma ---------- */
   var lang = get('lang');
   if (lang !== 'es' && lang !== 'en') lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  if (root.getAttribute('data-lang') === 'es') lang = 'es';   // el portafolio está solo en español: no se traduce ni se guarda
   root.setAttribute('lang', lang);
 
   var DICT = {

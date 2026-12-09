@@ -39,7 +39,7 @@ ul{list-style:none;margin:0;padding:0}
 img{display:block;max-width:100%}
 
 .wrap{padding:0 24px}
-.container{width:100%;max-width:850px;margin:0 auto;padding-top:96px}
+.container{width:100%;max-width:850px;margin:0 auto;padding-top:64px}
 
 /* Perfil */
 .profile-photo{aspect-ratio:1;border-radius:50%;width:96px;height:96px;margin-bottom:24px;position:relative;overflow:hidden;background:var(--pill-surface)}
@@ -219,3 +219,17 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 
 /* Logos oficiales de marca (Simple Icons): se rellenan con el color del texto */
 .social-links svg.brand,.share-dialog svg.brand{fill:currentColor;stroke:none}
+
+/* Barra superior fija (portafolio, blog, entradas y CV) */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--divider)}
+.topbar-inner{max-width:1160px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--font-body);font-weight:var(--fw-semibold);font-size:var(--fs-md)}
+.topnav{display:flex;align-items:center;gap:24px;font-size:var(--fs-sm);color:var(--link)}
+.topnav a:hover{color:var(--link-hover)}
+.topnav a[aria-current="page"]{color:var(--ink)}
+html{scroll-padding-top:80px}
+/* En el portafolio la barra sigue el ancho del contenido y el idioma no se cambia (el contenido está en español) */
+.home .topbar{padding-inline:24px}
+.home .topbar-inner{max-width:960px;padding:0}
+.home .sw-lang{display:none}
+@media (min-width:900px){.home .topbar{padding-inline:80px}}

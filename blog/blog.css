@@ -1,14 +1,8 @@
-.topbar{border-bottom:1px solid var(--divider)}
-.topbar-inner{max-width:1160px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-family:var(--font-body);font-weight:var(--fw-semibold);font-size:var(--fs-md)}
-.topnav{display:flex;gap:24px;font-size:var(--fs-sm);color:var(--link)}
-.topnav a:hover{color:var(--link-hover)}
-.topnav a[aria-current="page"]{color:var(--ink)}
 
 .layout{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0}
 .main{padding:64px 56px 96px 0;min-width:0}
 .side{border-left:1px solid var(--divider);padding:0 0 0 40px}
-.side-inner{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:48px 0 48px;scrollbar-width:thin}
+.side-inner{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto;padding:48px 0 48px;scrollbar-width:thin}
 
 .page-title{font-family:var(--font-heading);font-size:var(--fs-display);font-weight:var(--fw-bold);letter-spacing:-.03em;line-height:1.08;margin-bottom:32px}
 
