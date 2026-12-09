@@ -45,7 +45,7 @@ img{display:block;max-width:100%}
 .profile-photo{aspect-ratio:1;border-radius:50%;width:96px;height:96px;margin-bottom:24px;position:relative;overflow:hidden;background:var(--pill-surface)}
 .profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .profile-bio{font-size:var(--fs-lg);line-height:1.55;text-wrap:balance;padding-right:128px}
-.profile-bio h1{font:inherit;color:inherit;display:inline;font-family:var(--font-body)}
+.profile-bio h1{font:inherit;color:inherit;display:block;margin-bottom:.35em;font-family:var(--font-body)}
 .profile-bio strong{font-weight:var(--fw-semibold);color:var(--name)}
 .profile-links{color:var(--link);display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;font-size:var(--fs-sm)}
 .profile-links a{display:inline-flex;align-items:center;gap:7px;transition:color .16s ease-out}
