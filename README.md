@@ -154,3 +154,7 @@ Hay dos buscadores sincronizados: uno en la cabecera de la lista (a la derecha d
 La segunda diapositiva de Xepelin muestra, en un carrusel que se desplaza solo hacia la izquierda, los logos de IANSA, CCU, Derco, Autoplanet, Colbún y Wildfoods. Las tarjetas del centro recuperan el color original y las de los lados se atenúan según se alejan (lógica en `script.js`, estilos al final de `styles.css`). Solo se anima mientras la diapositiva está activa y visible; con «reducir movimiento» queda estática.
 
 Archivos en `img/xepelin/`, de las webs oficiales de cada empresa salvo CCU (Wikimedia Commons): IANSA (SVG, azul y dorado), CCU (SVG, 2018), Derco (SVG; el texto, que en la web va en gris claro para fondos oscuros, se oscureció para el fondo claro), Autoplanet (JPG de 277 px: es el único tamaño público), Colbún (PNG de 1500 px, recortado sin el lema) y Wildfoods (PNG negro). Las marcas son de sus titulares y se muestran solo como referencia de trabajo.
+
+## Creditalo: diapositiva de escenarios
+
+La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, con los escenarios donde se presentó el proyecto: Abastible, UC Berkeley, Stanford, Plug and Play y South Summit. Archivos `img/creditalo/org-*`: Abastible, UC Berkeley y Stanford (SVG de Wikimedia Commons, dominio público), Plug and Play (SVG oficial de su web) y South Summit (PNG de 4000×1500 de Wikimedia Commons, reducido a 1600 px). Las marcas son de sus titulares y se muestran solo para indicar dónde se presentó el proyecto.

@@ -67,7 +67,7 @@
     'Página de inicio de mecanu.com con un coche blanco visto desde arriba': 'mecanu.com home page with a white car seen from above',
     'Sección «Cómo funciona» de mecanu.com con los tres pasos de la entrega': '“How it works” section of mecanu.com with the three delivery steps',
     'Anterior': 'Previous', 'Siguiente': 'Next', 'Capturas de Mecanu': 'Mecanu screenshots', 'Material de Creditalo': 'Creditalo material',
-    'Resultado y clientes en Xepelin': 'Result and customers at Xepelin', 'Corporativos chilenos con los que trabajé en Xepelin': 'Chilean corporates I worked with at Xepelin', 'Slides de FinFast': 'FinFast slides', 'Vídeo de Welpay': 'Welpay video',
+    'Resultado y clientes en Xepelin': 'Result and customers at Xepelin', 'Escenarios y organizaciones donde presentamos Creditalo': 'Stages and organizations where we presented Creditalo', 'Corporativos chilenos con los que trabajé en Xepelin': 'Chilean corporates I worked with at Xepelin', 'Slides de FinFast': 'FinFast slides', 'Vídeo de Welpay': 'Welpay video',
     'Vídeo de lanzamiento de la tarjeta de beneficios para empleados de Factorial': 'Launch video of the benefits card for Factorial employees',
     'Etiquetas': 'Tags', 'Contacto': 'Contact', 'Principal': 'Main', 'Redes': 'Social links'
   };
