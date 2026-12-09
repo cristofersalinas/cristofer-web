@@ -1,6 +1,6 @@
 (function () {
   var TABS = ['todo', 'fintech', 'marketplace', 'citas'];
-  var MOVE = Date.UTC(2026, 6, 1); // desde esta fecha escribo desde Madrid; antes, desde Chile
+  var Lib = window.BlogLib;
   var list = document.getElementById('post-list');
   var empty = document.getElementById('empty');
   var status = document.getElementById('status');
@@ -18,15 +18,13 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function tzOf(d) { return d.getTime() < MOVE ? 'America/Santiago' : 'Europe/Madrid'; }
+  function tzOf(d) { return Lib.tzOf(d); }
   function parts(d) {
     var f = new Intl.DateTimeFormat('en-CA', { timeZone: tzOf(d), year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
     var o = {}; f.forEach(function (x) { o[x.type] = x.value; });
     return o;
   }
-  function fmt(d) {
-    return d.toLocaleDateString('es', { timeZone: tzOf(d), day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
-  }
+  function fmt(d) { return Lib.fmtShort(d); }
   function monthName(ym) {
     var a = ym.split('-');
     var n = new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleDateString('es', { timeZone: 'UTC', month: 'long' });
@@ -68,13 +66,14 @@
   function byScore(a, b) { return (b._score - a._score) || (b._d - a._d); }
 
   var posts = (window.POSTS || []).map(function (p) {
-    var d = new Date(p.date.length <= 10 ? p.date + 'T12:00:00Z' : p.date);
+    var d = Lib.dateOf(p);
     var pt = parts(d);
     p._d = d; p._ym = pt.year + '-' + pt.month; p._y = pt.year;
     p._type = p.type || (p.source ? 'Post corto' : '');
     p._hay = norm([p.title, p.subtitle, p.text, p.industry, p._type].join(' '));
     return p;
   });
+  Lib.assignSlugs(posts);
   posts.forEach(function (p) { p._score = score(p); });
   posts.sort(function (a, b) { return b._d - a._d; });
 
@@ -106,20 +105,8 @@
   function go(s) { state = s; history.replaceState(null, '', hashOf(s)); render(); }
 
   /* ---------- vista previa y lector ---------- */
-  var SRC = { x: 'X', linkedin: 'LinkedIn' };
-  function flat(s) { return (s || '').replace(/^\s*[-–•]\s+/, '').replace(/\s*\n\s*[-–•]\s+/g, ' · ').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
-  // Título (1–2 líneas) y descripción de la vista previa. Los posts sin título (X) usan su primera frase.
-  function preview(p) {
-    var text = (p.text || '').trim();
-    if (p.title) return { title: p.title, desc: p.subtitle ? flat(p.subtitle) : flat(text) };
-    var paras = text.split(/\n\s*\n/);
-    var first = flat(paras[0]), rest = flat(paras.slice(1).join('\n\n'));
-    if (first.length > 120) {
-      var m = first.match(/^(.{20,200}?[.!?:])\s+(.+)$/);
-      if (m) { first = m[1]; rest = flat(m[2] + ' ' + rest); }
-    }
-    return { title: first, desc: rest };
-  }
+  var SRC = Lib.SRC;
+  var preview = Lib.preview;
   function tagsOf(p) {
     var tags = el('ul', 'post-tags');
     [['industry', p.industry], ['type', p._type]].forEach(function (t) {
@@ -147,9 +134,7 @@
     var main = el('div', 'post-main');
     main.appendChild(metaOf(p, 'post-meta'));
     var h = el('h2', 'post-title');
-    var b = el('button', 'post-open', pv.title); b.type = 'button';
-    b.setAttribute('aria-haspopup', 'dialog');
-    b.addEventListener('click', function () { openReader(p); });
+    var b = el('a', 'post-open', pv.title); b.href = '/blog/' + p._slug + '/';
     h.appendChild(b);
     main.appendChild(h);
     if (pv.desc) main.appendChild(el('p', 'post-desc', pv.desc));
@@ -161,77 +146,6 @@
       art.appendChild(img);
     }
     return art;
-  }
-
-  var rdlg;
-  function openReader(p) {
-    if (!rdlg) {
-      rdlg = el('dialog', 'doc reader');
-      rdlg.addEventListener('click', function (e) { if (e.target === rdlg) rdlg.close(); });
-      document.body.appendChild(rdlg);
-    }
-    rdlg.textContent = '';
-    rdlg.setAttribute('aria-label', p.title || 'Entrada del blog');
-    var bar = el('div', 'doc-bar');
-    bar.appendChild(el('span', 'doc-title', (SRC[p.source] ? SRC[p.source] + ' · ' : '') + fmt(p._d)));
-    var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
-    cl.addEventListener('click', function () { rdlg.close(); });
-    bar.appendChild(cl);
-    rdlg.appendChild(bar);
-
-    var body = el('div', 'reader-body');
-    body.appendChild(metaOf(p, 'reader-meta'));
-    if (p.title) body.appendChild(el('h2', 'reader-title', p.title));
-    if (p.subtitle) body.appendChild(el('p', 'reader-sub', p.subtitle));
-    if (p.text) body.appendChild(el('p', p.title ? 'reader-text' : 'reader-text lead', p.text));
-    if (p.image) { var im = el('img', 'reader-img'); im.src = p.image; im.alt = ''; body.appendChild(im); }
-    body.appendChild(tagsOf(p));
-    var act = el('div', 'reader-actions');
-    if (p.pages) {
-      var vb = el('button', 'doc-btn', 'Ver el extracto (' + p.pages.length + ' págs.)'); vb.type = 'button';
-      vb.addEventListener('click', function () { openDoc(p); });
-      act.appendChild(vb);
-      if (p.pdf) { var d = el('a', 'doc-link', 'Descargar PDF'); d.href = p.pdf; d.setAttribute('download', ''); act.appendChild(d); }
-    }
-    if (p.source && p.sourceUrl) {
-      var o = el('a', 'post-origin', 'Ver el post original en ' + (SRC[p.source] || p.source) + ' ↗');
-      o.href = p.sourceUrl; o.target = '_blank'; o.rel = 'noopener noreferrer';
-      act.appendChild(o);
-    }
-    if (act.children.length) body.appendChild(act);
-    rdlg.appendChild(body);
-    rdlg.showModal();
-    body.scrollTop = 0;
-  }
-
-  /* ---------- visor de documento ---------- */
-  var dlg;
-  function openDoc(p) {
-    if (!dlg) {
-      dlg = el('dialog', 'doc');
-      dlg.setAttribute('aria-label', 'Visor del documento');
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-      document.body.appendChild(dlg);
-    }
-    dlg.textContent = '';
-    var bar = el('div', 'doc-bar');
-    bar.appendChild(el('span', 'doc-title', p.title || 'Documento'));
-    var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
-    cl.addEventListener('click', function () { dlg.close(); });
-    bar.appendChild(cl);
-    dlg.appendChild(bar);
-    var sc = el('div', 'doc-pages');
-    p.pages.forEach(function (src, i) {
-      var im = el('img'); im.src = src; im.alt = 'Página ' + (i + 1) + ' de ' + p.pages.length;
-      sc.appendChild(im);
-    });
-    dlg.appendChild(sc);
-    dlg.showModal();
-    var at = sc.children[p.openAt || 0];
-    if (at && (p.openAt || 0) > 0) {
-      Promise.all(Array.prototype.map.call(sc.children, function (im) { return im.decode ? im.decode().catch(function () {}) : null; }))
-        .then(function () { sc.scrollTop = at.offsetTop - sc.offsetTop - 16; });
-    }
   }
 
   /* ---------- barra lateral: archivo, tipo, industria ---------- */

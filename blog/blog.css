@@ -29,7 +29,7 @@
 .post-meta span,.post-meta time{white-space:nowrap}
 .post-meta .author{color:var(--ink)}
 .post-title{font-family:var(--font-body);font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-.post-open{all:unset;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+.post-open{display:-webkit-box;cursor:pointer;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
 .post-open::after{content:"";position:absolute;inset:0}
 .post-open:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .post:hover .post-open{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
