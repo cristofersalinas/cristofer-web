@@ -88,116 +88,103 @@
   var state = readState();
   function go(s) { state = s; history.replaceState(null, '', hashOf(s)); render(); }
 
-  /* ---------- vista previa con desvanecido para textos largos ---------- */
-  var LINES = 12;      // líneas visibles antes del desvanecido
-  var SLACK = 3;       // si sobran menos de estas líneas, se muestra completo
-  var clips = [];
-  function findClip(tx) { for (var i = 0; i < clips.length; i++) if (clips[i].tx === tx) return clips[i]; }
-  function fitClip(c) {
-    if (c.open) return;
-    var tx = c.tx;
-    tx.classList.remove('clipped'); tx.style.maxHeight = '';
-    var lh = parseFloat(getComputedStyle(tx).lineHeight) || 24;
-    if (tx.scrollHeight > lh * (LINES + SLACK)) {
-      tx.style.maxHeight = (lh * LINES) + 'px';
-      tx.classList.add('clipped');
-      c.btn.hidden = false;
-    } else {
-      c.btn.hidden = true;
+  /* ---------- vista previa y lector ---------- */
+  var SRC = { x: 'X', linkedin: 'LinkedIn' };
+  function flat(s) { return (s || '').replace(/^\s*[-–•]\s+/, '').replace(/\s*\n\s*[-–•]\s+/g, ' · ').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
+  // Título (1–2 líneas) y descripción de la vista previa. Los posts sin título (X) usan su primera frase.
+  function preview(p) {
+    var text = (p.text || '').trim();
+    if (p.title) return { title: p.title, desc: p.subtitle ? flat(p.subtitle) : flat(text) };
+    var paras = text.split(/\n\s*\n/);
+    var first = flat(paras[0]), rest = flat(paras.slice(1).join('\n\n'));
+    if (first.length > 120) {
+      var m = first.match(/^(.{20,200}?[.!?:])\s+(.+)$/);
+      if (m) { first = m[1]; rest = flat(m[2] + ' ' + rest); }
     }
+    return { title: first, desc: rest };
   }
-  function toggleClip(c) {
-    if (!c) return;
-    var tx = c.tx, lh = parseFloat(getComputedStyle(tx).lineHeight) || 24;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!c.open) {
-      c.open = true;
-      tx.classList.add('opening');
-      tx.style.maxHeight = tx.scrollHeight + 'px';
-      tx.classList.remove('clipped');
-      c.btn.textContent = 'Leer menos'; c.btn.setAttribute('aria-expanded', 'true');
-      var done = function () { if (c.open) { tx.style.maxHeight = 'none'; tx.classList.remove('opening'); } };
-      reduce ? done() : setTimeout(done, 380);
-    } else {
-      c.open = false;
-      tx.style.maxHeight = tx.scrollHeight + 'px';
-      void tx.offsetHeight;
-      tx.classList.add('clipped');
-      tx.style.maxHeight = (lh * LINES) + 'px';
-      c.btn.textContent = 'Leer más'; c.btn.setAttribute('aria-expanded', 'false');
-      var top = tx.closest('.post').getBoundingClientRect().top;
-      if (top < 0) tx.closest('.post').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }
-  var rz;
-  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { clips.forEach(fitClip); }, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { clips.forEach(fitClip); });
-
-  /* ---------- tarjeta de entrada ---------- */
-  function card(p) {
-    var art = el('article', 'post');
-    var head = el('div', 'post-head'), rest = el('div', 'post-rest'), body = head;
-
-    var meta = el('div', 'post-meta');
-    var av = el('img', 'avatar'); av.src = '../img/portrait.jpg'; av.alt = ''; av.width = 24; av.height = 24;
-    meta.appendChild(av);
-    meta.appendChild(el('span', 'author', 'Cristofer Salinas'));
-    meta.appendChild(el('span', 'dot', '·'));
-    var tm = el('time', 'date', fmt(p._d)); tm.dateTime = p._d.toISOString();
-    meta.appendChild(tm);
-    body.appendChild(meta);
-
-    var link = p.sourceUrl || p.url;
-    if (p.title) {
-      var h = el('h2', 'post-title');
-      if (link) { var a = el('a', null, p.title); a.href = link; if (p.sourceUrl) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } h.appendChild(a); } else { h.textContent = p.title; }
-      body.appendChild(h);
-    }
-    if (p.subtitle) body.appendChild(el('p', 'post-sub', p.subtitle));
-    body = p.title ? rest : head;
-    if (p.text) {
-      var tx = el('p', p.title ? 'post-text' : 'post-text post-text-lead', p.text);
-      body.appendChild(tx);
-      var tg = el('button', 'post-more', 'Leer más');
-      tg.type = 'button'; tg.hidden = true; tg.setAttribute('aria-expanded', 'false');
-      body.appendChild(tg);
-      clips.push({ tx: tx, btn: tg, open: false });
-      tg.addEventListener('click', function () { toggleClip(findClip(tx)); });
-    }
-
-    body = rest;
+  function tagsOf(p) {
     var tags = el('ul', 'post-tags');
-    var SRC = { x: 'X', linkedin: 'LinkedIn' };
     [['industry', p.industry], ['type', p._type]].forEach(function (t) {
       if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], t[1]));
     });
     if (p.backing) tags.appendChild(el('li', 'tag-backing', 'En ' + p.backing));
     if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
     if (p.example) tags.appendChild(el('li', 'tag-example', 'Ejemplo'));
-    body.appendChild(tags);
-    if (p.pages) {
-      var row = el('div', 'post-docs');
-      var vb = el('button', 'doc-btn', 'Ver el extracto (' + p.pages.length + ' págs.)');
-      vb.type = 'button';
-      vb.addEventListener('click', function () { openDoc(p); });
-      row.appendChild(vb);
-      if (p.pdf) { var d = el('a', 'doc-link', 'Descargar PDF'); d.href = p.pdf; d.setAttribute('download', ''); row.appendChild(d); }
-      body.appendChild(row);
-    }
-    if (p.source && p.sourceUrl) {
-      var o = el('a', 'post-origin', 'Ver el post original en ' + (SRC[p.source] || p.source) + ' ↗');
-      o.href = p.sourceUrl; o.target = '_blank'; o.rel = 'noopener noreferrer';
-      body.appendChild(o);
-    }
+    return tags;
+  }
+  function metaOf(p, cls) {
+    var meta = el('div', cls);
+    var av = el('img', 'avatar'); av.src = '../img/portrait.jpg'; av.alt = ''; av.width = 24; av.height = 24;
+    meta.appendChild(av);
+    meta.appendChild(el('span', 'author', 'Cristofer Salinas'));
+    meta.appendChild(el('span', 'dot', '·'));
+    var tm = el('time', 'date', fmt(p._d)); tm.dateTime = p._d.toISOString();
+    meta.appendChild(tm);
+    return meta;
+  }
 
-    art.appendChild(head);
+  function card(p) {
+    var pv = preview(p);
+    var art = el('article', 'post');
+    var main = el('div', 'post-main');
+    main.appendChild(metaOf(p, 'post-meta'));
+    var h = el('h2', 'post-title');
+    var b = el('button', 'post-open', pv.title); b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function () { openReader(p); });
+    h.appendChild(b);
+    main.appendChild(h);
+    if (pv.desc) main.appendChild(el('p', 'post-desc', pv.desc));
+    main.appendChild(tagsOf(p));
+    art.appendChild(main);
     if (p.image) {
       art.classList.add('has-image');
       var img = el('img', 'post-img'); img.src = p.image; img.alt = ''; img.loading = 'lazy'; if (p.imagePos) img.style.objectPosition = p.imagePos;
       art.appendChild(img);
     }
-    art.appendChild(rest);
     return art;
+  }
+
+  var rdlg;
+  function openReader(p) {
+    if (!rdlg) {
+      rdlg = el('dialog', 'doc reader');
+      rdlg.addEventListener('click', function (e) { if (e.target === rdlg) rdlg.close(); });
+      document.body.appendChild(rdlg);
+    }
+    rdlg.textContent = '';
+    rdlg.setAttribute('aria-label', p.title || 'Entrada del blog');
+    var bar = el('div', 'doc-bar');
+    bar.appendChild(el('span', 'doc-title', (SRC[p.source] ? SRC[p.source] + ' · ' : '') + fmt(p._d)));
+    var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
+    cl.addEventListener('click', function () { rdlg.close(); });
+    bar.appendChild(cl);
+    rdlg.appendChild(bar);
+
+    var body = el('div', 'reader-body');
+    body.appendChild(metaOf(p, 'reader-meta'));
+    if (p.title) body.appendChild(el('h2', 'reader-title', p.title));
+    if (p.subtitle) body.appendChild(el('p', 'reader-sub', p.subtitle));
+    if (p.text) body.appendChild(el('p', p.title ? 'reader-text' : 'reader-text lead', p.text));
+    if (p.image) { var im = el('img', 'reader-img'); im.src = p.image; im.alt = ''; body.appendChild(im); }
+    body.appendChild(tagsOf(p));
+    var act = el('div', 'reader-actions');
+    if (p.pages) {
+      var vb = el('button', 'doc-btn', 'Ver el extracto (' + p.pages.length + ' págs.)'); vb.type = 'button';
+      vb.addEventListener('click', function () { openDoc(p); });
+      act.appendChild(vb);
+      if (p.pdf) { var d = el('a', 'doc-link', 'Descargar PDF'); d.href = p.pdf; d.setAttribute('download', ''); act.appendChild(d); }
+    }
+    if (p.source && p.sourceUrl) {
+      var o = el('a', 'post-origin', 'Ver el post original en ' + (SRC[p.source] || p.source) + ' ↗');
+      o.href = p.sourceUrl; o.target = '_blank'; o.rel = 'noopener noreferrer';
+      act.appendChild(o);
+    }
+    if (act.children.length) body.appendChild(act);
+    rdlg.appendChild(body);
+    rdlg.showModal();
+    body.scrollTop = 0;
   }
 
   /* ---------- visor de documento ---------- */
@@ -211,7 +198,7 @@
     }
     dlg.textContent = '';
     var bar = el('div', 'doc-bar');
-    bar.appendChild(el('span', 'doc-title', p.title));
+    bar.appendChild(el('span', 'doc-title', p.title || 'Documento'));
     var cl = el('button', 'doc-close', 'Cerrar'); cl.type = 'button';
     cl.addEventListener('click', function () { dlg.close(); });
     bar.appendChild(cl);
@@ -310,12 +297,10 @@
   }
   function render() {
     list.textContent = '';
-    clips = [];
     var shown = posts.filter(matches);
     if (state.sort === 'rel') shown.sort(byScore); else if (state.sort === 'old') shown.sort(function (a, b) { return a._d - b._d; });
     sortEl.value = state.sort;
     shown.forEach(function (p) { list.appendChild(card(p)); });
-    clips.forEach(fitClip);
     empty.hidden = shown.length > 0;
     renderStatus(shown.length);
     tabs.forEach(function (t) {
