@@ -229,7 +229,6 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .topnav a[aria-current="page"]{color:var(--ink)}
 html{scroll-padding-top:80px}
 /* La barra tiene el mismo ancho y posición en todas las páginas. En el portafolio no se muestra el cambio de idioma (el contenido está solo en español) */
-.home .sw-lang{visibility:hidden;pointer-events:none}
 
 /* Pie de página: mismo ancho y posición que la barra superior en todas las páginas */
 .site-foot{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -244,3 +243,9 @@ html{scroll-padding-top:80px}
 
 /* Presentación del portafolio: saludo y párrafo en bloques separados */
 .profile-bio p{margin:0}
+
+/* Barra lateral del blog: el formulario de suscripción como tarjeta */
+.side .nl{margin-top:24px;padding:18px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--divider)}
+.side .nl-row{flex-wrap:wrap}
+.side .nl-row input[type=email]{flex:1 1 100%}
+.side .nl-row button{flex:1 1 100%;text-align:center}

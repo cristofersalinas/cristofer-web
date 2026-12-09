@@ -18,13 +18,12 @@
   /* ---------- idioma ---------- */
   var lang = get('lang');
   if (lang !== 'es' && lang !== 'en') lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
-  if (root.getAttribute('data-lang') === 'es') lang = 'es';   // el portafolio está solo en español: no se traduce ni se guarda
   root.setAttribute('lang', lang);
 
   var DICT = {
     'nav.portfolio': ['Portafolio', 'Portfolio'],
     'nav.blog': ['Blog', 'Blog'],
-    'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.pensamientos': ['Pensamientos', 'Thoughts'],
+    'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.notas': ['Notas', 'Notes'],
     'tabs.label': ['Filtrar entradas', 'Filter posts'],
     'sort': ['Ordenar', 'Sort'],
     'sort.rel': ['Relevancia', 'Relevance'], 'sort.recent': ['Más recientes', 'Newest'], 'sort.old': ['Más antiguos', 'Oldest'],

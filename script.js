@@ -75,6 +75,7 @@ document.documentElement.classList.add('js');
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
     window.addEventListener('resize', function () { go(cur < 0 ? 0 : cur); });
+    window.addEventListener('sitelang', function () { if (cur >= 0) cap.textContent = slides[cur].dataset.caption || ''; });
     set(0);
   });
 })();

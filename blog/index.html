@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="title.blog">Blog · Cristofer Salinas</title>
-<meta name="description" content="Ensayos, columnas, reseñas y pensamientos de Cristofer Salinas sobre fintech y marketplaces.">
+<meta name="description" content="Ensayos, columnas, reseñas y notas de Cristofer Salinas sobre fintech y marketplaces.">
 <meta property="og:title" content="Blog · Cristofer Salinas">
-<meta property="og:description" content="Ensayos, columnas, reseñas y pensamientos de Cristofer Salinas sobre fintech y marketplaces.">
+<meta property="og:description" content="Ensayos, columnas, reseñas y notas de Cristofer Salinas sobre fintech y marketplaces.">
 <meta property="og:image" content="https://www.southamericanrocker.com/og/blog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,13 +38,20 @@
 
 <div class="layout">
   <main class="main">
-    <h1 class="page-title">Blog</h1>
+    <div class="page-head">
+      <h1 class="page-title">Blog</h1>
+      <form class="search search-main" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <label class="sr-only" for="q" data-i18n="search">Buscar en el blog</label>
+        <input id="q" data-q type="search" placeholder="Buscar en el blog" data-i18n-attr="placeholder:search" autocomplete="off">
+      </form>
+    </div>
 
     <div class="tabs" role="tablist" aria-label="Filtrar entradas" data-i18n-attr="aria-label:tabs.label">
       <button role="tab" data-filter="todo" aria-selected="true" data-i18n="tab.todo">Todo</button>
       <button role="tab" data-filter="fintech" aria-selected="false" tabindex="-1" data-i18n="tab.fintech">Fintech</button>
       <button role="tab" data-filter="marketplace" aria-selected="false" tabindex="-1" data-i18n="tab.marketplace">Marketplace</button>
-      <button role="tab" data-filter="pensamientos" aria-selected="false" tabindex="-1" data-i18n="tab.pensamientos">Pensamientos</button>
+      <button role="tab" data-filter="notas" aria-selected="false" tabindex="-1" data-i18n="tab.notas">Notas</button>
     </div>
 
     <div class="listbar">
@@ -68,12 +75,7 @@
         <img src="../img/portrait.jpg" alt="Retrato de Cristofer Salinas" width="88" height="88">
         <h2>Cristofer Salinas</h2>
         <p data-i18n="bio">Product Manager con +5 años de experiencia. Intraemprendedor, fan de fintech y marketplaces.</p>
-        <a class="more" href="../" data-i18n="portfolio.link">Ver mi portafolio</a>
       </div>
-      <form id="search" class="search" role="search">
-        <label class="sr-only" for="q" data-i18n="search">Buscar en el blog</label>
-        <input id="q" type="search" placeholder="Buscar en el blog" data-i18n-attr="placeholder:search" autocomplete="off">
-      </form>
       <form class="nl" data-nl novalidate>
         <p class="nl-title" data-i18n="nl.title">Recibe las entradas nuevas por correo</p>
         <p class="nl-sub" data-i18n="nl.sub">Una vez por entrada. Sin spam; te das de baja cuando quieras.</p>
@@ -83,6 +85,11 @@
           <button type="submit" data-i18n="nl.btn">Suscribirme</button>
         </div>
         <p class="nl-msg" role="status" aria-live="polite"></p>
+      </form>
+      <form class="search search-side" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <label class="sr-only" for="q2" data-i18n="search">Buscar en el blog</label>
+        <input id="q2" data-q type="search" placeholder="Buscar en el blog" data-i18n-attr="placeholder:search" autocomplete="off">
       </form>
       <nav class="side-nav" aria-label="Explorar el blog" data-i18n-attr="aria-label:side.label">
         <section>

@@ -113,13 +113,13 @@
       "permanent": false
     },
     {
-      "source": "/pensamientos",
-      "destination": "/blog/#pensamientos",
+      "source": "/notas",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {
-      "source": "/pensamientos/",
-      "destination": "/blog/#pensamientos",
+      "source": "/notas/",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {
@@ -254,22 +254,32 @@
     },
     {
       "source": "/cita",
-      "destination": "/blog/#pensamientos",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {
       "source": "/cita/",
-      "destination": "/blog/#pensamientos",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {
       "source": "/citas",
-      "destination": "/blog/#pensamientos",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {
       "source": "/citas/",
-      "destination": "/blog/#pensamientos",
+      "destination": "/blog/#notas",
+      "permanent": false
+    },
+    {
+      "source": "/pensamientos",
+      "destination": "/blog/#notas",
+      "permanent": false
+    },
+    {
+      "source": "/pensamientos/",
+      "destination": "/blog/#notas",
       "permanent": false
     },
     {

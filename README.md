@@ -99,7 +99,7 @@ Sin esas variables el formulario muestra «La suscripción estará disponible mu
 
 ## Categorías y tipos del blog
 
-- **Pestañas (categorías):** Todo · Fintech · Marketplace · Pensamientos (antes «Citas»: son frases y reflexiones propias, no citas de otras personas). `/pensamientos` abre esa pestaña; `/citas` y `/cita` siguen funcionando como alias.
+- **Pestañas (categorías):** Todo · Fintech · Marketplace · Notas (antes «Citas»/«Pensamientos»: frases y reflexiones propias). `/notas` abre esa pestaña; `/pensamientos`, `/citas` y `/cita` siguen funcionando como alias.
 - **Tipos de texto:** Post (incluye posts cortos, crónicas y reflexiones breves), Columna de opinión, Artículo y Ensayo. Se define en `type` de cada entrada de `blog/posts.js`; si no hay `type` pero la entrada viene de X o LinkedIn, es «Post».
 
 ## Tema Factorial en todo el sitio
@@ -140,3 +140,11 @@ La barra (marca a la izquierda; Portafolio · Blog; idioma; tema) es la misma en
 - **Blog:** los scripts del listado llevan `blocking="render"`, así no se pinta la página vacía antes de que aparezcan las entradas.
 - **Tipografía:** DM Sans con `font-display:block` (y precarga), para que no se vea un instante la fuente de reserva.
 - Medido en local: 0 desplazamientos de diseño al cargar el portafolio y el blog.
+
+## Portafolio en inglés
+
+El portafolio también cambia de idioma (botón ES/EN de la barra). El HTML está en español y `home-i18n.js` guarda las traducciones al inglés por clave (el texto español exacto): contenido, pies de foto, textos alternativos, etiquetas de accesibilidad y fechas. Para cambiar un texto del portafolio hay que editar a la vez el HTML y su clave en `home-i18n.js`, o la traducción dejará de aplicarse. Los vídeos e imágenes de las slides no se traducen (el vídeo de Welpay y las slides de Creditalo y FinFast siguen en su idioma original). El idioma elegido se guarda y es el mismo para el blog y el portafolio.
+
+## Blog: buscador y barra lateral
+
+Hay dos buscadores sincronizados: uno en la cabecera de la lista (a la derecha del título «Blog») y otro en la barra lateral, justo encima del archivo. En móvil solo se muestra el primero. El formulario de suscripción de la barra lateral es una tarjeta; el enlace «Ver mi portafolio» se quitó porque Portafolio ya está en la barra superior.

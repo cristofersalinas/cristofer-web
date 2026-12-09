@@ -33,7 +33,7 @@ const types = [...new Set(posts.map(p => p.type || (p.source ? 'Post' : '')).fil
 types.forEach(t => add('tipo/' + slug(t), '/blog/#tipo=' + encodeURIComponent(t)));
 
 // 5) Alias (plurales, sin acento, en inglés)
-const alias = { marketplaces: 'marketplace', cita: 'pensamientos', citas: 'pensamientos', startup: 'startups', pyme: 'pymes', ai: 'ia', logistica: 'logistica', jobs: 'empleo', writing: 'blog' };
+const alias = { marketplaces: 'marketplace', cita: 'notas', citas: 'notas', pensamientos: 'notas', startup: 'startups', pyme: 'pymes', ai: 'ia', logistica: 'logistica', jobs: 'empleo', writing: 'blog' };
 Object.entries(alias).forEach(([a, b]) => { if (routes[b]) add(a, routes[b]); else if (b === 'blog') add(a, '/blog/'); });
 
 const redirects = [];
