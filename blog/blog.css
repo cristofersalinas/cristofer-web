@@ -31,6 +31,11 @@
 .post-tags li{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;background:var(--pill-surface);color:var(--pill-ink)}
 .post-tags .tag-type{background:transparent;box-shadow:inset 0 0 0 1px var(--divider);color:var(--link)}
 .post-tags .tag-example{background:transparent;color:var(--muted);font-style:italic}
+.post-text{margin-top:8px;font-size:16px;line-height:1.55;white-space:pre-line;text-wrap:pretty}
+.post-text-lead{margin-top:0;font-size:19px;line-height:1.5;color:var(--ink)}
+.post-tags .tag-source{background:var(--ink);color:var(--surface)}
+.post-origin{display:inline-block;margin-top:14px;font-size:13px;color:var(--link)}
+.post-origin:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
 .post-img{flex:0 0 auto;width:200px;height:134px;object-fit:cover;border-radius:4px;background:var(--pill-surface)}
 .empty{padding:48px 0;color:var(--muted)}
 

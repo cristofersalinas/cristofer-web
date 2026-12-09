@@ -28,17 +28,28 @@
     meta.appendChild(el('time', 'date', fmt(p.date)));
     body.appendChild(meta);
 
-    var h = el('h2', 'post-title');
-    if (p.url) { var a = el('a', null, p.title); a.href = p.url; h.appendChild(a); } else { h.textContent = p.title; }
-    body.appendChild(h);
+    var link = p.sourceUrl || p.url;
+    if (p.title) {
+      var h = el('h2', 'post-title');
+      if (link) { var a = el('a', null, p.title); a.href = link; if (p.sourceUrl) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } h.appendChild(a); } else { h.textContent = p.title; }
+      body.appendChild(h);
+    }
     if (p.subtitle) body.appendChild(el('p', 'post-sub', p.subtitle));
+    if (p.text) body.appendChild(el('p', p.title ? 'post-text' : 'post-text post-text-lead', p.text));
 
     var tags = el('ul', 'post-tags');
-    [['industry', p.industry], ['type', p.type]].forEach(function (t) {
+    var SRC = { x: 'X', linkedin: 'LinkedIn' };
+    [['industry', p.industry], ['type', p.type || (p.source ? 'Post corto' : null)]].forEach(function (t) {
       if (t[1]) tags.appendChild(el('li', 'tag-' + t[0], t[1]));
     });
+    if (p.source) tags.appendChild(el('li', 'tag-source', SRC[p.source] || p.source));
     if (p.example) tags.appendChild(el('li', 'tag-example', 'Ejemplo'));
     body.appendChild(tags);
+    if (p.source && p.sourceUrl) {
+      var o = el('a', 'post-origin', 'Ver el post original en ' + (SRC[p.source] || p.source) + ' ↗');
+      o.href = p.sourceUrl; o.target = '_blank'; o.rel = 'noopener noreferrer';
+      body.appendChild(o);
+    }
 
     art.appendChild(body);
     if (p.image) {

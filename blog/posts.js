@@ -5,6 +5,8 @@
   - type: "Ensayo" | "Columna de opinión" | "Post corto" | "Carta al director" | "Reseña" | "Cita"
   - image: opcional. Ruta de una imagen (por ejemplo "../img/mi-foto.jpg"). Si no hay, no se muestra.
   - url: opcional. Enlace a la entrada completa.
+  - source: "x" | "linkedin"  (opcional, para posts importados), sourceUrl: enlace al post original, text: texto del post.
+    Sin title, el texto se muestra como cuerpo principal (ideal para posts de X).
   - example: true en las entradas de muestra; bórralo cuando pongas las tuyas.
 */
 window.POSTS = [
