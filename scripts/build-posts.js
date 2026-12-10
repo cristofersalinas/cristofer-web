@@ -66,7 +66,7 @@ function shareHtml(compact) {
 </div>`;
 }
 const NL_HTML = `<form class="nl" data-nl novalidate>
-  <p class="nl-title" data-i18n="nl.title">We are Southamerican Rockers</p>
+  <p class="nl-title" data-i18n="nl.title">We are Southamerican Rockers 🤘</p>
   <p class="nl-sub" data-i18n="nl.sub">Únete a este path. Un correo al mes.</p>
   <div class="nl-row">
     <input type="email" name="email" required autocomplete="email" placeholder="tu@correo.com" data-i18n-attr="placeholder:nl.ph;aria-label:nl.label">

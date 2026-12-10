@@ -179,7 +179,7 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - Goodreads: glifo reducido a 15px en el pie para alinearlo con las demás redes.
 
 ## Aviso flotante de suscripción
-`nl-popup.js` (cargado desde `site.js` en todas las páginas) muestra abajo una tarjeta «We are Southamerican Rockers · Únete a este path. Un correo al mes.» con campo de correo. Web: abajo, centrado; móvil: ancho completo abajo. Aparece a los 9 s o tras hacer scroll ~60 %. La X (o Esc) lo oculta 1 hora; al suscribirse no vuelve (`localStorage` clave `nlp`). Textos en `site.js` (`nlp.*`), envía a `/api/subscribe/` con `source` terminado en `#popup`. No aparece en `/cv` ni `/api`.
+`nl-popup.js` (cargado desde `site.js` en todas las páginas) muestra abajo una tarjeta «We are Southamerican Rockers 🤘 · Únete a este path. Un correo al mes.» con campo de correo. Web: abajo, centrado; móvil: ancho completo abajo. Aparece a los 9 s o tras hacer scroll ~60 %. La X (o Esc) lo oculta 1 hora; al suscribirse no vuelve (`localStorage` clave `nlp`). Textos en `site.js` (`nlp.*`), envía a `/api/subscribe/` con `source` terminado en `#popup`. No aparece en `/cv` ni `/api`.
 
 ## Galerías: señales de que hay más slides
 - **Puntos de paginación** bajo el pie de cada galería (`.g-dots`, generados en `script.js`): uno por slide, tocables; el activo se alarga.
