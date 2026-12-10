@@ -180,3 +180,9 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 
 ## Aviso flotante de suscripción
 `nl-popup.js` (cargado desde `site.js` en todas las páginas) muestra abajo una tarjeta «We are Southamerican Rockers · Un correo al mes sobre fintech, marketplaces y producto. Sin spam.» con campo de correo. Web: esquina inferior derecha; móvil: ancho completo abajo. Aparece a los 9 s o tras hacer scroll ~60 %. La X (o Esc) lo oculta 14 días; al suscribirse no vuelve (`localStorage` clave `nlp`). Textos en `site.js` (`nlp.*`), envía a `/api/subscribe/` con `source` terminado en `#popup`. No aparece en `/cv` ni `/api`.
+
+## Galerías: señales de que hay más slides
+- **Puntos de paginación** bajo el pie de cada galería (`.g-dots`, generados en `script.js`): uno por slide, tocables; el activo se alarga.
+- **Slide vecina más visible**: tarjeta central al 80 % del ancho (76 % en móvil), vecinas al 50 % de opacidad y degradado lateral más corto.
+- **Pista de movimiento**: si una galería lleva 3,5 s a la vista (≥60 %) sin interacción y sigue en la primera slide, se desplaza unos píxeles y vuelve, una sola vez. No se ejecuta con `prefers-reduced-motion`.
+- Flechas solo en web (≤640 px se ocultan).

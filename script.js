@@ -36,6 +36,13 @@ document.documentElement.classList.add('js');
     var prev = g.querySelector('.g-prev'), next = g.querySelector('.g-next');
     var cur = -1, raf = 0;
     if (slides.length === 1) g.classList.add('single');
+    /* Puntos de paginación: uno por slide, tocables */
+    var dotsEl = document.createElement('div'); dotsEl.className = 'g-dots';
+    var dots = slides.map(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (i + 1) + ' / ' + slides.length);
+      b.addEventListener('click', function () { go(i); }); dotsEl.appendChild(b); return b;
+    });
+    if (slides.length > 1) g.appendChild(dotsEl);
 
     function nearest() {
       var c = stage.scrollLeft + stage.clientWidth / 2, best = 0, d = Infinity;
@@ -56,6 +63,7 @@ document.documentElement.classList.add('js');
         cap.style.setProperty('--cx', (dir * 12) + 'px'); cap.classList.remove('enter'); void cap.offsetWidth; cap.classList.add('enter');
       }
       g.dataset.pos = slides.length < 2 ? 'start' : (i === 0 ? 'start' : (i === slides.length - 1 ? 'end' : 'mid'));
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       prev.disabled = i === 0; next.disabled = i === slides.length - 1;
     }
     function go(i) {
@@ -77,6 +85,23 @@ document.documentElement.classList.add('js');
     window.addEventListener('resize', function () { go(cur < 0 ? 0 : cur); });
     window.addEventListener('sitelang', function () { if (cur >= 0) cap.textContent = slides[cur].dataset.caption || ''; });
     set(0);
+
+    /* Pista de movimiento: una sola vez, si la galería lleva 3,5 s a la vista sin que nadie la toque */
+    if (slides.length > 1 && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      var timer = 0, hinted = false, touched = false;
+      var touch = function () { touched = true; clearTimeout(timer); };
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { g.addEventListener(ev, touch, { passive: true }); });
+      new IntersectionObserver(function (e) {
+        clearTimeout(timer);
+        if (!e[0].isIntersecting || hinted || touched) return;
+        timer = setTimeout(function () {
+          if (hinted || touched || cur !== 0 || !stage.animate) return;
+          hinted = true;
+          var dx = -Math.round(Math.min(40, stage.clientWidth * 0.08));
+          stage.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + dx + 'px)', offset: 0.4 }, { transform: 'translateX(0)' }], { duration: 1100, easing: 'ease-in-out' });
+        }, 3500);
+      }, { threshold: 0.6 }).observe(g);
+    }
   });
 })();
 
