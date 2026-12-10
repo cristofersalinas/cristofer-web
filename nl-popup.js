@@ -1,6 +1,6 @@
 /* Aviso flotante de suscripción: abajo, se cierra con la X y no vuelve a molestar un tiempo. */
 (function () {
-  var KEY = 'nlp', DAYS = 14;
+  var KEY = 'nlp', PAUSE_MS = 60 * 60 * 1000; /* pausa de 1 hora al cerrar con la X */
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   var st = get();
@@ -49,7 +49,7 @@
     function close(done) {
       if (io) io.disconnect();
       box.classList.remove('on');
-      set(done ? { done: 1 } : { until: Date.now() + DAYS * 864e5 });
+      set(done ? { done: 1 } : { until: Date.now() + PAUSE_MS });
       setTimeout(function () { box.remove(); }, 320);
       S.track(done ? 'newsletter_popup_done' : 'newsletter_popup_close');
     }
