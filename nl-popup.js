@@ -12,6 +12,7 @@
   css.textContent =
     '.nlp{position:fixed;z-index:60;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:20px 20px 18px;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--divider,#e5e5e5);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.16);font:inherit;opacity:0;transform:translateY(16px);transition:opacity .28s ease-out,transform .28s ease-out}' +
     '.nlp.on{opacity:1;transform:none}' +
+    '.nlp.on.off{opacity:0;transform:translateY(16px);pointer-events:none}' +
     '.nlp-x{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;border:0;background:none;color:var(--muted,#666);border-radius:8px;cursor:pointer}' +
     '.nlp-x:hover{color:var(--ink,#111)}.nlp-x svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}' +
     '.nlp h2{margin:0 28px 6px 0;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}' +
@@ -44,7 +45,9 @@
       box.querySelector('.nlp-x').setAttribute('aria-label', S.t('nlp.close'));
     }
     text(); if (S.onLang) S.onLang(text);
+    var io = null;
     function close(done) {
+      if (io) io.disconnect();
       box.classList.remove('on');
       set(done ? { done: 1 } : { until: Date.now() + DAYS * 864e5 });
       setTimeout(function () { box.remove(); }, 320);
@@ -69,6 +72,18 @@
     document.body.appendChild(box);
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); }); });
     S.track('newsletter_popup_view');
+    /* Si en pantalla hay otro formulario de suscripción, el aviso se oculta para no repetirse; vuelve cuando deja de verse */
+    var forms = Array.prototype.slice.call(document.querySelectorAll('form[data-nl]')), seen = {};
+    if (forms.length && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (items) {
+        items.forEach(function (i) { seen[forms.indexOf(i.target)] = i.isIntersecting; });
+        var any = Object.keys(seen).some(function (k) { return seen[k]; });
+        box.classList.toggle('off', any);
+        box.setAttribute('aria-hidden', any ? 'true' : 'false');
+        if ('inert' in box) box.inert = any;
+      }, { threshold: 0.15 });
+      forms.forEach(function (f) { io.observe(f); });
+    }
   }
   var shown = false;
   function show() { if (shown) return; shown = true; window.removeEventListener('scroll', onScroll); build(); }

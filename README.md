@@ -188,3 +188,5 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - Flechas solo en web (≤640 px se ocultan).
 
 - **Deslizar en toda la galería**: `.g-stage` ocupa toda la caja (el área de la slide se mantiene con `padding-block`), y pie/puntos no capturan toques, así que se desliza desde cualquier punto del recuadro. Con ratón se arrastra también (máx. una slide por gesto).
+
+- **Aviso vs. formulario en página**: si algún `form[data-nl]` (p. ej. el de la portada o el de la barra del blog) está en pantalla, el aviso flotante se oculta (clase `.off`) para no repetirse; reaparece cuando el formulario sale de la vista, salvo que se haya cerrado con la X.
