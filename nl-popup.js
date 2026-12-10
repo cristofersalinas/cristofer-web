@@ -5,7 +5,8 @@
   function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   var st = get();
   if (st.done || (st.until && st.until > Date.now())) return;
-  if (/^\/(cv|api)\b/.test(location.pathname)) return;
+  /* No en el portafolio (home); sí en el resto de vistas */
+  if (/^\/(index\.html)?$/.test(location.pathname)) return;
 
   var S = window.Site || { t: function (k) { return k; }, track: function () {}, lang: 'es' };
   var css = document.createElement('style');
