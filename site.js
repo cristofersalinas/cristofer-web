@@ -37,7 +37,7 @@
     'bio.long': ['Intraemprendedor. Construí el área de Revenue de una financiera con +10k pymes. Cofundé Mecanu, de 0 a +450 clientes, y Creditalo.com, plataforma de riesgo crediticio con IA donde levanté 500k US$ en deuda. Reporté directo al Chief Risk Officer de Xepelin, fintech Serie B, en Chile y México, y participé del plan de stock options.',
                  'Intrapreneur. I built the Revenue area at a financial company with 10k+ SMEs. I co-founded Mecanu, from 0 to 450+ customers, and Creditalo.com, an AI credit-risk platform where I raised US$500K in debt. I reported directly to the Chief Risk Officer at Xepelin, a Series B fintech, in Chile and Mexico, and took part in the stock option plan.'],
     'nlp.title': ['We are Southamerican Rockers', 'We are Southamerican Rockers'],
-    'nlp.desc': ['Acompáñame en este path. Un correo al mes con lo que vivo, lo que aprendo y lo que me cuesta.', 'Come along on this path. One email a month with what I live, what I learn and what’s hard.'],
+    'nlp.desc': ['Acompáñame en este path. Un correo al mes.', 'Come along on this path. One email a month.'],
     'nlp.close': ['Cerrar', 'Close'],
     'tab.archivo': ['Archivo', 'Archive'], 'archive.all': ['Todo {y}', 'All {y}'],
     'bp.title': ['Del blog', 'From the blog'], 'bp.all': ['Visitar el blog →', 'Visit the blog →'],
