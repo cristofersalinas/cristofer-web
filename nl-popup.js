@@ -23,7 +23,7 @@
     '.nlp button[type=submit]:disabled{opacity:.6}' +
     '.nlp .nlp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}' +
     '.nlp .nlp-msg{min-height:0;margin-top:8px;font-size:13px}.nlp .nlp-msg:empty{display:none}' +
-    '@media (max-width:600px){.nlp{right:12px;left:12px;bottom:12px;width:auto}}' +
+    '@media (max-width:600px){.nlp{right:12px;left:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:auto}}' +
     '@media (prefers-reduced-motion:reduce){.nlp{transition:none}}';
   document.head.appendChild(css);
 
