@@ -167,3 +167,7 @@ La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, 
 - **Vistas previas sin autor:** sin foto ni nombre en el listado; la autoría vive en la barra lateral y al final de cada entrada.
 - **Buscador principal:** alineado a la izquierda, bajo el título.
 - Rutas cortas: `/otros` y `/startups` abren esos filtros; `/general`, `/empleo`, `/pymes`, `/producto`, `/logistica` y `/automotriz` redirigen a `/otros`.
+
+## Aviso de nuevos suscriptores
+
+Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable opcional `NOTIFY_TO`; remitente `blog@southamericanrocker.com`, o `NOTIFY_FROM`) con: correo, fecha y hora de Madrid, lugar (país, región y ciudad, que entrega Vercel por cabeceras), zona horaria, idioma de la web y del navegador, página desde la que se suscribió, dispositivo, y un resumen de la lista (activos, nuevos en 7 y 30 días, bajas y los últimos cinco). Si el suscriptor ya estaba, no se envía aviso. El aviso nunca impide la suscripción (`api/subscribe.js`).
