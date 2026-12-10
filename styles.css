@@ -125,7 +125,7 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .gallery::before{left:0;background:linear-gradient(to right,var(--cover-bg),transparent)}
 .gallery::after{right:0;background:linear-gradient(to left,var(--cover-bg),transparent)}
 .gallery[data-pos="start"]::before,.gallery[data-pos="end"]::after,.gallery.single::before,.gallery.single::after{opacity:0}
-.g-stage{--gh:min(60cqi,480px);--fh:calc(var(--gh) - var(--top) - var(--cap));--fw:min(calc(var(--fh) * 16 / 9),80cqi);position:absolute;inset:var(--top) 0 var(--cap);display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-inline:calc(50% - (var(--fw) + 16px) / 2)}
+.g-stage{--gh:min(60cqi,480px);--fh:calc(var(--gh) - var(--top) - var(--cap));--fw:min(calc(var(--fh) * 16 / 9),80cqi);position:absolute;inset:0;box-sizing:border-box;padding-block:var(--top) var(--cap);display:flex;touch-action:pan-x pan-y;cursor:grab;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-inline:calc(50% - (var(--fw) + 16px) / 2)}
 .g-stage::-webkit-scrollbar{display:none}
 .g-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .g-slide{flex:0 0 calc(var(--fw) + 16px);display:grid;align-content:center;justify-items:center;scroll-snap-align:center;scroll-snap-stop:always;opacity:.5;scale:.94;transition:opacity .24s,scale .24s ease-out;cursor:pointer}
@@ -137,7 +137,7 @@ footer{margin-top:96px;border-top:1px solid var(--divider);padding:48px 0 64px}
 .g-frame.metric{background:transparent;box-shadow:none;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:8px}
 .g-frame.metric strong{font-family:var(--font-heading);font-size:var(--fs-metric);font-weight:var(--fw-bold);line-height:1;letter-spacing:-.02em}
 .g-frame.metric span{font-size:var(--fs-sm);line-height:1.35;text-wrap:balance;max-width:420px}
-.g-caption{position:absolute;left:0;right:0;bottom:0;min-height:var(--cap);padding:10px 64px 30px;text-align:center;text-wrap:balance;font-size:var(--fs-2xs);line-height:1.35;z-index:2}
+.g-caption{pointer-events:none;position:absolute;left:0;right:0;bottom:0;min-height:var(--cap);padding:10px 64px 30px;text-align:center;text-wrap:balance;font-size:var(--fs-2xs);line-height:1.35;z-index:2}
 .g-caption.enter{animation:g-caption-in .17s ease-out both}
 @keyframes g-caption-in{from{opacity:0;transform:translateX(var(--cx,12px))}to{opacity:1;transform:none}}
 .gallery.single .g-btn{display:none}
@@ -284,10 +284,13 @@ html{scroll-padding-top:80px}
 .social-links a[aria-label="Goodreads"] svg{width:15px;height:15px}
 
 /* Puntos de paginación de las galerías */
-.g-dots{position:absolute;z-index:3;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:2px}
-.g-dots button{all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+.g-dots{pointer-events:none;position:absolute;z-index:3;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:2px}
+.g-dots button{all:unset;pointer-events:auto;cursor:pointer;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
 .g-dots button::after{content:"";width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.3;transition:width .22s ease-out,opacity .22s}
 .g-dots button.on::after{width:18px;opacity:.85}
 .g-dots button:hover::after{opacity:.6}
 .g-dots button:focus-visible{outline:2px solid var(--accent);outline-offset:0}
 @media (prefers-reduced-motion:reduce){.g-dots button::after{transition:none}}
+
+.g-stage.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.g-stage.dragging *{pointer-events:none}

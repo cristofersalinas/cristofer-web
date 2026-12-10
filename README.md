@@ -186,3 +186,5 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Slide vecina más visible**: tarjeta central al 80 % del ancho (76 % en móvil), vecinas al 50 % de opacidad y degradado lateral más corto.
 - **Pista de movimiento**: si una galería lleva 3,5 s a la vista (≥60 %) sin interacción y sigue en la primera slide, se desplaza unos píxeles y vuelve, una sola vez. No se ejecuta con `prefers-reduced-motion`.
 - Flechas solo en web (≤640 px se ocultan).
+
+- **Deslizar en toda la galería**: `.g-stage` ocupa toda la caja (el área de la slide se mantiene con `padding-block`), y pie/puntos no capturan toques, así que se desliza desde cualquier punto del recuadro. Con ratón se arrastra también (máx. una slide por gesto).
