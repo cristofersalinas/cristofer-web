@@ -171,3 +171,9 @@ La primera diapositiva de Creditalo usa el mismo carrusel de logos que Xepelin, 
 ## Aviso de nuevos suscriptores
 
 Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable opcional `NOTIFY_TO`; remitente `blog@southamericanrocker.com`, o `NOTIFY_FROM`) con: correo, fecha y hora de Madrid, lugar (país, región y ciudad, que entrega Vercel por cabeceras), zona horaria, idioma de la web y del navegador, página desde la que se suscribió, dispositivo, y un resumen de la lista (activos, nuevos en 7 y 30 días, bajas y los últimos cinco). Si el suscriptor ya estaba, no se envía aviso. El aviso nunca impide la suscripción (`api/subscribe.js`).
+
+## Blog móvil, portada y vista previa del blog
+- **Perfil**: el bloque «Hola, soy Cristofer 👋» + bio larga (claves `hi` y `bio.long` en `site.js`) se usa igual en web (formato original: foto, título, texto gris) y móvil (foto y título en fila, texto debajo, arriba del todo).
+- **Archivo móvil**: pestaña extra «Archivo» (solo ≤900px) que muestra el índice año → mes (`buildArchive()` en `blog/blog.js`, también usado por la barra lateral web). En móvil se ocultan Archivo/Tipo/Industria inferiores.
+- **Portada**: redes sociales junto a Email y CV; sección «Del blog» con las 3 últimas entradas (inyectadas por `scripts/build-posts.js` entre `<!-- blog-preview:start/end -->`), enlace «Visitar el blog» y formulario de suscripción (`blog/engage.js`).
+- Goodreads: glifo reducido a 15px en el pie para alinearlo con las demás redes.

@@ -294,6 +294,15 @@ posts.forEach(p => {
 });
 fs.writeFileSync(manifest, JSON.stringify(slugs, null, 1) + '\n');
 
+// Vista previa del blog en la portada: las 3 últimas entradas
+(function () {
+  const f = path.join(ROOT, 'index.html');
+  let h = fs.readFileSync(f, 'utf8');
+  const cards = posts.slice().sort((a, b) => b._d - a._d).slice(0, 3).map(cardHtml).join('\n');
+  h = h.replace(/<!-- blog-preview:start -->[\s\S]*?<!-- blog-preview:end -->/, '<!-- blog-preview:start -->\n' + cards + '\n<!-- blog-preview:end -->');
+  fs.writeFileSync(f, h);
+})();
+
 // Imágenes de vista previa
 posts.forEach(p => { const pv = L.preview(p); writeOg(p._slug, pv.title, [indOf(p), p.type || (p.source ? 'Post' : '')].filter(Boolean).join(' · '), L.fmtShort(p._d)); });
 writeOg('home', 'Cristofer Salinas', 'Product Manager', 'southamericanrocker.com');

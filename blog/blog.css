@@ -49,17 +49,30 @@
 .profile a.more{display:inline-block;margin-top:16px;font-size:var(--fs-sm);color:var(--link)}
 .profile a.more:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
 
+[role="tab"].tab-mobile{display:none}
 @media (max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr)}
-  .main{padding:40px 0 32px}
+  .layout .main{padding:16px 0 24px}
   .side,.side-inner{display:contents}
-  .profile{order:-2;padding:32px 0 20px;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+  /* Perfil móvil: foto y título del mismo alto; el texto debajo, a todo el ancho */
+  .profile{order:-2;padding:20px 0 6px;display:grid;grid-template-columns:72px 1fr;gap:0 14px;align-items:center}
+  .profile img{width:72px;height:72px;border-radius:14px;grid-row:1;grid-column:1}
+  .profile h2{grid-column:2;grid-row:1;margin:0;font-size:clamp(22px,6.4vw,28px);font-weight:var(--fw-medium);letter-spacing:-.03em;line-height:1.1}
+  .profile p{grid-column:1 / -1;margin-top:14px;font-size:15px;line-height:1.42;color:var(--ink)}
   .search-side{display:none}
-  .search-main{flex-basis:100%;margin-bottom:0}
-  .profile img{width:56px;height:56px;grid-row:span 3}
-  .profile h2{margin-top:0}
-  .side-nav{order:2;margin:0;padding:32px 0 64px;border-top:1px solid var(--divider)}
+  .page-head{gap:12px;margin-bottom:14px}
+  .page-head .page-title{font-size:clamp(34px,10vw,44px);margin-bottom:0}
+  .tabs{gap:20px}
+  .search-main{width:100%}
+  .side-nav{display:none}
+  [role="tab"].tab-mobile{display:inline}
+  .archive-m{margin:4px 0 8px;padding:6px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--divider)}
+  .archive-m .year:first-child{border-top:0}
+  .archive-m .year:last-child{border-bottom:0}
+  .archive-m .year summary{padding:12px 0}
+  .archive-m .side-link{padding:8px 0}
 }
+
 @media (max-width:560px){
   .post{column-gap:20px;padding:22px 0}
   .post.has-image{grid-template-columns:minmax(0,1fr) 92px}
@@ -130,3 +143,4 @@ dialog.doc[open]{display:flex;flex-direction:column}
 /* Etiqueta de tiempo de lectura: reloj + texto, sin relleno */
 .post-tags li.tag-read{display:inline-flex;align-items:center;gap:5px;padding-left:2px;background:transparent;box-shadow:none;color:var(--muted)}
 .post-tags li.tag-read svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+

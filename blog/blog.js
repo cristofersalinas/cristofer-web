@@ -1,5 +1,5 @@
 (function () {
-  var TABS = ['todo', 'fintech', 'marketplace', 'notas'];
+  var TABS = ['todo', 'fintech', 'marketplace', 'notas', 'archivo'];
   var Lib = window.BlogLib;
   var Site = window.Site || { t: function (k) { return k; }, tr: function (v) { return v; }, locale: function () { return 'es'; }, apply: function () {}, onLang: function () {} };
   var list = document.getElementById('post-list');
@@ -7,6 +7,8 @@
   var status = document.getElementById('status');
   var tabs = document.querySelectorAll('[role="tab"]');
   var archiveEl = document.getElementById('archive');
+  var archiveM = document.getElementById('archive-m');
+  var isMobile = function () { return matchMedia('(max-width:900px)').matches; };
   var typesEl = document.getElementById('types');
   var indsEl = document.getElementById('inds');
   var sortEl = document.getElementById('sort');
@@ -165,16 +167,37 @@
     var m = {}; posts.forEach(function (p) { var k = fn(p); if (k) m[k] = (m[k] || 0) + 1; });
     return m;
   }
-  function renderSide() {
-    // Archivo: solo años
-    archiveEl.textContent = '';
+  /* Archivo: cada año se despliega en sus meses; «Todo AAAA» filtra el año entero. */
+  function buildArchive(target, scroll) {
+    if (!target) return;
+    target.textContent = '';
     var byYear = {};
-    posts.forEach(function (p) { byYear[p._y] = (byYear[p._y] || 0) + 1; });
-    var ul = el('ul', 'side-list');
-    Object.keys(byYear).sort(function (a, b) { return b - a; }).forEach(function (y) {
-      var li = el('li'); li.appendChild(link(y, byYear[y], state, null, 'm', y)); ul.appendChild(li);
+    posts.forEach(function (p) { (byYear[p._y] = byYear[p._y] || {})[p._ym] = ((byYear[p._y] || {})[p._ym] || 0) + 1; });
+    var years = Object.keys(byYear).sort(function (a, b) { return b - a; });
+    var activeYear = state.m ? state.m.slice(0, 4) : null;
+    years.forEach(function (y, i) {
+      var det = el('details', 'year');
+      if (activeYear ? activeYear === y : (!scroll && i === 0)) det.open = true;
+      var total = 0; Object.keys(byYear[y]).forEach(function (k) { total += byYear[y][k]; });
+      var sm = el('summary'); sm.appendChild(el('span', null, y)); sm.appendChild(el('span', 'count', String(total)));
+      det.appendChild(sm);
+      var ul = el('ul');
+      var li0 = el('li'); li0.appendChild(link(Site.t('archive.all', { y: y }), total, state, null, 'm', y)); ul.appendChild(li0);
+      Object.keys(byYear[y]).sort().reverse().forEach(function (ym) {
+        var li = el('li'); li.appendChild(link(monthName(ym), byYear[y][ym], state, null, 'm', ym)); ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      target.appendChild(det);
     });
-    archiveEl.appendChild(ul);
+    if (scroll) {
+      Array.prototype.forEach.call(target.querySelectorAll('a.side-link'), function (a) {
+        a.addEventListener('click', function () { setTimeout(function () { list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); });
+      });
+    }
+  }
+  function renderSide() {
+    buildArchive(archiveEl, false);
+    buildArchive(archiveM, true);
     // Tipo e industria
     function fill(target, map, key) {
       target.textContent = '';
@@ -188,7 +211,7 @@
 
   /* ---------- listado ---------- */
   function matches(p) {
-    if (state.tab !== 'todo' && p.category !== state.tab) return false;
+    if (state.tab !== 'todo' && state.tab !== 'archivo' && p.category !== state.tab) return false;
     if (state.m && (state.m.length === 4 ? p._y !== state.m : p._ym !== state.m)) return false;
     if (state.tipo && p._type !== state.tipo) return false;
     if (state.ind && p._ind !== state.ind) return false;
@@ -223,6 +246,7 @@
     shown.forEach(function (p) { list.appendChild(card(p)); });
     empty.hidden = shown.length > 0;
     renderStatus(shown.length);
+    if (archiveM) archiveM.hidden = state.tab !== 'archivo';
     tabs.forEach(function (t) {
       var on = t.dataset.filter === state.tab;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
