@@ -261,7 +261,7 @@ html{scroll-padding-top:80px}
 .logo-card img{max-width:76%;max-height:58%;width:auto;height:auto;object-fit:contain;display:block}
 
 /* Portada: vista previa del blog + suscripción */
-.bp{max-width:850px;margin:72px auto 0;padding:0 24px}
+.bp{margin:112px 0 0}
 .bp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
 .bp-head h2{font-size:var(--fs-lg,22px);font-weight:var(--fw-medium,500);letter-spacing:-.02em}
 .bp-all{font-size:var(--fs-sm);color:var(--ink);white-space:nowrap}
@@ -275,7 +275,7 @@ html{scroll-padding-top:80px}
 .rel-title{font-weight:var(--fw-semibold);line-height:1.28;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .rel-desc{font-size:var(--fs-sm);line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media (max-width:900px){
-  .bp{margin-top:56px}
+  .bp{margin-top:72px}
   .rel-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 0 8px;scrollbar-width:none}
   .rel-grid::-webkit-scrollbar{display:none}
   .rel-card{scroll-snap-align:start}
