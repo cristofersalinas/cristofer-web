@@ -177,3 +177,6 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Archivo móvil**: pestaña extra «Archivo» (solo ≤900px) que muestra el índice año → mes (`buildArchive()` en `blog/blog.js`, también usado por la barra lateral web). En móvil se ocultan Archivo/Tipo/Industria inferiores.
 - **Portada**: redes sociales junto a Email y CV; sección «Del blog» con las 3 últimas entradas (inyectadas por `scripts/build-posts.js` entre `<!-- blog-preview:start/end -->`), enlace «Visitar el blog» y formulario de suscripción (`blog/engage.js`).
 - Goodreads: glifo reducido a 15px en el pie para alinearlo con las demás redes.
+
+## Aviso flotante de suscripción
+`nl-popup.js` (cargado desde `site.js` en todas las páginas) muestra abajo una tarjeta «We are Southamerican Rockers · Únete al newsletter mensual y acompáñame en este path» con campo de correo. Web: esquina inferior derecha; móvil: ancho completo abajo. Aparece a los 9 s o tras hacer scroll ~60 %. La X (o Esc) lo oculta 14 días; al suscribirse no vuelve (`localStorage` clave `nlp`). Textos en `site.js` (`nlp.*`), envía a `/api/subscribe/` con `source` terminado en `#popup`. No aparece en `/cv` ni `/api`.
