@@ -42,6 +42,7 @@
   var TECH = ['take rate','capex','opex','flywheel','longtail','network effects','b2b','b2c','saas','mrr','arr','gtm','roadmap','unit economics','aggregator','margen','ticket','pipeline','crm','licitac','poliza','logistica','ultima milla','marketplace','agentes','claude','cursor','api','mvp','churn','roi','distribuidor','proveedor'];
   var TOPICS = {
     fintech: ['fintech','factoring','factoraje','credito','underwriting','lending','prestamo','financiamiento','banco','riesgo','scoring','kyc','aml','pago','tarjeta','seguro','garantia','capital','inversion','funding','deuda','liquidez','cobranza','pyme'],
+    marketplace: ['marketplace','take rate','delivery','oferta y demanda','vendedor','comprador','proveedor','distribuidor','logistica','ultima milla','plataforma','aggregator','network effects','flywheel','longtail','mercado'],
     estadistica: ['estadistic','promedio','mediana','desviacion','varianza','correlacion','regresion','muestra','distribucion','cohorte','significancia','a/b','sesgo','outlier','kpi','metrica','tendencia','porcentaje','dato','datos','modelo'],
     probabilidad: ['probabilidad','probable','azar','incertidumbre','aleatori','suerte','esperado','apuesta','bayes','escenario','estocastic','monte carlo','riesgo','excepcion','certeza','chance','prob.']
   };
@@ -54,6 +55,7 @@
     Object.keys(TOPICS).forEach(function (g) {
       var hits = 0; TOPICS[g].forEach(function (w) { if (p._hay.indexOf(w) > -1) hits++; });
       if (g === 'fintech' && (p.category === 'fintech' || p.industry === 'Fintech')) hits = Math.max(hits, 1) + 1;
+      if (g === 'marketplace' && (p.category === 'marketplace' || p.industry === 'Marketplace')) hits = Math.max(hits, 1) + 1;
       if (hits) out[g] = hits;
     });
     return out;
@@ -68,9 +70,10 @@
     s += Math.min(20, n * 3);                               // vocabulario técnico
     var t = topicsOf(p);
     Object.keys(t).forEach(function (g) { s += 12 + Math.min(9, (t[g] - 1) * 3); });  // fintech / estadística / probabilidad
+    if (p.category === 'fintech' || p.category === 'marketplace') s += 15;   // pertenece a fintech o marketplace
     var co = companiesOf(p);
     if (co) s += Math.min(25, 15 + (co - 1) * 5);          // nombra empresas
-    if (p.personal) s -= 100;                                // crónica o historia personal escrita
+    if (p.personal) s -= 140;                                // crónica o historia personal escrita
 
     s += (p.boost || 0);                                    // ajuste manual
     return s;

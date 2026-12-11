@@ -193,5 +193,6 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 
 ## Relevancia del blog (actualizado)
 - **Suma** nombrar empresas o productos (lista `COMPANIES` en `blog/blog.js`: +15 la primera, +5 cada extra, máx. +25).
-- **Resta** (−100) a las crónicas o historias personales escritas: se marcan con `"personal": true` en `blog/posts.js` (hoy: «Me vieron la cara…», «Hace 17 años… logos 3D en Paint» y «Cuando lancé el MVP público de Mecanu…»). Un comentario sobre una crónica ajena (p. ej. «Qué linda es la crónica empresarial del DF») no se marca.
+- **Suma** pertenecer a fintech o marketplace (+15 por categoría, más el tema marketplace/fintech por vocabulario).
+- **Resta** (−140) a las crónicas o historias personales escritas: se marcan con `"personal": true` en `blog/posts.js` (hoy: «Me vieron la cara…», «Hace 17 años… logos 3D en Paint» y «Cuando lancé el MVP público de Mecanu…»). Un comentario sobre una crónica ajena (p. ej. «Qué linda es la crónica empresarial del DF») no se marca.
 - «La última milla…» sigue al final por ajuste manual (`boost: -1000`).
