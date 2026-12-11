@@ -50,6 +50,10 @@
   var COMPANIES = ['xepelin','mecanu','creditalo','favo','muni','tiger','monashees','vambe','uber','doordash','apollo','mercado publico','mercado libre','mercadolibre','mercadopago','rappi','kavak','nubank','konfio','belvo','cornershop','cabify','airbnb','amazon','stripe','shopify','openai','anthropic','claude','cursor','factorial','welpay','finfast','amdd'];
   var COMPANY_RE = COMPANIES.map(function (c) { return new RegExp('(^|[^a-z0-9])' + c + '([^a-z0-9]|$)'); });
   function companiesOf(p) { var n = 0; COMPANY_RE.forEach(function (re) { if (re.test(p._hay)) n++; }); return n; }
+  // Peso de cada industria: fintech, marketplace e IA pesan más; pymes menos; «Otros» al final
+  var IND_RANK = { 'Fintech': 0, 'Marketplace': 1, 'IA': 2, 'Startups': 3, 'Producto': 4, 'Logística': 5, 'Automotriz': 6, 'Empleo': 7, 'Pymes': 8, 'Otros': 99 };
+  var IND_BONUS = { 'Fintech': 10, 'Marketplace': 10, 'IA': 10, 'Pymes': -10 };
+  function indRank(k) { return k in IND_RANK ? IND_RANK[k] : 50; }
   function topicsOf(p) {
     var out = {};
     Object.keys(TOPICS).forEach(function (g) {
@@ -70,6 +74,7 @@
     s += Math.min(20, n * 3);                               // vocabulario técnico
     var t = topicsOf(p);
     Object.keys(t).forEach(function (g) { s += 12 + Math.min(9, (t[g] - 1) * 3); });  // fintech / estadística / probabilidad
+    s += IND_BONUS[p.industry] || 0;                          // industria con más o menos peso
     if (p.category === 'fintech' || p.category === 'marketplace') s += 15;   // pertenece a fintech o marketplace
     var co = companiesOf(p);
     if (co) s += Math.min(25, 15 + (co - 1) * 5);          // nombra empresas
@@ -212,7 +217,7 @@
     // Tipo e industria
     function fill(target, map, key) {
       target.textContent = '';
-      Object.keys(map).sort(function (a, b) { return map[b] - map[a] || a.localeCompare(b); }).forEach(function (k) {
+      Object.keys(map).sort(function (a, b) { return (key === 'ind' ? indRank(a) - indRank(b) : 0) || map[b] - map[a] || a.localeCompare(b); }).forEach(function (k) {
         var li = el('li'); li.appendChild(link(Site.tr(k), map[k], state, null, key, k)); target.appendChild(li);
       });
     }

@@ -196,3 +196,4 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Suma** pertenecer a fintech o marketplace (+15 por categoría, más el tema marketplace/fintech por vocabulario).
 - **Resta** (−140) a las crónicas o historias personales escritas: se marcan con `"personal": true` en `blog/posts.js` (hoy: «Me vieron la cara…», «Hace 17 años… logos 3D en Paint» y «Cuando lancé el MVP público de Mecanu…»). Un comentario sobre una crónica ajena (p. ej. «Qué linda es la crónica empresarial del DF») no se marca.
 - «La última milla…» sigue al final por ajuste manual (`boost: -1000`).
+- **Peso por industria** (`IND_RANK` / `IND_BONUS` en `blog/blog.js`): la lista de Industria se ordena Fintech, Marketplace, IA, Startups, Producto… Pymes, y «Otros» al final; en la relevancia, Fintech, Marketplace e IA suman +10 y Pymes resta −10.
