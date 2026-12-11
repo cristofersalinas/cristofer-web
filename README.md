@@ -190,3 +190,8 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Deslizar en toda la galería**: `.g-stage` ocupa toda la caja (el área de la slide se mantiene con `padding-block`), y pie/puntos no capturan toques, así que se desliza desde cualquier punto del recuadro. Con ratón se arrastra también (máx. una slide por gesto).
 
 - **Aviso vs. formulario en página**: si algún `form[data-nl]` (p. ej. el de la portada o el de la barra del blog) está en pantalla, el aviso flotante se oculta (clase `.off`) para no repetirse; reaparece cuando el formulario sale de la vista, salvo que se haya cerrado con la X.
+
+## Relevancia del blog (actualizado)
+- **Suma** nombrar empresas o productos (lista `COMPANIES` en `blog/blog.js`: +15 la primera, +5 cada extra, máx. +25).
+- **Resta** (−100) a las crónicas o historias personales escritas: se marcan con `"personal": true` en `blog/posts.js` (hoy: «Me vieron la cara…», «Hace 17 años… logos 3D en Paint» y «Cuando lancé el MVP público de Mecanu…»). Un comentario sobre una crónica ajena (p. ej. «Qué linda es la crónica empresarial del DF») no se marca.
+- «La última milla…» sigue al final por ajuste manual (`boost: -1000`).

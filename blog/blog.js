@@ -37,7 +37,7 @@
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   /* ---------- relevancia ---------- */
-  // Puntaje transparente. Suma: algo visual, respaldo de un medio, extensión, vocabulario técnico
+  // Puntaje transparente. Suma: algo visual, respaldo de un medio, extensión, empresas nombradas, vocabulario técnico
   // y los temas que más me importan (fintech, estadística, probabilidad): cuantos más toca una entrada, más sube.
   var TECH = ['take rate','capex','opex','flywheel','longtail','network effects','b2b','b2c','saas','mrr','arr','gtm','roadmap','unit economics','aggregator','margen','ticket','pipeline','crm','licitac','poliza','logistica','ultima milla','marketplace','agentes','claude','cursor','api','mvp','churn','roi','distribuidor','proveedor'];
   var TOPICS = {
@@ -45,6 +45,10 @@
     estadistica: ['estadistic','promedio','mediana','desviacion','varianza','correlacion','regresion','muestra','distribucion','cohorte','significancia','a/b','sesgo','outlier','kpi','metrica','tendencia','porcentaje','dato','datos','modelo'],
     probabilidad: ['probabilidad','probable','azar','incertidumbre','aleatori','suerte','esperado','apuesta','bayes','escenario','estocastic','monte carlo','riesgo','excepcion','certeza','chance','prob.']
   };
+  // Empresas y productos que, al nombrarse, suben una entrada (nombres normalizados, sin tildes)
+  var COMPANIES = ['xepelin','mecanu','creditalo','favo','muni','tiger','monashees','vambe','uber','doordash','apollo','mercado publico','mercado libre','mercadolibre','mercadopago','rappi','kavak','nubank','konfio','belvo','cornershop','cabify','airbnb','amazon','stripe','shopify','openai','anthropic','claude','cursor','factorial','welpay','finfast','amdd'];
+  var COMPANY_RE = COMPANIES.map(function (c) { return new RegExp('(^|[^a-z0-9])' + c + '([^a-z0-9]|$)'); });
+  function companiesOf(p) { var n = 0; COMPANY_RE.forEach(function (re) { if (re.test(p._hay)) n++; }); return n; }
   function topicsOf(p) {
     var out = {};
     Object.keys(TOPICS).forEach(function (g) {
@@ -64,6 +68,10 @@
     s += Math.min(20, n * 3);                               // vocabulario técnico
     var t = topicsOf(p);
     Object.keys(t).forEach(function (g) { s += 12 + Math.min(9, (t[g] - 1) * 3); });  // fintech / estadística / probabilidad
+    var co = companiesOf(p);
+    if (co) s += Math.min(25, 15 + (co - 1) * 5);          // nombra empresas
+    if (p.personal) s -= 100;                                // crónica o historia personal escrita
+
     s += (p.boost || 0);                                    // ajuste manual
     return s;
   }
