@@ -200,3 +200,5 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 
 - **Orden del portafolio**: cronológico, de lo más antiguo a lo más nuevo (Mecanu → Xepelin → FinFast → Creditalo → Welpay). Los comentarios `<!-- n. -->` de `index.html` siguen ese orden.
 - **Relevancia**: «Columna de opinión» suma +5 (entre Marketplace +10 y Pymes −30).
+
+- **Mecanu · prensa**: primera slide con la captura del artículo de Startups LATAM («Cinco startups que están transformando la industria automotriz», 11 oct 2022): `img/mecanu/startupslatam.jpg` (captura de 1280×808 ampliada a 16:9 replicando los bordes). Enlace de la nota: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/

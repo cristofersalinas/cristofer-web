@@ -64,6 +64,8 @@
     'Slide de FinFast sobre eficiencia, con ingresos, costos y ratio de eficiencia por trimestre': 'FinFast slide on efficiency, with revenue, costs and efficiency ratio by quarter',
     'Slide de FinFast con la matriz RACI de responsabilidades por actividad': 'FinFast slide with the RACI responsibility matrix by activity',
     'Slide de FinFast con la segmentación de clientes por ciclo de vida, de registrado a fidelizado': 'FinFast slide with customer lifecycle segmentation, from registered to loyal',
+    'Startups LATAM (oct 2022): Mecanu, entre las 5 startups que transforman la industria automotriz': 'Startups LATAM (Oct 2022): Mecanu, among the five startups transforming the automotive industry',
+    'Artículo de Startups LATAM «Cinco startups que están transformando la industria automotriz», con Mecanu': 'Startups LATAM article “Five startups transforming the automotive industry”, featuring Mecanu',
     'Página de inicio de mecanu.com con un coche blanco visto desde arriba': 'mecanu.com home page with a white car seen from above',
     'Sección «Cómo funciona» de mecanu.com con los tres pasos de la entrega': '“How it works” section of mecanu.com with the three delivery steps',
     'Anterior': 'Previous', 'Siguiente': 'Next', 'Capturas de Mecanu': 'Mecanu screenshots', 'Material de Creditalo': 'Creditalo material',
