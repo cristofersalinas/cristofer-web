@@ -154,3 +154,8 @@ dialog.doc[open]{display:flex;flex-direction:column}
 .a-meta .a-metric{display:inline-flex;margin-left:auto;font-size:var(--fs-xs)}
 .a-meta .a-metric .metric{font-size:var(--fs-xs)}
 @media (max-width:640px){.post-tags li.tag-metric{margin-left:0}.a-meta .a-metric{margin-left:0}}
+.metric button.m-likes{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;cursor:pointer;border-radius:6px;padding:4px 2px;margin:-4px -2px;transition:color .16s}
+.metric button.m-likes:hover{color:var(--ink)}
+.metric button.m-likes:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.metric button.m-likes.on{color:var(--ink);cursor:default}
+.metric button.m-likes.on svg{fill:currentColor}

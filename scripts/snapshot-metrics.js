@@ -11,13 +11,10 @@ L.assignSlugs(posts);
 (async () => {
   const rows = {};
   for (const p of posts) {
-    let site = null;
-    try {
-      const r = await fetch(`https://cristofersalinas.goatcounter.com/counter/${encodeURIComponent('/blog/' + p._slug + '/')}.json`);
-      if (r.ok) site = parseInt(String((await r.json()).count).replace(/\D/g, ''), 10) || 0;
-    } catch (e) {}
+    const get = async path => { try { const r = await fetch(`https://cristofersalinas.goatcounter.com/counter/${encodeURIComponent(path)}.json`); return r.ok ? parseInt(String((await r.json()).count).replace(/\D/g, ''), 10) || 0 : null; } catch (e) { return null; } };
+    const site = await get('/blog/' + p._slug + '/'), likesWeb = await get('evento/like-' + p._slug);
     const b = M.base(p);
-    rows[p._slug] = { titulo: (p.title || p.text || '').replace(/\s+/g, ' ').slice(0, 60), fuente: p.source || '', likes: b.l, vistas_fuente: b.v, vistas_web: site };
+    rows[p._slug] = { titulo: (p.title || p.text || '').replace(/\s+/g, ' ').slice(0, 60), fuente: p.source || '', likes: b.l, vistas_fuente: b.v, vistas_web: site, likes_web: likesWeb };
   }
   const f = path.join(__dirname, '../metrics-history.json');
   const hist = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];

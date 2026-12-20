@@ -3,7 +3,8 @@
   - METRICS: lo recogido en la fuente original (X o LinkedIn): l = me gusta, v = visualizaciones (null = no disponible), at = fecha de la lectura.
     Se indexa por el identificador numérico del enlace original (sourceUrl).
   - Las visitas de esta web se suman en vivo a las visualizaciones (api/views → GoatCounter).
-  Para actualizar los datos de origen, pídeselo a Claude («actualiza las métricas del blog»).
+  Los datos de origen (X y LinkedIn) quedan CONGELADOS como base (lectura del 2026-12-21); desde entonces la cuenta crece solo con la interacción en esta web:
+  visitas a la entrada y «me gusta» que se dan aquí (corazón pulsable). Ambos se leen de GoatCounter (api/views).
 */
 (function (root) {
   var METRICS = {
@@ -21,7 +22,13 @@
   function key(p) { var m = String((p && p.sourceUrl) || '').match(/\d{15,}/g); return m ? m[m.length - 1] : ''; }
   function base(p) { return METRICS[key(p)] || { l: 0, v: 0 }; }
   var site = null, waiting = [];
-  function totals(p, slug) { var b = base(p); return { likes: b.l || 0, views: (b.v || 0) + ((site && site[slug]) || 0) }; }
+  function mine(slug) { try { var t = parseInt(localStorage.getItem('like-' + slug) || '0', 10); return t || 0; } catch (e) { return 0; } }
+  function totals(p, slug) {
+    var b = base(p), v = (site && site.v && site.v[slug]) || 0, l = (site && site.l && site.l[slug]) || 0;
+    var t = mine(slug);                                   // mi «me gusta» se ve al instante aunque la caché del servidor tarde hasta 1 h
+    if (t && Date.now() - t < 75 * 60 * 1000) l += 1;
+    return { likes: (b.l || 0) + l, views: (b.v || 0) + v, liked: !!t };
+  }
   function fmt(n) {
     var lang = (root.Site && root.Site.lang) || 'es';
     try { return new Intl.NumberFormat(lang === 'en' ? 'en' : 'es', { notation: n >= 10000 ? 'compact' : 'standard' }).format(n); } catch (e) { return String(n); }
@@ -33,8 +40,14 @@
     var s = document.createElement('span'); s.className = 'metric';
     function paint() {
       var t = totals(p, slug);
-      s.innerHTML = '<span class="m-views" title="' + (root.Site ? root.Site.t('m.views') : 'Visualizaciones') + '">' + EYE + '<b>' + fmt(t.views) + '</b></span><span class="m-likes" title="' + (root.Site ? root.Site.t('m.likes') : 'Me gusta') + '">' + HEART + '<b>' + fmt(t.likes) + '</b></span>';
+      s.innerHTML = '<span class="m-views" title="' + (root.Site ? root.Site.t('m.views') : 'Visualizaciones') + '">' + EYE + '<b>' + fmt(t.views) + '</b></span><button type="button" class="m-likes' + (t.liked ? ' on' : '') + '" aria-pressed="' + t.liked + '" title="' + (root.Site ? root.Site.t('m.likes') : 'Me gusta') + '" aria-label="' + (root.Site ? root.Site.t('m.like') : 'Me gusta') + '">' + HEART + '<b>' + fmt(t.likes) + '</b></button>';
     }
+    s.addEventListener('click', function (e) {
+      if (!e.target.closest('.m-likes') || mine(slug)) return;     // un me gusta por navegador, sin deshacer
+      try { localStorage.setItem('like-' + slug, String(Date.now())); } catch (er) { return; }
+      if (root.Site && root.Site.track) root.Site.track('like-' + slug);
+      paint();
+    });
     paint(); waiting.push(paint);
     if (root.Site && root.Site.onLang) root.Site.onLang(paint);
     return s;
@@ -44,7 +57,7 @@
     site = {};
     fetch('/api/views/?p=' + encodeURIComponent(slugs.join(',')))
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) { site = j || {}; waiting.forEach(function (f) { f(); }); })
+      .then(function (j) { site = j && j.v ? j : {}; waiting.forEach(function (f) { f(); }); })
       .catch(function () { site = {}; });
   }
   if (root.document) {
