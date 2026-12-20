@@ -144,3 +144,13 @@ dialog.doc[open]{display:flex;flex-direction:column}
 .post-tags li.tag-read{display:inline-flex;align-items:center;gap:5px;padding-left:2px;background:transparent;box-shadow:none;color:var(--muted)}
 .post-tags li.tag-read svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+
+/* Métrica: visualizaciones y me gusta */
+.metric{display:inline-flex;align-items:center;gap:12px;color:var(--muted);font-size:var(--fs-2xs);line-height:1}
+.metric>span{display:inline-flex;align-items:center;gap:5px}
+.metric svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.metric b{font-weight:var(--fw-medium);font-variant-numeric:tabular-nums}
+.post-tags li.tag-metric{background:transparent;box-shadow:none;padding:3px 2px;margin-left:auto}
+.a-meta .a-metric{display:inline-flex;margin-left:auto;font-size:var(--fs-xs)}
+.a-meta .a-metric .metric{font-size:var(--fs-xs)}
+@media (max-width:640px){.post-tags li.tag-metric{margin-left:0}.a-meta .a-metric{margin-left:0}}

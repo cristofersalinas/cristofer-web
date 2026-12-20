@@ -97,6 +97,7 @@
     return p;
   });
   Lib.assignSlugs(posts);
+  if (window.Metrics) Metrics.loadSite(posts.map(function (p) { return p._slug; }));
   Lib.assignIndustries(posts);
   posts.forEach(function (p) { p._score = score(p); });
   posts.sort(function (a, b) { return b._d - a._d; });
@@ -141,6 +142,7 @@
     if (p.example) tags.appendChild(el('li', 'tag-example', Site.t('example')));
     var rt = el('li', 'tag-read'); rt.innerHTML = CLOCK + '<span></span>'; rt.lastChild.textContent = Site.t('read', { n: Lib.readMin(p) });
     tags.appendChild(rt);
+    if (window.Metrics) { var mt = el('li', 'tag-metric'); mt.appendChild(Metrics.node(p, p._slug)); tags.appendChild(mt); }
     return tags;
   }
   function metaOf(p, cls) {

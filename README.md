@@ -202,3 +202,10 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Relevancia**: «Columna de opinión» suma +5 (entre Marketplace +10 y Pymes −30).
 
 - **Mecanu · prensa**: primera slide con la captura del artículo de Startups LATAM («Cinco startups que están transformando la industria automotriz», 11 oct 2022): `img/mecanu/startupslatam.jpg` (captura de 1280×808 ampliada a 16:9 replicando los bordes). Enlace de la nota: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/
+
+## Métricas por entrada (visualizaciones y me gusta)
+- Cada entrada muestra, unificado y sin distinguir fuente, un recuento de **visualizaciones** (ojo) y **me gusta** (corazón): en la lista del blog (junto a las etiquetas) y en la cabecera del artículo.
+- **Datos de origen** (X y LinkedIn): `blog/metrics.js` → `METRICS`, indexado por el id numérico del `sourceUrl`; `l` = me gusta, `v` = visualizaciones (`null` si la fuente no las da; LinkedIn solo muestra impresiones de posts recientes). Leídos el 2026-12-20 con la sesión del navegador.
+- **Visitas de esta web**: `api/views.js` (función serverless, caché 1 h) pregunta a GoatCounter por `/blog/<slug>/` y el cliente las **suma** a las visualizaciones. Requiere «Allow adding visitor counts» activado en GoatCounter (ya activo).
+- **Registro histórico**: `node scripts/snapshot-metrics.js` añade una instantánea (me gusta, vistas de origen y vistas de la web por entrada) a `metrics-history.json`; ese archivo y `scripts/` no se publican (`.vercelignore`). Primera instantánea: 2026-12-20.
+- **Actualizar**: pedir «actualiza las métricas del blog» → se releen X/LinkedIn en el navegador, se actualiza `METRICS` y se añade una instantánea.

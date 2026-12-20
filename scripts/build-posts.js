@@ -201,6 +201,7 @@ function page(p) {
 <link rel="stylesheet" href="/factorial.css">
 <script src="/site.js"></script>
 <script src="/script.js" defer></script>
+<script src="/blog/metrics.js" defer></script>
 <script src="/blog/article.js" defer></script>
 <script src="/blog/engage.js" defer></script>
 </head>
@@ -224,7 +225,7 @@ ${hero}
     ${kicker ? `<p class="kicker" data-tr>${esc(kicker)}</p>` : ''}
     <h1>${esc(title)}</h1>
     ${dek}
-    <div class="a-meta"><span>Cristofer Salinas</span><time datetime="${p._d.toISOString()}" data-fmt="long">${esc(L.fmtLong(p._d))}</time><span data-i18n="read" data-n="${L.readMin(p)}">${L.readMin(p)} min de lectura</span></div>
+    <div class="a-meta"><span>Cristofer Salinas</span><time datetime="${p._d.toISOString()}" data-fmt="long">${esc(L.fmtLong(p._d))}</time><span data-i18n="read" data-n="${L.readMin(p)}">${L.readMin(p)} min de lectura</span><span class="a-metric" data-slug="${p._slug}" data-src="${esc(p.sourceUrl || '')}"></span></div>
     ${shareHtml(true)}
   </header>
   <div class="a-body" data-reveal>
