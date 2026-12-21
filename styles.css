@@ -322,10 +322,10 @@ html{scroll-padding-top:80px}
 
 /* Carrusel (blog y prensa en la portada): 3 tarjetas a la vista, flecha para ver más */
 .car{position:relative}
-.car-track{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:0;padding:2px 0 8px;list-style:none}
+.car-track{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 60px)/3.22);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:0;padding:2px 0 8px;list-style:none}
 .car-track::-webkit-scrollbar{display:none}
 .car-track>*{scroll-snap-align:start;min-width:0}
-.car-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:60px;z-index:4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--divider),0 6px 18px -6px #0004;transition:scale .16s,opacity .2s}
+.car-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:calc(50% - 24px);z-index:4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--divider),0 6px 18px -6px #0004;transition:scale .16s,opacity .2s}
 .car-btn[hidden]{display:none}
 .car-btn:hover{scale:1.06}
 .car-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -353,3 +353,9 @@ html{scroll-padding-top:80px}
 @media (max-width:900px){.press-full .press-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.press-full .press-list{grid-template-columns:minmax(0,1fr)}.press-page .press-full{margin-top:36px}}
 @media (max-width:480px){.topnav{gap:14px}.brand{white-space:nowrap}.topbar-inner{gap:12px}}
+
+/* Asomo de la siguiente tarjeta + difuminado suave a la derecha mientras haya más contenido */
+.car::after{content:"";position:absolute;top:0;right:0;bottom:8px;width:96px;pointer-events:none;z-index:3;background:linear-gradient(to right,transparent,var(--surface) 88%);transition:opacity .25s}
+.car.is-end::after{opacity:0}
+.car-next{right:-6px}.car-prev{left:-6px}
+@media (max-width:900px){.car::after{width:44px;bottom:8px}}

@@ -199,7 +199,7 @@ document.documentElement.classList.add('js');
     function step() { var c = track.children[0]; var gap = parseFloat(getComputedStyle(track).columnGap) || 0; return c ? (c.offsetWidth + gap) * Math.max(1, Math.round(track.clientWidth / (c.offsetWidth + gap)) ) : track.clientWidth; }
     function sync() {
       var max = track.scrollWidth - track.clientWidth - 2;
-      prev.hidden = track.scrollLeft <= 2; next.hidden = track.scrollLeft >= max;
+      prev.hidden = track.scrollLeft <= 2; next.hidden = track.scrollLeft >= max; car.classList.toggle('is-end', track.scrollLeft >= max);
     }
     prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
     next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });

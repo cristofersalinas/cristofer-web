@@ -242,3 +242,4 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Orden actual:** Startups LATAM, 24 Horas (TVN), Diario Financiero, Carlos Ingham (etiqueta «Entrevista»), Carbono Neutralidad (Radio La Clave, feb 2023), Nicole Forttes, Radio La Clave (oct 2023), Atynea, Warketing, AMDD.
 - **Suscripción:** el aviso flotante ahora también sale en la portada (antes se excluía) y en `/prensa/`; ambas páginas llevan el formulario fijo al final.
 - Las entradas sin enlace pendientes (Duoc UC, Startups Latam Fest 2022, salto en paracaídas) quedan descartadas por ahora.
+- **Ajuste carrusel (21/12/2026):** «Visitar el blog →» y «Ver más →» vuelven arriba a la derecha de cada sección; la siguiente tarjeta asoma (3,2 tarjetas a la vista) con un difuminado suave a la derecha que desaparece al llegar al final; la flecha va centrada en vertical.
