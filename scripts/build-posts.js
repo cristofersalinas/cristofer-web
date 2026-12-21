@@ -372,6 +372,7 @@ ${llm}
 - Diario Financiero, DF MAS (dic 2025), crónica del MAS Pitch 2025 que menciona a Cristofer Salinas, de Creditalo: https://www.df.cl/df-mas/por-dentro/las-otras-historias-del-mas-pitch-2025
 - Atynea, EP 1 (YouTube, ene 2024), entrevista a Cristofer Salinas, CEO de Mecanu: https://www.youtube.com/watch?v=lADtQB6CuFc
 - Radio La Clave 92.9 FM, programa Transformación Clave (oct 2023; grabación en Spotify): https://open.spotify.com/episode/7Bhvh66wuGZ16TypH3yySO
+- Radio La Clave 92.9 FM, Transformación Clave (23 feb 2023; grabación en Spotify), entrevista a Nicholas Parkes (Auto.cl) y Cristofer Salinas (Mecanu.com): https://open.spotify.com/episode/2GGSsxYM93ARyjbXYC8ghs
 - EtMday Santiago 2023, Emprende tu Mente: EtMtalks cap. 32 (YouTube) https://www.youtube.com/watch?v=QTpfeRG1M-c y T8:E2 (Spotify) https://open.spotify.com/episode/5Q0wzy98umuAEOIflBbVsR
 - #CaféVirtual Nº64, entrevista de Warketing (YouTube, abr 2023): https://www.youtube.com/watch?v=hchGdvWbOF4
 - EtMday Santiago 2022, Emprende tu Mente (YouTube, ene 2023): https://www.youtube.com/watch?v=G-0mLBOl0iE
