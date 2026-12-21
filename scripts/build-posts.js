@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const L = require('../blog/lib.js');
+const SEO = require('./seo.js');
 
 const ROOT = path.resolve(__dirname, '..');
 global.window = {};
@@ -191,6 +192,15 @@ function page(p) {
 <meta property="og:site_name" content="Cristofer Salinas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@crissttofers">
+<meta name="twitter:site" content="@crissttofers">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc.slice(0, 200))}">
+<meta name="twitter:image" content="${SITE}/og/${p._slug}.png">
+<meta name="author" content="Cristofer Salinas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:locale" content="es_ES">
+<meta property="article:author" content="${SITE}/sobre-mi/">
+${SEO.blockFor('article', { url, title, desc: desc.slice(0, 300), date: p._d.toISOString(), image: `${SITE}/og/${p._slug}.png`, section: indOf(p) || undefined, keywords: [indOf(p), p.type].filter(Boolean) })}
 <link rel="alternate" type="application/rss+xml" title="Blog · Cristofer Salinas" href="${SITE}/blog/feed.xml">
 <meta property="article:published_time" content="${p._d.toISOString()}">
 <link rel="preload" href="/fonts/DMSans-VariableFont_opsz_wght.ttf" as="font" type="font/ttf" crossorigin>
@@ -313,7 +323,46 @@ writeOg('blog', 'Blog: fintech, marketplaces y producto', 'Blog', 'southamerican
 const xml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const items = posts.slice(0, 30).map(p => { const pv = L.preview(p); return `<item><title>${xml(pv.title)}</title><link>${SITE}/blog/${p._slug}/</link><guid>${SITE}/blog/${p._slug}/</guid><pubDate>${p._d.toUTCString()}</pubDate><description>${xml((pv.desc || pv.title).slice(0, 300))}</description></item>`; }).join('\n');
 fs.writeFileSync(path.join(ROOT, 'blog/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog · Cristofer Salinas</title><link>${SITE}/blog/</link><description>Ensayos, columnas y citas sobre fintech y marketplaces.</description><language>es</language>\n${items}\n</channel></rss>\n`);
-const urls = [SITE + '/', SITE + '/blog/', SITE + '/cv/'].concat(posts.map(p => `${SITE}/blog/${p._slug}/`));
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+// Datos estructurados en las páginas estáticas (entre <!-- seo:start --> y <!-- seo:end -->)
+[['index.html', 'home'], ['blog/index.html', 'blog'], ['cv/index.html', 'cv'], ['sobre-mi/index.html', 'about']].forEach(([f, k]) => {
+  const fp = path.join(ROOT, f);
+  const h = fs.readFileSync(fp, 'utf8');
+  if (!h.includes('<!-- seo:start -->')) return;
+  fs.writeFileSync(fp, h.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '<!-- seo:start -->' + SEO.blockFor(k) + '<!-- seo:end -->'));
+});
+const today = new Date().toISOString().slice(0, 10);
+const urls = [[SITE + '/', today, '1.0'], [SITE + '/sobre-mi/', today, '0.9'], [SITE + '/blog/', today, '0.9'], [SITE + '/cv/', today, '0.6']]
+  .concat(posts.map(p => [`${SITE}/blog/${p._slug}/`, p._d.toISOString().slice(0, 10), '0.7']));
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')}\n</urlset>\n`);
+const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot'];
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Se permite el rastreo y la citación por buscadores y asistentes de IA\nUser-agent: *\nAllow: /\n\n${AI.map(a => `User-agent: ${a}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE}/sitemap.xml\n`);
+// llms.txt: resumen legible por modelos de lenguaje (formato llmstxt.org)
+const llm = posts.slice().sort((a, b) => b._d - a._d).map(p => { const pv = L.preview(p); return `- [${pv.title.replace(/[\[\]]/g, '')}](${SITE}/blog/${p._slug}/): ${(pv.desc || pv.title).replace(/\s+/g, ' ').slice(0, 140)}`; }).join('\n');
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Cristofer Salinas
+
+> ${SEO.SUMMARY}
+
+Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (southamericanrocker.com). Escribe en español e inglés.
+
+## Quién es y qué ha conseguido
+- [Sobre Cristofer Salinas](${SITE}/sobre-mi/): resumen, resultados medibles, especialidades y preguntas frecuentes (ES/EN).
+- [Portafolio](${SITE}/): Mecanu, Xepelin, FinFast, Creditalo.com y WelPay, con capturas y resultados.
+- [CV](${SITE}/cv/): currículum (PDF: ${SITE}/cv.pdf).
+
+## Resultados clave
+- Mecanu (cofundador): ventas x8 (+800%) y más de 450 clientes sin inversión externa; take rate +12%; punto de equilibrio en 6 meses; reconocida por Startups LATAM.
+- Xepelin: pipeline de 366.000 USD (x4) migrando el CRM a HubSpot en Chile y México; reportó al Chief Risk Officer.
+- FinFast: modelo de lead scoring FAST con 25% de ROI en 8 meses.
+- Creditalo.com (cofundador): producto de cero a uno y fondo de deuda de 500.000 USD.
+- WelPay: herramientas de IA que formaron a 70 ejecutivos y ahorran 12.000 € al año.
+
+## Blog (fintech, marketplaces y producto)
+- [Todas las entradas](${SITE}/blog/): listado, filtros y archivo. RSS: ${SITE}/blog/feed.xml
+${llm}
+
+## Contacto y perfiles
+- LinkedIn: https://www.linkedin.com/in/cristofersalinas/
+- X: https://x.com/crissttofers
+- GitHub: https://github.com/cristofersalinas
+`);
 console.log('Páginas generadas:', slugs.length);

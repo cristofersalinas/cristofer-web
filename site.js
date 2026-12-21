@@ -69,7 +69,7 @@
     'nl.err': ['No se pudo suscribir. Inténtalo de nuevo.', 'Could not subscribe. Please try again.'],
     'nl.soon': ['La suscripción estará disponible muy pronto.', 'Subscriptions will be available very soon.'],
     'cv.title': ['CV', 'CV'], 'cv.download': ['Descargar PDF', 'Download PDF'], 'cv.open': ['Abrir en pestaña nueva', 'Open in new tab'], 'cv.page': ['Página {i} del CV', 'CV page {i}'],
-    'title.blog': ['Blog · Cristofer Salinas', 'Blog · Cristofer Salinas']
+    'title.blog': ['Blog de Cristofer Salinas sobre fintech, marketplaces y producto', 'Cristofer Salinas’ blog on fintech, marketplaces and product']
   };
   /* Valores del contenido (tipo, industria) que se muestran traducidos; el valor original sigue siendo la clave de filtro */
   var VALUES = {

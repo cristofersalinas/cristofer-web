@@ -294,3 +294,4 @@ html{scroll-padding-top:80px}
 
 .g-stage.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .g-stage.dragging *{pointer-events:none}
+.place a{color:var(--link);text-decoration:underline;text-underline-offset:3px}.place a:hover{color:var(--link-hover)}

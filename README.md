@@ -211,3 +211,11 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Actualizar**: pedir «actualiza las métricas del blog» → se releen X/LinkedIn en el navegador, se actualiza `METRICS` y se añade una instantánea.
 
 - **Desde el 2026-12-21 la cuenta pasa a la web**: los números de X y LinkedIn (`METRICS`) quedan **congelados como base**; ya no se releen. A partir de ahí suman solo visitas a la entrada y **«me gusta» dados en esta web** (corazón pulsable en la lista y en el artículo, uno por navegador, sin deshacer; se guarda en `localStorage` `like-<slug>` y se cuenta como evento `evento/like-<slug>` en GoatCounter). `api/views` devuelve `{v:{slug:visitas}, l:{slug:me gusta}}` con caché de 1 h; el propio me gusta se ve al instante. `scripts/snapshot-metrics.js` registra también `likes_web`.
+
+## SEO y GEO (posicionamiento en buscadores y en asistentes de IA)
+- **Nombre del sitio**: el título de la home era solo «Cristofer Salinas», por eso Google mostraba «Cristofer Salinas southamericanrocker.com» (nombre + dominio). Ahora los títulos llevan rol y temas, y el nombre del sitio se declara en JSON-LD (`WebSite`: «Cristofer Salinas», alternativos «Southamerican Rocker» y «southamericanrocker.com»).
+- **Títulos y descripciones con resultados** en home, blog, CV y Sobre mí (`og:*`, `twitter:*`, `og:site_name`, `og:locale`, `robots max-image-preview:large`).
+- **Datos estructurados** (`scripts/seo.js`, se inyectan en cada build entre `<!-- seo:start/end -->`): `Person` (con `sameAs`, `knowsAbout`, `worksFor`), `WebSite`, `ProfilePage`, `Blog`, `BlogPosting` por entrada (autor, fechas, imagen), `BreadcrumbList` y `FAQPage`.
+- **`/sobre-mi/`**: página con resumen, resultados medibles por empresa, especialidades y preguntas frecuentes, en ES y EN (texto claro y citable por IA); enlazada desde el pie.
+- **`llms.txt`** (formato llmstxt.org): resumen, resultados y lista de entradas para modelos de lenguaje. **`robots.txt`** permite expresamente GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, etc. **`sitemap.xml`** con `lastmod` y prioridades.
+- Para actualizar hechos y cifras: editar `scripts/seo.js` (`SUMMARY`, `FAQ`) y `sobre-mi/index.html`, y correr `node scripts/build-posts.js`.
