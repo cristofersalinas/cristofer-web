@@ -359,3 +359,5 @@ html{scroll-padding-top:80px}
 .car.is-end::after{opacity:0}
 .car-next{right:-6px}.car-prev{left:-6px}
 @media (max-width:900px){.car::after{width:44px;bottom:8px}}
+/* Suscripción de portada y /prensa/: ancho de formulario normal, alineado a la izquierda */
+.bp-sub .nl{max-width:440px}
