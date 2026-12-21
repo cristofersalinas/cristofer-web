@@ -70,6 +70,7 @@
     'En los medios': 'In the media',
     'Radio': 'Radio', 'Evento': 'Event', 'Entrevista': 'Interview', 'También en Spotify →': 'Also on Spotify →',
     'Abr 2023': 'Apr 2023',
+    'Ene 2024': 'Jan 2024', 'Ene 2023': 'Jan 2023',
     'Entrevistas, podcasts, prensa y televisión.': 'Interviews, podcasts, press and TV.',
     'Podcast': 'Podcast', 'Vídeo': 'Video', 'Prensa': 'Press', 'Televisión': 'TV',
     'Conversación sobre Mecanu con Carlos Ingham, de Linzor Capital Partners.': 'A conversation about Mecanu with Carlos Ingham of Linzor Capital Partners.',

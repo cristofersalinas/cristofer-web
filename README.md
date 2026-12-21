@@ -226,3 +226,4 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - Mecanu y Creditalo indican «Cofundador» (etiqueta y primera frase). La primera slide de Mecanu es la web de Mecanu; la nota de Startups LATAM es la segunda.
 - **«En los medios» (v2)**: 7 apariciones (Radio La Clave/Transformación Clave, EtMday Santiago 2023 y 2022 de Emprende tu Mente, Warketing, Startups LATAM, AMDD Magazine y TVN). La radio usa una portada propia (`img/prensa/radio-la-clave.svg`); las demás, miniaturas enlazadas de YouTube o imágenes del sitio. Pendiente: entrevista de Duoc UC (falta enlace). Etiquetas: Radio, Evento, Entrevista, Prensa, Televisión.
 - `alternateName` de `Person` incluye variantes asociadas a Mecanu («Christopher/Cristopher Salinas Mecanu») para que los buscadores unan fuentes que escriben mal el nombre.
+- Añadida la entrevista de Atynea (YouTube, ene 2024). Duoc UC sigue pendiente: el vídeo recibido es de Atynea y no menciona a Duoc UC.
