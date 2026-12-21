@@ -14,6 +14,7 @@ const KNOWS = ['Product management', 'Fintech', 'Marketplaces', 'Riesgo de créd
 const YT = { '@type': 'VideoObject', name: '#CaféVirtual Nº64: Cristofer Salinas (Mecanu) y Nicholas Parkes (auto.cl), servicio al cliente en el mercado automotriz', url: 'https://www.youtube.com/watch?v=hchGdvWbOF4', uploadDate: '2023-04-12', publisher: { '@type': 'Organization', name: 'Warketing' }, inLanguage: 'es' };
 const SPOTIFY = { '@type': 'PodcastEpisode', name: 'Bloque EtM: Linzor Capital Partners y Mecanu.com, y campaña «Agrandemos la Mesa» con Red de Alimentos', url: 'https://open.spotify.com/episode/7Bhvh66wuGZ16TypH3yySO', datePublished: '2023-10-12', partOfSeries: { '@type': 'PodcastSeries', name: 'Transformación Clave' }, inLanguage: 'es' };
 const STARTUPSLATAM = { '@type': 'Article', url: 'https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/', name: 'Cinco startups que están transformando la industria automotriz y que tienes que conocer', publisher: { '@type': 'Organization', name: 'Startups LATAM' }, datePublished: '2022-10-11', about: { '@type': 'Organization', name: 'Mecanu' } };
+const TVN = { '@type': 'VideoObject', name: 'Aquí Vamos: De hacer un cambio en su alimentación a lanzar un emprendimiento', url: 'https://www.youtube.com/watch?v=ciOPexOgmVE', uploadDate: '2020-11-27', publisher: { '@type': 'Organization', name: '24 Horas, TVN Chile' }, about: { '@type': 'Organization', name: 'Bamboo Foods' }, inLanguage: 'es' };
 const ROLES = [
   ['Sales & Strategy', 'WelPay', 'España y Portugal', 'ago 2026 – actualidad'],
   ['Co-Founder & Product', 'Creditalo.com', 'Chile', 'mar 2026 – jul 2026'],
@@ -28,7 +29,7 @@ const person = () => ({
   '@type': 'Person', '@id': PERSON_ID, name: 'Cristofer Salinas', url: SITE + '/', image: { '@type': 'ImageObject', url: SITE + '/img/cristofer-salinas-product-manager.jpg', contentUrl: SITE + '/img/cristofer-salinas-product-manager.jpg', width: 480, height: 480, name: 'Cristofer Salinas', caption: 'Retrato de Cristofer Salinas, Product Manager en fintech y marketplaces' },
   alternateName: ['Cristofer Salinas A.', 'Cristofer Salinas Product Manager'],
   disambiguatingDescription: 'Cristofer (con f) Salinas: Product Manager en fintech y marketplaces con base en Barcelona; cofundador de Mecanu.com y Creditalo.com.',
-  subjectOf: [STARTUPSLATAM, YT, SPOTIFY],
+  subjectOf: [SPOTIFY, YT, STARTUPSLATAM, TVN],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Diego Portales' },
   award: HONORS,
   hasOccupation: ROLES.map(r => ({ '@type': 'Occupation', name: r[0], description: `${r[1]} (${r[2]}, ${r[3]})` })),

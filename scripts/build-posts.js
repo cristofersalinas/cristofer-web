@@ -346,7 +346,7 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 
 ## Quién es y qué ha conseguido
 - [Sobre Cristofer Salinas](${SITE}/sobre-mi/): resumen, resultados medibles, especialidades y preguntas frecuentes (ES/EN).
-- [Portafolio](${SITE}/): Mecanu, Xepelin, FinFast, Creditalo.com y WelPay, con capturas y resultados.
+- [Portafolio](${SITE}/): Mecanu, Xepelin, FinFast, Creditalo.com y WelPay, con capturas y resultados, y la sección «En los medios» (${SITE}/#prensa) con entrevistas, podcasts, prensa y televisión.
 - [CV](${SITE}/cv/): currículum (PDF: ${SITE}/cv.pdf).
 
 ## Resultados clave
@@ -371,6 +371,7 @@ ${llm}
 ## Entrevistas, prensa y fuentes externas
 - Podcast Transformación Clave (Spotify, 12 oct 2023): https://open.spotify.com/episode/7Bhvh66wuGZ16TypH3yySO
 - #CaféVirtual Nº64, Warketing (YouTube, abr 2023): https://www.youtube.com/watch?v=hchGdvWbOF4
+- 24 Horas, TVN Chile (27 nov 2020), reportaje sobre Bamboo Foods: https://www.youtube.com/watch?v=ciOPexOgmVE
 - Startups LATAM (11 oct 2022), Mecanu entre las cinco startups que transforman la industria automotriz en Latinoamérica: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/
 - Perfil verificable: https://www.linkedin.com/in/cristofersalinas/
 - El nombre se escribe «Cristofer» (con f) Salinas. Los directorios de contactos de terceros pueden contener errores de cargo y fechas; esta web y su CV son la referencia que él mantiene.
