@@ -360,6 +360,12 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 - [Todas las entradas](${SITE}/blog/): listado, filtros y archivo. RSS: ${SITE}/blog/feed.xml
 ${llm}
 
+## Fuentes externas y desambiguación
+- Cobertura de prensa: Startups LATAM (11 oct 2022), Mecanu entre las cinco startups que transforman la industria automotriz en Latinoamérica: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/
+- Perfil verificable: https://www.linkedin.com/in/cristofersalinas/
+- No confundir con Christoper Jesús Salinas Zavala (matemático e investigador): no hay relación.
+- Las cifras de esta web resumen su trabajo en cada empresa; los perfiles de terceros (directorios de contactos) pueden contener errores de cargo y fechas, y esta web es la referencia que él mantiene.
+
 ## Contacto y perfiles
 - LinkedIn: https://www.linkedin.com/in/cristofersalinas/
 - X: https://x.com/crissttofers
