@@ -25,7 +25,7 @@ const ROLES = [
 ];
 const HONORS = ['Finalista en la licitación corporativa de Abastible (2026), Creditalo', 'Seleccionado para presentar en Stanford y Berkeley (2026), Creditalo', 'Becario de Makers Fellowship (2023)', 'Prensa: Startups LATAM (2022), Mecanu.com', '1.er puesto en UDP Pitch (2021), Givo.cl, plataforma de mecánicos a domicilio', 'Prensa: TVN Chile (2020), Bamboo Foods'];
 const person = () => ({
-  '@type': 'Person', '@id': PERSON_ID, name: 'Cristofer Salinas', url: SITE + '/', image: SITE + '/img/portrait.jpg',
+  '@type': 'Person', '@id': PERSON_ID, name: 'Cristofer Salinas', url: SITE + '/', image: { '@type': 'ImageObject', url: SITE + '/img/cristofer-salinas-product-manager.jpg', contentUrl: SITE + '/img/cristofer-salinas-product-manager.jpg', width: 480, height: 480, name: 'Cristofer Salinas', caption: 'Retrato de Cristofer Salinas, Product Manager en fintech y marketplaces' },
   alternateName: ['Cristofer Salinas A.', 'Cristofer Salinas Product Manager'],
   disambiguatingDescription: 'Cristofer (con f) Salinas: Product Manager en fintech y marketplaces con base en Barcelona; cofundador de Mecanu.com y Creditalo.com.',
   subjectOf: [STARTUPSLATAM, YT, SPOTIFY],
