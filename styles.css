@@ -313,3 +313,17 @@ html{scroll-padding-top:80px}
 .press-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 @media (max-width:640px){.press{margin-top:56px}.press-list{grid-template-columns:minmax(0,1fr);gap:24px}}
 .press-also{display:inline-block;margin-top:8px;font-size:var(--fs-xs,13px);color:var(--link);text-decoration:underline;text-underline-offset:3px}.press-also:hover{color:var(--link-hover)}
+
+/* En los medios: las primeras 4 a la vista y el resto se desvanece con «Ver más» */
+.press-wrap{position:relative}
+.press-fade,.press-more{display:none}
+.js .press.can-collapse .press-wrap{overflow:hidden;transition:max-height .5s ease}
+.js .press.can-collapse:not(.open) .press-fade{display:block;position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--surface) 88%)}
+.js .press.can-collapse .press-more{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;position:relative;left:50%;translate:-50% 0;padding:10px 20px;border-radius:999px;border:1px solid var(--divider);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-medium,500);cursor:pointer;transition:border-color .16s}
+.press-more:hover{border-color:var(--ink)}
+.press-more:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.press-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}
+.press-more[aria-expanded="true"] svg{rotate:180deg}
+.press-more .less-t,.press-more[aria-expanded="true"] .more-t{display:none}
+.press-more[aria-expanded="true"] .less-t{display:inline}
+@media (prefers-reduced-motion:reduce){.js .press.can-collapse .press-wrap,.press-more svg{transition:none}}

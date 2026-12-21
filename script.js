@@ -189,3 +189,32 @@ document.documentElement.classList.add('js');
     frame.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { measure(); paint(); }); });
   });
 })();
+
+
+/* En los medios: muestra las 4 primeras y desvanece el resto hasta pulsar «Ver más» */
+(function () {
+  var sec = document.getElementById('prensa'); if (!sec) return;
+  var wrap = sec.querySelector('.press-wrap'), list = sec.querySelector('.press-list'), btn = sec.querySelector('.press-more');
+  var items = list ? list.children : [];
+  if (!wrap || !btn || items.length < 5) return;
+  document.documentElement.classList.add('js');
+  sec.classList.add('can-collapse');
+  var open = false;
+  function limit() {
+    if (!items[3]) return 0;
+    var top = list.getBoundingClientRect().top, rows = 0;
+    var bottom = items[Math.min(3, items.length - 1)].getBoundingClientRect().bottom - top;
+    var next = items[4].getBoundingClientRect().top - top;
+    return Math.round(Math.max(bottom, 0) + Math.min(130, Math.max(0, items[4].getBoundingClientRect().height * 0.55)) + (next > bottom ? 0 : 0));
+  }
+  function apply() { wrap.style.maxHeight = open ? wrap.scrollHeight + 'px' : limit() + 'px'; }
+  btn.addEventListener('click', function () {
+    open = !open; sec.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+    apply();
+    if (open) setTimeout(function () { wrap.style.maxHeight = 'none'; }, 520);
+  });
+  window.addEventListener('resize', function () { if (!open) apply(); });
+  window.addEventListener('load', apply);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+  apply();
+})();
