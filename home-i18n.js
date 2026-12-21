@@ -25,17 +25,17 @@
     /* Descripciones de los proyectos */
     '<p>Construí herramientas de IA que formaron a 70 ejecutivos de cuentas y sustituyeron a un proveedor de 1.000 € al mes sin coste, un ahorro de 12.000 € al año.</p>':
       '<p>I built AI tools that trained 70 account executives and replaced a €1,000/month vendor at no cost, saving €12,000 a year.</p>',
-    '<p>Construí el producto de cero a uno y conseguí un <strong>fondo de deuda de 500.000 USD</strong> (US$500K) para financiar la cartera de préstamos.</p>':
-      '<p>I built the product from zero to one and secured a <strong>US$500K debt fund</strong> to finance the loan portfolio.</p>',
+    '<p>Cofundé Creditalo, construí el producto de cero a uno y conseguí un <strong>fondo de deuda de 500.000 USD</strong> (US$500K) para financiar la cartera de préstamos.</p>':
+      '<p>I co-founded Creditalo, built the product from zero to one and secured a <strong>US$500K debt fund</strong> to finance the loan portfolio.</p>',
     '<p>Desarrollé «FAST», un modelo de lead scoring sobre datos de licitaciones públicas para priorizar la prospección comercial, que dio un <strong>25% de ROI en 8 meses</strong>. Después monté el modelo operativo de una nueva función de Revenue.</p>':
       '<p>I developed “FAST”, a lead-scoring model on public tender data to prioritize commercial prospecting, which delivered a <strong>25% ROI in 8 months</strong>. Then I set up the operating model for a new Revenue function.</p>',
     '<p>Estructuré un pipeline de 366.000 USD, cuatro veces el anterior, al migrar el CRM a HubSpot en Chile y México. Respondía directamente al Chief Risk Officer para la línea de SaaS de riesgo crediticio.</p>':
       '<p>I structured a US$366K pipeline, four times the previous one, by migrating the CRM to HubSpot in Chile and Mexico. I reported directly to the Chief Risk Officer for the credit-risk SaaS line.</p>',
-    '<p>Llevé el marketplace de servicios a domicilio de cero a uno y <strong>multipliqué las ventas por ocho</strong> (+800%, con +450 clientes) sin inversión externa. Subí el take rate un 12% con pruebas A/B y alcanzamos el punto de equilibrio en 6 meses. Startupslatam.com nos reconoció entre las cinco startups que transforman la industria automotriz en Latinoamérica.</p>':
-      '<p>I took the at-home services marketplace from zero to one and <strong>multiplied sales by eight</strong> (+800%, with 450+ customers) with no outside funding. I raised the take rate by 12% through A/B tests and we reached break-even in 6 months. Startupslatam.com recognized us among the five startups transforming the automotive industry in Latin America.</p>',
+    '<p>Cofundé Mecanu y llevé el marketplace de servicios a domicilio de cero a uno y <strong>multipliqué las ventas por ocho</strong> (+800%, con +450 clientes) sin inversión externa. Subí el take rate un 12% con pruebas A/B y alcanzamos el punto de equilibrio en 6 meses. Startupslatam.com nos reconoció entre las cinco startups que transforman la industria automotriz en Latinoamérica.</p>':
+      '<p>I co-founded Mecanu and took the at-home services marketplace from zero to one and <strong>multiplied sales by eight</strong> (+800%, with 450+ customers) with no outside funding. I raised the take rate by 12% through A/B tests and we reached break-even in 6 months. Startupslatam.com recognized us among the five startups transforming the automotive industry in Latin America.</p>',
     'de pipeline, 4 veces el valor de referencia anterior': 'in pipeline, 4x the previous baseline',
     /* Etiquetas */
-    'Beneficios laborales': 'Employee benefits', 'IA generativa': 'Generative AI', 'Producto': 'Product', 'Crédito B2B': 'B2B credit',
+    'Beneficios laborales': 'Employee benefits', 'IA generativa': 'Generative AI', 'Producto': 'Product', 'Cofundador': 'Co-founder', 'Crédito B2B': 'B2B credit',
     'Seguros': 'Insurance', 'Automotriz': 'Automotive', 'Pruebas A/B': 'A/B testing',
     /* Pies de foto */
     'Tarjeta de beneficios para empleados de Factorial (renders)': 'Benefits card for Factorial employees (renders)',
