@@ -5,6 +5,7 @@
 Cristofer Salinas es Product Manager en fintech y marketplaces. Esta web es su portafolio y su blog personal (southamericanrocker.com). Escribe en español e inglés. Vive en Barcelona y está abierto a oportunidades en Madrid y el resto de España, Europa y Latinoamérica.
 
 ## Quién es y qué ha conseguido
+- [Prensa](https://www.southamericanrocker.com/prensa/): entrevistas, podcasts, prensa y televisión (Startups LATAM, 24 Horas TVN, Diario Financiero, Radio La Clave).
 - [Sobre Cristofer Salinas](https://www.southamericanrocker.com/sobre-mi/): resumen, resultados medibles, especialidades y preguntas frecuentes (ES/EN).
 - [Portafolio](https://www.southamericanrocker.com/): Mecanu, Xepelin, FinFast, Creditalo.com y WelPay, con capturas y resultados, y la sección «En los medios» (https://www.southamericanrocker.com/#prensa) con entrevistas, podcasts, prensa y televisión.
 - [CV](https://www.southamericanrocker.com/cv/): currículum (PDF: https://www.southamericanrocker.com/cv.pdf).

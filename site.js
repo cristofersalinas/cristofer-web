@@ -23,6 +23,7 @@
   var DICT = {
     'nav.portfolio': ['Portafolio', 'Portfolio'],
     'nav.blog': ['Blog', 'Blog'],
+    'nav.press': ['Prensa', 'Press'],
     'tab.todo': ['Todo', 'All'], 'tab.fintech': ['Fintech', 'Fintech'], 'tab.marketplace': ['Marketplace', 'Marketplace'], 'tab.notas': ['Notas', 'Notes'],
     'tabs.label': ['Filtrar entradas', 'Filter posts'],
     'sort': ['Ordenar', 'Sort'],

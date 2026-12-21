@@ -222,6 +222,7 @@ ${SEO.blockFor('article', { url, title, desc: desc.slice(0, 300), date: p._d.toI
     <nav class="topnav" aria-label="Principal">
       <a href="/" data-i18n="nav.portfolio">Portafolio</a>
       <a href="/blog/" aria-current="page" data-i18n="nav.blog">Blog</a>
+      <a href="/prensa/" data-i18n="nav.press">Prensa</a>
     </nav>
   </div>
 </header>
@@ -305,13 +306,24 @@ posts.forEach(p => {
 });
 fs.writeFileSync(manifest, JSON.stringify(slugs, null, 1) + '\n');
 
-// Vista previa del blog en la portada: las 3 últimas entradas
+// Vista previa del blog en la portada: las 9 últimas entradas (carrusel)
 (function () {
   const f = path.join(ROOT, 'index.html');
   let h = fs.readFileSync(f, 'utf8');
-  const cards = posts.slice().sort((a, b) => b._d - a._d).slice(0, 3).map(cardHtml).join('\n');
+  const cards = posts.slice().sort((a, b) => b._d - a._d).slice(0, 9).map(cardHtml).join('\n');
   h = h.replace(/<!-- blog-preview:start -->[\s\S]*?<!-- blog-preview:end -->/, '<!-- blog-preview:start -->\n' + cards + '\n<!-- blog-preview:end -->');
   fs.writeFileSync(f, h);
+})();
+
+// Prensa: una sola fuente (scripts/press-cards.html) para la portada y /prensa/
+(function () {
+  const cards = fs.readFileSync(path.join(__dirname, 'press-cards.html'), 'utf8').trim();
+  ['index.html', 'prensa/index.html'].forEach(f => {
+    const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return;
+    let h = fs.readFileSync(fp, 'utf8');
+    h = h.replace(/<!-- press:start -->[\s\S]*?<!-- press:end -->/, '<!-- press:start -->\n' + cards + '\n<!-- press:end -->');
+    fs.writeFileSync(fp, h);
+  });
 })();
 
 // Imágenes de vista previa
@@ -324,14 +336,14 @@ const xml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 const items = posts.slice(0, 30).map(p => { const pv = L.preview(p); return `<item><title>${xml(pv.title)}</title><link>${SITE}/blog/${p._slug}/</link><guid>${SITE}/blog/${p._slug}/</guid><pubDate>${p._d.toUTCString()}</pubDate><description>${xml((pv.desc || pv.title).slice(0, 300))}</description></item>`; }).join('\n');
 fs.writeFileSync(path.join(ROOT, 'blog/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog · Cristofer Salinas</title><link>${SITE}/blog/</link><description>Ensayos, columnas y citas sobre fintech y marketplaces.</description><language>es</language>\n${items}\n</channel></rss>\n`);
 // Datos estructurados en las páginas estáticas (entre <!-- seo:start --> y <!-- seo:end -->)
-[['index.html', 'home'], ['blog/index.html', 'blog'], ['cv/index.html', 'cv'], ['sobre-mi/index.html', 'about']].forEach(([f, k]) => {
+[['index.html', 'home'], ['blog/index.html', 'blog'], ['cv/index.html', 'cv'], ['sobre-mi/index.html', 'about'], ['prensa/index.html', 'press']].forEach(([f, k]) => {
   const fp = path.join(ROOT, f);
   const h = fs.readFileSync(fp, 'utf8');
   if (!h.includes('<!-- seo:start -->')) return;
   fs.writeFileSync(fp, h.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '<!-- seo:start -->' + SEO.blockFor(k) + '<!-- seo:end -->'));
 });
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', today, '1.0'], [SITE + '/sobre-mi/', today, '0.9'], [SITE + '/blog/', today, '0.9'], [SITE + '/cv/', today, '0.6']]
+const urls = [[SITE + '/', today, '1.0'], [SITE + '/sobre-mi/', today, '0.9'], [SITE + '/blog/', today, '0.9'], [SITE + '/prensa/', today, '0.8'], [SITE + '/cv/', today, '0.6']]
   .concat(posts.map(p => [`${SITE}/blog/${p._slug}/`, p._d.toISOString().slice(0, 10), '0.7']));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')}\n</urlset>\n`);
 const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot'];
@@ -345,6 +357,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Cristofer Salinas
 Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (southamericanrocker.com). Escribe en español e inglés. Vive en Barcelona y está abierto a oportunidades en Madrid y el resto de España, Europa y Latinoamérica.
 
 ## Quién es y qué ha conseguido
+- [Prensa](${SITE}/prensa/): entrevistas, podcasts, prensa y televisión (Startups LATAM, 24 Horas TVN, Diario Financiero, Radio La Clave).
 - [Sobre Cristofer Salinas](${SITE}/sobre-mi/): resumen, resultados medibles, especialidades y preguntas frecuentes (ES/EN).
 - [Portafolio](${SITE}/): Mecanu, Xepelin, FinFast, Creditalo.com y WelPay, con capturas y resultados, y la sección «En los medios» (${SITE}/#prensa) con entrevistas, podcasts, prensa y televisión.
 - [CV](${SITE}/cv/): currículum (PDF: ${SITE}/cv.pdf).

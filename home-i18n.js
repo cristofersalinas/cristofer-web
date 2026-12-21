@@ -67,7 +67,7 @@
     'Startups LATAM (oct 2022): Mecanu, entre las 5 startups que transforman la industria automotriz': 'Startups LATAM (Oct 2022): Mecanu, among the five startups transforming the automotive industry',
     'Artículo de Startups LATAM «Cinco startups que están transformando la industria automotriz», con Mecanu': 'Startups LATAM article “Five startups transforming the automotive industry”, featuring Mecanu',
     'Sobre mí': 'About me',
-    'En los medios': 'In the media',
+    'Ver más →': 'Show more →', 'Anterior': 'Previous', 'Siguiente': 'Next',
     'Ver más': 'Show more', 'Ver menos': 'Show less',
     'Radio': 'Radio', 'Evento': 'Event', 'Entrevista': 'Interview', 'También en Spotify →': 'Also on Spotify →',
     'Abr 2023': 'Apr 2023',

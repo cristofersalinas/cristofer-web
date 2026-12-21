@@ -233,3 +233,12 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **WelPay: cargo «Product Specialist»** (cambio del 21/12/2026, igual que en LinkedIn). Web, datos estructurados y `llms.txt` lo reflejan; el CV (`cv.pdf` e imágenes) se actualizó el 21/12/2026 con la versión «PM_lead_v2» (Product Specialist en WelPay, cargos Product Manager, Bamboo incluido).
 
 - **Cargos alineados con el CV (21/12/2026):** Creditalo, Mecanu y Bamboo figuran como «Product Manager» (ya no «Co-Founder & Product»); la etiqueta de las tarjetas del portafolio dice «Product Manager». Fechas: WelPay desde sept 2026, Creditalo hasta ago 2026. Cifra de Mecanu: «400+ clientes» en todo el sitio. Los textos narrativos («Cofundé Mecanu…») se mantienen. Se regeneró con `node scripts/build-posts.js`.
+
+## Prensa y carruseles (21/12/2026)
+- **«En los medios» → «Prensa»**, ahora al final de la portada (orden: proyectos → Del blog → Prensa → suscripción). Sustituye al bloque con «Ver más/Ver menos» desplegable.
+- **Carrusel** (`[data-car]`, JS al final de `script.js`): 3 tarjetas a la vista y flecha para desplazar; en móvil se desliza con el dedo (sin flechas). Blog: 9 últimas entradas (las regenera `build-posts.js`); Prensa: todas. Al final de cada uno, botón «Visitar el blog →» / «Ver más →» (lleva a `/prensa/`).
+- **Página `/prensa/`** (`prensa/index.html`): rejilla de 3 columnas con todas las tarjetas. Menú superior: Portafolio · Blog · Prensa (también en cada artículo; plantilla en `build-posts.js`).
+- **Fuente única de tarjetas:** `scripts/press-cards.html`. Para añadir/reordenar una aparición, edita ese archivo y ejecuta `node scripts/build-posts.js`: se inyecta entre `<!-- press:start -->` y `<!-- press:end -->` en la portada y en `/prensa/`.
+- **Orden actual:** Startups LATAM, 24 Horas (TVN), Diario Financiero, Carlos Ingham (etiqueta «Entrevista»), Carbono Neutralidad (Radio La Clave, feb 2023), Nicole Forttes, Radio La Clave (oct 2023), Atynea, Warketing, AMDD.
+- **Suscripción:** el aviso flotante ahora también sale en la portada (antes se excluía) y en `/prensa/`; ambas páginas llevan el formulario fijo al final.
+- Las entradas sin enlace pendientes (Duoc UC, Startups Latam Fest 2022, salto en paracaídas) quedan descartadas por ahora.
