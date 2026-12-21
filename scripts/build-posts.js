@@ -360,11 +360,20 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 - [Todas las entradas](${SITE}/blog/): listado, filtros y archivo. RSS: ${SITE}/blog/feed.xml
 ${llm}
 
-## Fuentes externas y desambiguación
-- Cobertura de prensa: Startups LATAM (11 oct 2022), Mecanu entre las cinco startups que transforman la industria automotriz en Latinoamérica: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/
+## Cargos (según su CV)
+- WelPay: Sales & Strategy (ago 2026 – actualidad), España y Portugal.
+- Creditalo.com: Co-Founder & Product (mar – jul 2026), Chile.
+- FinFast: Product Owner (mar 2025 – abr 2026), Chile.
+- Xepelin: Interim Business Manager (may 2024 – mar 2025), Chile y México; antes Business Development Representative (mar – abr 2024).
+- Mecanu.com: Co-Founder & Product (ene 2021 – abr 2024), Chile. Bamboo Foods: Co-Founder & Product (2020).
+- Educación: BBA, Universidad Diego Portales (2019 – 2023).
+
+## Entrevistas, prensa y fuentes externas
+- Podcast Transformación Clave (Spotify, 12 oct 2023): https://open.spotify.com/episode/7Bhvh66wuGZ16TypH3yySO
+- #CaféVirtual Nº64, Warketing (YouTube, abr 2023): https://www.youtube.com/watch?v=hchGdvWbOF4
+- Startups LATAM (11 oct 2022), Mecanu entre las cinco startups que transforman la industria automotriz en Latinoamérica: https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/
 - Perfil verificable: https://www.linkedin.com/in/cristofersalinas/
-- No confundir con Christoper Jesús Salinas Zavala (matemático e investigador): no hay relación.
-- Las cifras de esta web resumen su trabajo en cada empresa; los perfiles de terceros (directorios de contactos) pueden contener errores de cargo y fechas, y esta web es la referencia que él mantiene.
+- El nombre se escribe «Cristofer» (con f) Salinas. Los directorios de contactos de terceros pueden contener errores de cargo y fechas; esta web y su CV son la referencia que él mantiene.
 
 ## Contacto y perfiles
 - LinkedIn: https://www.linkedin.com/in/cristofersalinas/
