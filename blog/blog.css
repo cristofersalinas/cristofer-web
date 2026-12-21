@@ -2,7 +2,7 @@
 .layout{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0}
 .main{padding:64px 56px 96px 0;min-width:0}
 .side{border-left:1px solid var(--divider);padding:0 0 0 40px}
-.side-inner{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto;padding:48px 0 48px;scrollbar-width:thin}
+.side-inner{padding:48px 0 48px}
 
 /* Cabecera de la lista: título y buscador alineados a la izquierda */
 .page-head{display:grid;gap:18px;justify-items:start;margin-bottom:28px}
