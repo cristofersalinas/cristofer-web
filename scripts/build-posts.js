@@ -350,10 +350,10 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 - [CV](${SITE}/cv/): currículum (PDF: ${SITE}/cv.pdf).
 
 ## Resultados clave
-- Mecanu (cofundador): ventas x8 (+800%) y más de 450 clientes sin inversión externa; take rate +12%; punto de equilibrio en 6 meses; reconocida por Startups LATAM.
+- Mecanu (Product Manager): ventas x8 (+800%) y más de 400 clientes sin inversión externa; take rate +12%; punto de equilibrio en 6 meses; reconocida por Startups LATAM.
 - Xepelin: pipeline de 366.000 USD (x4) migrando el CRM a HubSpot en Chile y México; reportó al Chief Risk Officer.
 - FinFast: modelo de lead scoring FAST con 25% de ROI en 8 meses.
-- Creditalo.com (cofundador): producto de cero a uno y fondo de deuda de 500.000 USD.
+- Creditalo.com (Product Manager): producto de cero a uno y fondo de deuda de 500.000 USD.
 - WelPay: herramientas de IA que formaron a 70 ejecutivos y ahorran 12.000 € al año.
 
 ## Blog (fintech, marketplaces y producto)
@@ -361,11 +361,11 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 ${llm}
 
 ## Cargos (según su CV)
-- WelPay: Product Specialist (ago 2026 – actualidad), España y Portugal.
-- Creditalo.com: Co-Founder & Product (mar – jul 2026), Chile.
+- WelPay: Product Specialist (sept 2026 – actualidad), España y Portugal.
+- Creditalo.com: Product Manager (mar – ago 2026), Chile.
 - FinFast: Product Owner (mar 2025 – abr 2026), Chile.
 - Xepelin: Interim Business Manager (may 2024 – mar 2025), Chile y México; antes Business Development Representative (mar – abr 2024).
-- Mecanu.com: Co-Founder & Product (ene 2021 – abr 2024), Chile. Bamboo Foods: Co-Founder & Product (2020).
+- Mecanu.com: Product Manager (ene 2021 – abr 2024), Chile. Bamboo Foods: Product Manager (2020).
 - Educación: BBA, Universidad Diego Portales (2019 – 2023).
 
 ## Entrevistas, prensa y fuentes externas

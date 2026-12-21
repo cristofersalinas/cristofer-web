@@ -5,8 +5,8 @@
   var EN = {
     /* Presentación */
     'Hola, soy <strong>Cristofer</strong> <span class="emoji" aria-hidden="true">👋</span>': 'Hi, I’m <strong>Cristofer</strong> <span class="emoji" aria-hidden="true">👋</span>',
-    'Intraemprendedor. Construí el área de Revenue de una financiera con +10k pymes. Cofundé Mecanu, de 0 a +450 clientes, y Creditalo.com, plataforma de riesgo crediticio con IA donde levanté 500k US$ en deuda. Reporté directo al Chief Risk Officer de Xepelin, fintech Serie B, en Chile y México, y participé del plan de stock options.':
-      'Intrapreneur. I built the Revenue area at a financial company with 10k+ SMEs. I co-founded Mecanu, from 0 to 450+ customers, and Creditalo.com, an AI credit-risk platform where I raised US$500K in debt. I reported directly to the Chief Risk Officer at Xepelin, a Series B fintech, in Chile and Mexico, and took part in the stock option plan.',
+    'Intraemprendedor. Construí el área de Revenue de una financiera con +10k pymes. Cofundé Mecanu, de 0 a +400 clientes, y Creditalo.com, plataforma de riesgo crediticio con IA donde levanté 500k US$ en deuda. Reporté directo al Chief Risk Officer de Xepelin, fintech Serie B, en Chile y México, y participé del plan de stock options.':
+      'Intrapreneur. I built the Revenue area at a financial company with 10k+ SMEs. I co-founded Mecanu, from 0 to 400+ customers, and Creditalo.com, an AI credit-risk platform where I raised US$500K in debt. I reported directly to the Chief Risk Officer at Xepelin, a Series B fintech, in Chile and Mexico, and took part in the stock option plan.',
     'Retrato de Cristofer Salinas': 'Portrait of Cristofer Salinas',
     /* Fechas */
     'Ago 2026 – Presente': 'Aug 2026 – Present', 'Mar 2025 – Abr 2026': 'Mar 2025 – Apr 2026', 'Ene 2021 – Feb 2024': 'Jan 2021 – Feb 2024',
@@ -31,8 +31,8 @@
       '<p>I developed “FAST”, a lead-scoring model on public tender data to prioritize commercial prospecting, which delivered a <strong>25% ROI in 8 months</strong>. Then I set up the operating model for a new Revenue function.</p>',
     '<p>Estructuré un pipeline de 366.000 USD, cuatro veces el anterior, al migrar el CRM a HubSpot en Chile y México. Respondía directamente al Chief Risk Officer para la línea de SaaS de riesgo crediticio.</p>':
       '<p>I structured a US$366K pipeline, four times the previous one, by migrating the CRM to HubSpot in Chile and Mexico. I reported directly to the Chief Risk Officer for the credit-risk SaaS line.</p>',
-    '<p>Cofundé Mecanu y llevé el marketplace de servicios a domicilio de cero a uno y <strong>multipliqué las ventas por ocho</strong> (+800%, con +450 clientes) sin inversión externa. Subí el take rate un 12% con pruebas A/B y alcanzamos el punto de equilibrio en 6 meses. Startupslatam.com nos reconoció entre las cinco startups que transforman la industria automotriz en Latinoamérica.</p>':
-      '<p>I co-founded Mecanu and took the at-home services marketplace from zero to one and <strong>multiplied sales by eight</strong> (+800%, with 450+ customers) with no outside funding. I raised the take rate by 12% through A/B tests and we reached break-even in 6 months. Startupslatam.com recognized us among the five startups transforming the automotive industry in Latin America.</p>',
+    '<p>Cofundé Mecanu y llevé el marketplace de servicios a domicilio de cero a uno y <strong>multipliqué las ventas por ocho</strong> (+800%, con +400 clientes) sin inversión externa. Subí el take rate un 12% con pruebas A/B y alcanzamos el punto de equilibrio en 6 meses. Startupslatam.com nos reconoció entre las cinco startups que transforman la industria automotriz en Latinoamérica.</p>':
+      '<p>I co-founded Mecanu and took the at-home services marketplace from zero to one and <strong>multiplied sales by eight</strong> (+800%, with 400+ customers) with no outside funding. I raised the take rate by 12% through A/B tests and we reached break-even in 6 months. Startupslatam.com recognized us among the five startups transforming the automotive industry in Latin America.</p>',
     'de pipeline, 4 veces el valor de referencia anterior': 'in pipeline, 4x the previous baseline',
     /* Etiquetas */
     'Beneficios laborales': 'Employee benefits', 'IA generativa': 'Generative AI', 'Producto': 'Product', 'Cofundador': 'Co-founder', 'Crédito B2B': 'B2B credit',

@@ -8,7 +8,7 @@ const SOCIAL = [
   'https://www.goodreads.com/user/show/136481810-cristofer-salinas'
 ];
 const ROLE = 'Product Manager en fintech y marketplaces';
-const SUMMARY = 'Product Manager en fintech, riesgo de crédito y marketplaces, con experiencia en Latinoamérica y Europa. Intraemprendedor: construyó el área de Revenue de una financiera con más de 10.000 pymes, cofundó Mecanu (de 0 a más de 450 clientes, ventas x8 sin inversión externa) y Creditalo.com (fondo de deuda de US$500.000) y reportó directamente al Chief Risk Officer de Xepelin en Chile y México. Vive en Barcelona y está abierto a oportunidades de Product Manager en Madrid y el resto de España y Europa.';
+const SUMMARY = 'Product Manager en fintech, riesgo de crédito y marketplaces, con experiencia en Latinoamérica y Europa. Intraemprendedor: construyó el área de Revenue de una financiera con más de 10.000 pymes, cofundó Mecanu (de 0 a más de 400 clientes, ventas x8 sin inversión externa) y Creditalo.com (fondo de deuda de US$500.000) y reportó directamente al Chief Risk Officer de Xepelin en Chile y México. Vive en Barcelona y está abierto a oportunidades de Product Manager en Madrid y el resto de España y Europa.';
 const KNOWS = ['Product management', 'Fintech', 'Marketplaces', 'Riesgo de crédito', 'Credit underwriting', 'Lead scoring', 'Take rate y unit economics', 'Pruebas A/B', 'CRM y HubSpot', 'Revenue operations', 'IA generativa aplicada a negocio'];
 
 const YT = { '@type': 'VideoObject', name: '#CaféVirtual Nº64: Cristofer Salinas (Mecanu) y Nicholas Parkes (auto.cl), servicio al cliente en el mercado automotriz', url: 'https://www.youtube.com/watch?v=hchGdvWbOF4', uploadDate: '2023-04-12', publisher: { '@type': 'Organization', name: 'Warketing' }, inLanguage: 'es' };
@@ -23,13 +23,13 @@ const AMDD = { '@type': 'Article', name: 'La última milla y la propuesta de val
 const STARTUPSLATAM = { '@type': 'Article', url: 'https://startupslatam.com/cinco-startups-que-estan-transformando-la-industria-automotriz-y-que-tienes-que-conocer/', name: 'Cinco startups que están transformando la industria automotriz y que tienes que conocer', publisher: { '@type': 'Organization', name: 'Startups LATAM' }, datePublished: '2022-10-11', about: { '@type': 'Organization', name: 'Mecanu' } };
 const TVN = { '@type': 'VideoObject', name: 'Aquí Vamos: De hacer un cambio en su alimentación a lanzar un emprendimiento', url: 'https://www.youtube.com/watch?v=ciOPexOgmVE', uploadDate: '2020-11-27', publisher: { '@type': 'Organization', name: '24 Horas, TVN Chile' }, about: { '@type': 'Organization', name: 'Bamboo Foods' }, inLanguage: 'es' };
 const ROLES = [
-  ['Product Specialist', 'WelPay', 'España y Portugal', 'ago 2026 – actualidad'],
-  ['Co-Founder & Product', 'Creditalo.com', 'Chile', 'mar 2026 – jul 2026'],
+  ['Product Specialist', 'WelPay', 'España y Portugal', 'sept 2026 – actualidad'],
+  ['Product Manager', 'Creditalo.com', 'Chile', 'mar 2026 – ago 2026'],
   ['Product Owner', 'FinFast', 'Chile', 'mar 2025 – abr 2026'],
   ['Interim Business Manager', 'Xepelin', 'Chile y México', 'may 2024 – mar 2025'],
   ['Business Development Representative', 'Xepelin', 'Chile', 'mar 2024 – abr 2024'],
-  ['Co-Founder & Product', 'Mecanu.com', 'Chile', 'ene 2021 – abr 2024'],
-  ['Co-Founder & Product', 'Bamboo Foods', 'Chile', 'abr 2020 – dic 2020']
+  ['Product Manager', 'Mecanu.com', 'Chile', 'ene 2021 – abr 2024'],
+  ['Product Manager', 'Bamboo Foods', 'Chile', 'abr 2020 – dic 2020']
 ];
 const HONORS = ['Finalista en la licitación corporativa de Abastible (2026), Creditalo', 'Seleccionado para presentar en Stanford y Berkeley (2026), Creditalo', 'Becario de Makers Fellowship (2023)', 'Prensa: Startups LATAM (2022), Mecanu.com', '1.er puesto en UDP Pitch (2021), Givo.cl, plataforma de mecánicos a domicilio', 'Prensa: TVN Chile (2020), Bamboo Foods'];
 const person = () => ({
@@ -54,11 +54,11 @@ const graph = nodes => '<script type="application/ld+json">' + JSON.stringify({ 
 
 const FAQ = [
   ['¿Quién es Cristofer Salinas?', 'Cristofer Salinas es un Product Manager especializado en fintech, riesgo de crédito y marketplaces, con experiencia de producto en Latinoamérica (Chile y México) y trabajo actual en Europa. Es intraemprendedor: ha construido áreas de negocio y startups desde cero.'],
-  ['¿Qué resultados ha conseguido?', 'Multiplicó por ocho las ventas de Mecanu (+800%, más de 450 clientes) sin inversión externa y subió su take rate un 12%. Estructuró un pipeline de 366.000 USD en Xepelin, cuatro veces el anterior. Con su modelo de lead scoring FAST obtuvo un 25% de ROI en 8 meses. En Creditalo.com consiguió un fondo de deuda de 500.000 USD. En WelPay formó a 70 ejecutivos con herramientas de IA y ahorró 12.000 € al año.'],
+  ['¿Qué resultados ha conseguido?', 'Multiplicó por ocho las ventas de Mecanu (+800%, más de 400 clientes) sin inversión externa y subió su take rate un 12%. Estructuró un pipeline de 366.000 USD en Xepelin, cuatro veces el anterior. Con su modelo de lead scoring FAST obtuvo un 25% de ROI en 8 meses. En Creditalo.com consiguió un fondo de deuda de 500.000 USD. En WelPay formó a 70 ejecutivos con herramientas de IA y ahorró 12.000 € al año.'],
   ['¿En qué es experto un Product Manager como Cristofer Salinas?', 'En productos financieros y marketplaces: scoring y underwriting de crédito, take rate y unit economics, pruebas A/B, revenue operations, CRM y aplicación de IA a procesos comerciales.'],
-  ['¿Dónde ha trabajado?', 'WelPay, Creditalo.com (cofundador), FinFast, Xepelin (fintech chilena de financiamiento para pymes en Chile y México), Mecanu (cofundador) y Bamboo Foods (cofundador).'],
+  ['¿Dónde ha trabajado?', 'WelPay, Creditalo.com, FinFast, Xepelin (fintech chilena de financiamiento para pymes en Chile y México), Mecanu y Bamboo Foods.'],
   ['¿Dónde vive y a qué oportunidades está abierto?', 'Vive en Barcelona y está abierto a oportunidades de Product Manager en fintech y marketplaces en Madrid y el resto de España, además de Europa y Latinoamérica.'],
-  ['¿Cuáles son sus cargos?', 'WelPay: Product Specialist (ago 2026 – actualidad). Creditalo.com: Co-Founder & Product (mar–jul 2026). FinFast: Product Owner (mar 2025 – abr 2026). Xepelin: Interim Business Manager (may 2024 – mar 2025) y Business Development Representative (mar–abr 2024). Mecanu.com: Co-Founder & Product (ene 2021 – abr 2024). Bamboo Foods: Co-Founder & Product (2020).'],
+  ['¿Cuáles son sus cargos?', 'WelPay: Product Specialist (sept 2026 – actualidad). Creditalo.com: Product Manager (mar–ago 2026). FinFast: Product Owner (mar 2025 – abr 2026). Xepelin: Interim Business Manager (may 2024 – mar 2025) y Business Development Representative (mar–abr 2024). Mecanu.com: Product Manager (ene 2021 – abr 2024). Bamboo Foods: Product Manager (2020).'],
   ['¿Dónde ha aparecido en prensa o entrevistas?', 'Startups LATAM (2022) incluyó a Mecanu entre las cinco startups que transforman la industria automotriz en Latinoamérica; fue entrevistado en Radio La Clave (programa Transformación Clave) y en el EtMday Santiago 2023 de Emprende tu Mente, y fue invitado a #CaféVirtual Nº64 de Warketing (YouTube, 2023).'],
   ['¿Cómo contactarlo?', 'Por LinkedIn: https://www.linkedin.com/in/cristofersalinas/ o suscribiéndose a su blog en https://www.southamericanrocker.com/blog/.']
 ];
