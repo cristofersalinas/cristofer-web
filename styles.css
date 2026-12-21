@@ -312,3 +312,4 @@ html{scroll-padding-top:80px}
 .press-card:hover .press-title{text-decoration:underline;text-underline-offset:3px}
 .press-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 @media (max-width:640px){.press{margin-top:56px}.press-list{grid-template-columns:minmax(0,1fr);gap:24px}}
+.press-also{display:inline-block;margin-top:8px;font-size:var(--fs-xs,13px);color:var(--link);text-decoration:underline;text-underline-offset:3px}.press-also:hover{color:var(--link-hover)}

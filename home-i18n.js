@@ -68,6 +68,7 @@
     'Artículo de Startups LATAM «Cinco startups que están transformando la industria automotriz», con Mecanu': 'Startups LATAM article “Five startups transforming the automotive industry”, featuring Mecanu',
     'Sobre mí': 'About me',
     'En los medios': 'In the media',
+    'Radio': 'Radio', 'Evento': 'Event', 'Entrevista': 'Interview', 'También en Spotify →': 'Also on Spotify →',
     'Abr 2023': 'Apr 2023',
     'Entrevistas, podcasts, prensa y televisión.': 'Interviews, podcasts, press and TV.',
     'Podcast': 'Podcast', 'Vídeo': 'Video', 'Prensa': 'Press', 'Televisión': 'TV',
