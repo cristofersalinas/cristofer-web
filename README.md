@@ -219,3 +219,4 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **`/sobre-mi/`**: página con resumen, resultados medibles por empresa, especialidades y preguntas frecuentes, en ES y EN (texto claro y citable por IA); enlazada desde el pie.
 - **`llms.txt`** (formato llmstxt.org): resumen, resultados y lista de entradas para modelos de lenguaje. **`robots.txt`** permite expresamente GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, etc. **`sitemap.xml`** con `lastmod` y prioridades.
 - Para actualizar hechos y cifras: editar `scripts/seo.js` (`SUMMARY`, `FAQ`) y `sobre-mi/index.html`, y correr `node scripts/build-posts.js`.
+- **Ubicación y oportunidades**: vive en Barcelona (`homeLocation` en el JSON-LD) y se declara abierto a oportunidades en Madrid y el resto de España/Europa/LatAm (descripción de `Person`, `/sobre-mi/`, FAQ y `llms.txt`). No se afirma residir en Madrid.

@@ -342,7 +342,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Cristofer Salinas
 
 > ${SEO.SUMMARY}
 
-Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (southamericanrocker.com). Escribe en español e inglés.
+Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (southamericanrocker.com). Escribe en español e inglés. Vive en Barcelona y está abierto a oportunidades en Madrid y el resto de España, Europa y Latinoamérica.
 
 ## Quién es y qué ha conseguido
 - [Sobre Cristofer Salinas](${SITE}/sobre-mi/): resumen, resultados medibles, especialidades y preguntas frecuentes (ES/EN).
