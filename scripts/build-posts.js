@@ -361,7 +361,7 @@ Cristofer Salinas es ${SEO.ROLE}. Esta web es su portafolio y su blog personal (
 ${llm}
 
 ## Cargos (según su CV)
-- WelPay: Sales & Strategy (ago 2026 – actualidad), España y Portugal.
+- WelPay: Product Specialist (ago 2026 – actualidad), España y Portugal.
 - Creditalo.com: Co-Founder & Product (mar – jul 2026), Chile.
 - FinFast: Product Owner (mar 2025 – abr 2026), Chile.
 - Xepelin: Interim Business Manager (may 2024 – mar 2025), Chile y México; antes Business Development Representative (mar – abr 2024).
