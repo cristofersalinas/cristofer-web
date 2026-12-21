@@ -16,8 +16,8 @@
     <rect x="470" y="298" width="60" height="12" rx="6"/>
   </g>
   <g font-family="'DM Sans','Helvetica Neue',Arial,sans-serif" fill="#ffffff">
-    <rect x="48" y="360" width="230" height="38" rx="19" fill="#ffffff"/>
-    <text x="163" y="385" font-size="18" font-weight="700" text-anchor="middle" fill="#14161a" letter-spacing="1.2">RADIO LA CLAVE 92.9 FM</text>
+    <rect x="48" y="358" width="300" height="42" rx="21" fill="#ffffff"/>
+    <text x="198" y="385" font-size="17" font-weight="700" text-anchor="middle" fill="#14161a" letter-spacing=".6">RADIO LA CLAVE 92.9 FM</text>
     <text x="48" y="190" font-size="46" font-weight="600" letter-spacing="-1">Transformación</text>
     <text x="48" y="242" font-size="46" font-weight="600" letter-spacing="-1">Digital y Sostenible</text>
     <text x="48" y="300" font-size="22" opacity=".7">Con Alex Tudor · Santiago de Chile</text>
