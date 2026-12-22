@@ -179,7 +179,7 @@ function page(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title.length > 70 ? title.slice(0, 67) + '…' : title)} · Cristofer Salinas</title>
+<title>${esc(title.length > 70 ? title.slice(0, 67) + '…' : title)} · Southamerican Rocker</title>
 <meta name="description" content="${esc(desc.slice(0, 160))}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
