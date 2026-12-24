@@ -119,6 +119,7 @@
   });
 
   /* ---------- suscripción ---------- */
+  var T0 = Date.now();
   Array.prototype.forEach.call(document.querySelectorAll('[data-nl]'), function (form) {
     var msg = form.querySelector('.nl-msg'), btn = form.querySelector('button[type=submit]');
     form.addEventListener('submit', function (e) {
@@ -127,7 +128,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = Site.t('nl.invalid'); return; }
       btn.disabled = true; msg.textContent = '…';
       fetch('/api/subscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, website: form.elements.website.value, lang: Site.lang, source: location.pathname }) })
+        body: JSON.stringify({ email: email, website: form.elements.website.value, lang: Site.lang, source: location.pathname, el: Date.now() - T0 }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (o) {
           if (o.ok) { msg.textContent = Site.t('nl.ok'); form.reset(); Site.track('newsletter_subscribe'); }

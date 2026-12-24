@@ -247,3 +247,10 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Blog, barra lateral (21/12/2026):** ya no tiene scroll propio ni es «sticky»; se desplaza con la página (`.side-inner` en `blog/blog.css`).
 - **Portada (22/12/2026):** el orden ahora es proyectos → Prensa → Del blog → suscripción. En los accesos del perfil (CV, LinkedIn, X, GitHub, Goodreads) se quitó «Blog»; sigue en el menú superior.
 - **SEO de nombre (22/12/2026):** los artículos del blog titulan «Título · Southamerican Rocker» (antes «· Cristofer Salinas») para que el blog no copie todos los resultados de tu nombre; la portada tiene un acceso «Prensa» junto a CV/LinkedIn para dar peso a `/prensa/`.
+
+## Seguridad (24/12/2026)
+- **`api/subscribe.js`**: solo acepta POST con `Origin` de tu web (o `*.vercel.app` / localhost); máx. 5 intentos por IP y hora por instancia (429); honeypot `website`; campo `el` (ms desde que cargó la página, lo envían `engage.js` y `nl-popup.js`): si es < 1,5 s se ignora en silencio; correos desechables (mailinator, yopmail…) se ignoran; máx. 10 avisos por hora a tu correo para no agotar la cuota de envío de Resend; respuestas de error genéricas (ya no devuelve el mensaje del proveedor). `Cache-Control: no-store`.
+- **`api/views.js`**: máx. 30 slugs por llamada (antes 60); caché de 1 h en el borde.
+- **Cabeceras** (`vercel.json`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Strict-Transport-Security` y un CSP mínimo (`frame-ancestors`, `base-uri`, `form-action`, `object-src`). Aún sin CSP de scripts: la web usa scripts en línea.
+- **Pendiente manual en Vercel (límite real compartido entre instancias):** Project → Firewall → Add Rule → «Rate limit»: ruta `/api/subscribe`, 5 peticiones por minuto por IP, acción *Deny*. Opcional: otra para `/api/views` (60 por minuto).
+- **Ideas futuras:** doble confirmación por correo (double opt-in), Cloudflare Turnstile, límite de gasto en Resend/Vercel, 2FA en Vercel, GitHub, Resend, GoatCounter y el dominio.

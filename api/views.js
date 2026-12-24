@@ -10,7 +10,7 @@ async function count(path) {
   } catch (e) { return 0; }
 }
 module.exports = async (req, res) => {
-  const slugs = String((req.query && req.query.p) || '').split(',').filter(s => SLUG.test(s)).slice(0, 60);
+  const slugs = String((req.query && req.query.p) || '').split(',').filter(s => SLUG.test(s)).slice(0, 30);
   const v = {}, l = {};
   await Promise.all(slugs.map(async s => {
     [v[s], l[s]] = await Promise.all([count('/blog/' + s + '/'), count('evento/like-' + s)]);

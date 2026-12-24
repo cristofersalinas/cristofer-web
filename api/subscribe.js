@@ -81,22 +81,50 @@ async function notify(req, H, email, b, isNew) {
   await fetch('https://api.resend.com/emails', { method: 'POST', headers: H, body: JSON.stringify({ from, to: [to], subject, html, text }) });
 }
 
+
+/* ---------- Defensas contra abuso ----------
+   Límites por instancia (best effort: las funciones serverless no comparten memoria). El límite global por IP
+   debe reforzarse en Vercel → Firewall → regla de rate limit sobre /api/subscribe (ver README). */
+const ORIGINS = /^https:\/\/(www\.)?southamericanrocker\.com$|^https:\/\/[a-z0-9-]+\.vercel\.app$|^http:\/\/localhost:\d+$/;
+const DISPOSABLE = /@(mailinator|guerrillamail|sharklasers|yopmail|10minutemail|tempmail|temp-mail|trashmail|throwawaymail|getnada|maildrop|dispostable|fakeinbox|mintemail)\./i;
+const hits = new Map();           // ip → [marcas de tiempo]
+let notifs = [];                  // avisos enviados en la última hora
+function limited(ip) {
+  const now = Date.now(), W = 3600e3;
+  const a = (hits.get(ip) || []).filter(t => now - t < W);
+  a.push(now); hits.set(ip, a);
+  if (hits.size > 5000) hits.clear();
+  return a.length > 5;            // máx. 5 intentos por IP y hora
+}
+function mayNotify() {
+  const now = Date.now(); notifs = notifs.filter(t => now - t < 3600e3);
+  if (notifs.length >= 10) return false;   // máx. 10 avisos por hora: protege tu cuota de envío de Resend
+  notifs.push(now); return true;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method' }); }
+  res.setHeader('Cache-Control', 'no-store');
+  const origin = hdr(req, 'origin');
+  if (!ORIGINS.test(origin)) return res.status(403).json({ error: 'origin' });         // solo desde tu propia web
+  const ip = (hdr(req, 'x-forwarded-for').split(',')[0] || hdr(req, 'x-real-ip') || 'x').trim();
+  if (limited(ip)) return res.status(429).json({ error: 'rate' });
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
   b = b || {};
   if (b.website) return res.status(200).json({ ok: true });                       // honeypot: los bots rellenan este campo
+  if (typeof b.el !== 'number' || b.el < 1500) return res.status(200).json({ ok: true });   // demasiado rápido para una persona
   const email = String(b.email || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return res.status(400).json({ error: 'invalid' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200 || email.split('@').length !== 2) return res.status(400).json({ error: 'invalid' });
+  if (DISPOSABLE.test(email)) return res.status(200).json({ ok: true });            // correos desechables: se ignoran sin avisar
   const key = (process.env.RESEND_API_KEY || '').trim().replace(/^["']|["']$/g, ''), seg = (process.env.RESEND_SEGMENT_ID || '').trim();
   if (!key) return res.status(503).json({ error: 'not_configured' });
   try {
     const H = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
     const r = await fetch('https://api.resend.com/contacts', { method: 'POST', headers: H, body: JSON.stringify({ email, unsubscribed: false }) });
-    if (!r.ok && r.status !== 409) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} return res.status(502).json({ error: 'provider', status: r.status, message: m }); }
+    if (!r.ok && r.status !== 409) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} return res.status(502).json({ error: 'provider' }); }
     if (seg) await fetch('https://api.resend.com/contacts/' + encodeURIComponent(email) + '/segments/' + seg, { method: 'POST', headers: H }).catch(() => {});
-    if (r.status !== 409) { try { await notify(req, H, email, b, true); } catch (e) { /* el aviso nunca debe romper la suscripción */ } }
+    if (r.status !== 409) { try { if (mayNotify()) await notify(req, H, email, b, true); } catch (e) { /* el aviso nunca debe romper la suscripción */ } }
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ error: 'provider' }); }
 };

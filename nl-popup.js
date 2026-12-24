@@ -3,6 +3,7 @@
   var KEY = 'nlp', PAUSE_MS = 60 * 60 * 1000; /* pausa de 1 hora al cerrar con la X */
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  var T0 = Date.now();
   var st = get();
   if (st.done || (st.until && st.until > Date.now())) return;
 
@@ -61,7 +62,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = S.t('nl.invalid'); return; }
       btn.disabled = true; msg.textContent = '…';
       fetch('/api/subscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, website: f.elements.website.value, lang: S.lang, source: location.pathname + '#popup' }) })
+        body: JSON.stringify({ email: email, website: f.elements.website.value, lang: S.lang, source: location.pathname + '#popup', el: Date.now() - T0 }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (o) {
           if (o.ok) { msg.textContent = S.t('nl.ok'); f.hidden = true; S.track('newsletter_subscribe'); set({ done: 1 }); setTimeout(function () { close(true); }, 2200); }
