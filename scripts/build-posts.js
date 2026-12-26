@@ -102,10 +102,14 @@ function tagsHtml(p) {
   return `<ul class="post-tags">${t.join('')}</ul>`;
 }
 
-function captionHtml(c) {
-  return [].concat(c || []).map(s => /^#\s/.test(s) ? `<p class="cap-title">${esc(s.replace(/^#\s+/, ''))}</p>` : `<p>${esc(s)}</p>`).join('');
+/* Enlaces dentro del texto: [texto](https://…) */
+function inl(s) {
+  return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
-function para(s) { return esc(s).replace(/\n/g, '<br>'); }
+function captionHtml(c) {
+  return [].concat(c || []).map(s => /^#\s/.test(s) ? `<p class="cap-title">${inl(s.replace(/^#\s+/, ''))}</p>` : `<p>${inl(s)}</p>`).join('');
+}
+function para(s) { return inl(s).replace(/\n/g, '<br>'); }
 
 function bodyHtml(p, title) {
   let blocks = L.blocksOf(p);
@@ -120,14 +124,16 @@ function bodyHtml(p, title) {
   }
   return blocks.map(b => {
     if (b.p) return `<p>${para(b.p)}</p>`;
-    if (b.ul) return `<ul>${b.ul.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
-    if (b.ol) return `<ol>${b.ol.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
+    if (b.ul) return `<ul>${b.ul.map(i => `<li>${inl(i)}</li>`).join('')}</ul>`;
+    if (b.ol) return `<ol>${b.ol.map(i => `<li>${inl(i)}</li>`).join('')}</ol>`;
     if (b.img) {
       const sz = imgSize(b.img);
       const layout = b.layout === 'side' ? 'side' : 'center';
       const dims = sz ? ` width="${sz.w}" height="${sz.h}"` : '';
       const cap = b.caption ? `<figcaption>${captionHtml(b.caption)}</figcaption>` : '';
-      return `<figure class="fig fig-${layout}"><img src="${rootUrl(b.img)}" alt="${esc(b.alt || '')}"${dims} loading="lazy">${cap}</figure>`;
+      const im = `<img src="${rootUrl(b.img)}" alt="${esc(b.alt || '')}"${dims} loading="lazy">`;
+      const pic = b.href ? `<a class="fig-link" href="${esc(b.href)}" target="_blank" rel="noopener noreferrer">${im}</a>` : im;
+      return `<figure class="fig fig-${layout}">${pic}${cap}</figure>`;
     }
     return '';
   }).join('\n');

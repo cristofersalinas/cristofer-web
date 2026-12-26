@@ -254,3 +254,9 @@ Cada suscripción nueva envía un correo a `c@southamericanrocker.com` (variable
 - **Cabeceras** (`vercel.json`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Strict-Transport-Security` y un CSP mínimo (`frame-ancestors`, `base-uri`, `form-action`, `object-src`). Aún sin CSP de scripts: la web usa scripts en línea.
 - **Pendiente manual en Vercel (límite real compartido entre instancias):** Project → Firewall → Add Rule → «Rate limit»: ruta `/api/subscribe`, 5 peticiones por minuto por IP, acción *Deny*. Opcional: otra para `/api/views` (60 por minuto).
 - **Ideas futuras:** doble confirmación por correo (double opt-in), Cloudflare Turnstile, límite de gasto en Resend/Vercel, 2FA en Vercel, GitHub, Resend, GoatCounter y el dominio.
+
+## Entrada «Regalo de Navidad» y novedades del generador (dic 2026)
+- **Nueva entrada** `regalo-de-navidad` (fintech, dos listas de YouTube con capturas enlazadas, ponentes con su LinkedIn). Imagen de la entrada en `img/blog/regalo-navidad/`; foto del correo en `img/newsletter/navidad-2026.jpg`.
+- **Enlaces dentro del texto:** en `body`, `text` y pies de imagen se puede escribir `[texto](https://…)`. Los bloques de imagen admiten `href` para que la imagen sea un enlace. Las vistas previas (tarjetas, RSS, `llms.txt`) quitan el enlace y muestran solo el texto.
+- **Gancho (`summary`):** campo opcional de cada entrada en `blog/posts.js`, una línea corta para tarjetas, descripción meta y vista previa al compartir. Sustituye al inicio del texto para que la vista previa no repita el primer párrafo. Se añadió a 22 entradas y se tradujo en `titles-en.js`.
+- **Seguimiento del correo:** el botón del broadcast lleva `?utm_source=newsletter&utm_medium=email&utm_campaign=regalo-navidad`; el comentario de LinkedIn usa `utm_source=linkedin&utm_medium=social` con la misma campaña.

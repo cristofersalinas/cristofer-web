@@ -80,3 +80,9 @@
 /* Etiquetas en mayúsculas: una sola definición */
 .kicker,.crumbs-in,.more h2{font-size:var(--fs-2xs);font-weight:var(--fw-medium);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .crumbs-in{font-weight:var(--fw-regular)}
+
+/* Enlaces dentro del texto y de los pies de imagen */
+.a-body a:not(.btn-outline):not(.doc-link):not(.post-origin):not(.rel-card){color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#0004}
+.a-body a:not(.btn-outline):not(.doc-link):not(.post-origin):not(.rel-card):hover{text-decoration-color:currentColor}
+.fig-link{display:block;line-height:0}
+.fig-link:hover img{opacity:.92}

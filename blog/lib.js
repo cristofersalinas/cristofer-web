@@ -17,7 +17,7 @@
   }
 
   function flat(s) {
-    return (s || '').replace(/^\s*[-–•]\s+/, '').replace(/\s*\n\s*[-–•]\s+/g, ' · ').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    return (s || '').replace(/\[([^\]]+)\]\(https?:\/\/[^)\s]+\)/g, '$1').replace(/^\s*[-–•]\s+/, '').replace(/\s*\n\s*[-–•]\s+/g, ' · ').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   /* Texto plano de la entrada (para la vista previa) */
@@ -29,7 +29,7 @@
   }
 
   /* Título (1–2 líneas) y descripción de la vista previa. Los posts sin título (X) usan su primera frase. */
-  function preview(p) {
+  function previewRaw(p) {
     var text = plain(p);
     if (p.title) return { title: p.title, desc: p.subtitle ? flat(p.subtitle) : flat(text) };
     if (/^[-–•]\s+/.test(text)) {   // empieza con una lista: el primer ítem es el título
@@ -44,6 +44,13 @@
       if (m) { first = m[1]; rest = flat(m[2] + ' ' + rest); }
     }
     return { title: first, desc: rest };
+  }
+
+  /* Si la entrada tiene summary (gancho corto), esa es la descripción; si no, subtítulo o inicio del texto. */
+  function preview(p) {
+    var pv = previewRaw(p);
+    if (p.summary) pv.desc = flat(p.summary);
+    return pv;
   }
 
   function slugify(s) {
