@@ -2,6 +2,8 @@
    Clave = título en español tal como se muestra. Para una entrada nueva, añade su par aquí. */
 (function () {
   var T = {
+    "Acabo de ver la película Tony, el chef famoso por el libro 'Kitchen Confidential'.": "I just watched the movie Tony, about the chef famous for the book 'Kitchen Confidential'.",
+    "Una película sobre un chef famoso y cómo convertir anécdotas en cine.": "A movie about a famous chef and how to turn real-life anecdotes into film.",
     "Una lista corta para pensar mejor y tratar mejor a los demás.": "A short list to think better and treat others better.",
     "Cinco hábitos que cambian cómo nos relacionamos, y un libro para profundizar.": "Five habits that change how we relate to each other, and a book to go deeper.",
     "Lo que costó lanzar solo, y lo que vino después.": "What it cost to launch alone, and what came next.",
